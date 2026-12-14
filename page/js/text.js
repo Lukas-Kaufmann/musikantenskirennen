@@ -66,9 +66,9 @@
     'step3.title': 'Renndaten',
     'step3.when': 'Vor dem Rennen für Korrekturen, am Renntag für die Zeiten',
     'step3.needs': 'Die Startliste, am Renntag das ausgefüllte Zielblatt',
-    'step3.intro': 'Die Laufzeiten vom Zielblatt eintragen und NAS (nicht am Start), NIZ (nicht '
-      + 'im Ziel) oder DIS (disqualifiziert) markieren. Hier werden auch Läufer nachgetragen und '
-      + 'korrigiert.',
+    'step3.intro': 'Vor dem Rennen: Läufer korrigieren, etwa nach den Hinweisen aus Schritt 1, '
+      + 'und Nachmeldungen eintragen. Am Renntag: die Laufzeiten vom Zielblatt eintippen und NAS '
+      + '(nicht am Start), NIZ (nicht im Ziel) oder DIS (disqualifiziert) markieren.',
     'step4.title': 'Prüfen',
     'step4.when': 'Am Renntag, wenn alle Zeiten eingetragen sind',
     'step4.needs': 'Die Renndaten aus Schritt 3',
@@ -141,6 +141,58 @@
     'step2.excelButton': 'Excel-Datei herunterladen',
     'step2.excelDone': 'Die Excel-Datei „{name}“ ist heruntergeladen, meist in den Ordner '
       + 'Downloads.',
+
+    'step3.count.time': 'Mit Laufzeit',
+    'step3.count.status': 'Mit NAS, NIZ oder DIS',
+    'step3.count.open': 'Noch offen',
+    'step3.add': 'Läufer nachtragen',
+    'step3.addNote': 'Für Nachmeldungen. Nach der Wahl der Kategorie schlägt die Seite die erste '
+      + 'freie Startnummer der Kategorie vor.',
+    'step3.addButton': 'Läufer nachtragen',
+    'step3.added': 'Nr. {number} {name} ist nachgetragen. Sind Starterliste oder Zielblatt schon '
+      + 'gedruckt, in Schritt 2 neu drucken. Jetzt die Renndatei speichern.',
+    'step3.typing': 'Die Läufer stehen in der Reihenfolge des Zielblatts. Die Laufzeit eintippen, '
+      + 'etwa 1:08,34 oder 68,34; die Eingabetaste springt zum nächsten Läufer.',
+    'step3.noRacers': 'Noch keine Läufer. Mit „Läufer nachtragen“ kommen sie dazu.',
+    'step3.col.number': 'Nr.',
+    'step3.col.name': 'Name und Verein',
+    'step3.col.time': 'Laufzeit',
+    'step3.col.status': 'NAS, NIZ, DIS',
+    'step3.timeLabel': 'Laufzeit Nr. {number} {name}',
+    'step3.statusLabel': 'NAS, NIZ oder DIS für Nr. {number} {name}',
+    'step3.NAS': 'nicht am Start',
+    'step3.NIZ': 'nicht im Ziel',
+    'step3.DIS': 'disqualifiziert',
+    'step3.badTime': 'Keine gültige Zeit – Beispiel 1:08,34',
+    'step3.edit': 'Ändern',
+    'step3.editLabel': 'Ändern: Nr. {number} {name}',
+    'step3.editTitle': 'Nr. {number} {name} ändern',
+    'step3.field.name': 'Name',
+    'step3.field.club': 'Musikverein',
+    'step3.field.year': 'Jahrgang',
+    'step3.field.category': 'Kategorie',
+    'step3.field.number': 'Startnummer',
+    'step3.field.roles': 'Funktion',
+    'step3.yearNote': 'Leer lassen, wenn unbekannt; dann zählen keine Alterspunkte.',
+    'step3.chooseCategory': 'Bitte wählen',
+    'step3.numberTaken': 'Die Startnummer {number} hat schon {name}.',
+    'step3.needName': 'Bitte den Namen eintragen.',
+    'step3.needClub': 'Bitte den Musikverein eintragen.',
+    'step3.badYear': 'Der Jahrgang ist eine Jahreszahl wie 1985, oder leer, wenn er unbekannt ist.',
+    'step3.needCategory': 'Bitte die Kategorie wählen.',
+    'step3.badNumber': 'Die Startnummer ist eine ganze Zahl ab 1.',
+    'step3.apply': 'Übernehmen',
+    'step3.cancel': 'Abbrechen',
+    'step3.remove': 'Läufer entfernen',
+    'step3.removeConfirm': 'Nr. {number} {name} aus den Renndaten entfernen?\n\n'
+      + 'OK: entfernen.\nAbbrechen: behalten.',
+    'step3.removeConfirmTime': 'Nr. {number} {name} mit der Laufzeit {time} aus den Renndaten '
+      + 'entfernen? Die Laufzeit geht dabei verloren.\n\nOK: entfernen.\nAbbrechen: behalten.',
+    'step3.removed': 'Nr. {number} {name} ist entfernt. Jetzt die Renndatei speichern.',
+    'step3.saveNow': 'Die Renndaten haben sich geändert. Jetzt die Renndatei speichern, damit '
+      + 'nichts verloren geht.',
+    'step3.allDone': 'Alle Läufer haben eine Laufzeit oder NAS, NIZ, DIS. Jetzt die Renndatei '
+      + 'speichern, danach in Schritt 4 prüfen.',
 
     'anmeldung.pasted': 'eingefügter Text',
     'anmeldung.line': '{source}, Zeile {line}',
@@ -242,8 +294,9 @@
     'step3.title': 'Race data',
     'step3.when': 'Before the race for corrections, on race day for the times',
     'step3.needs': 'The start list; on race day, the filled-in Zielblatt',
-    'step3.intro': 'Enter the run times from the Zielblatt and mark NAS (did not start), NIZ (did '
-      + 'not finish) or DIS (disqualified). Racers are also added and corrected here.',
+    'step3.intro': 'Before the race: correct racers, for example after the notes from step 1, and '
+      + 'add late entries. On race day: type in the run times from the Zielblatt and mark NAS '
+      + '(did not start), NIZ (did not finish) or DIS (disqualified).',
     'step4.title': 'Check',
     'step4.when': 'On race day, once all times are entered',
     'step4.needs': 'The race data from step 3',
@@ -315,6 +368,57 @@
       + 'copy the rows into the old Excel tool.',
     'step2.excelButton': 'Download Excel file',
     'step2.excelDone': 'The Excel file “{name}” is downloaded, usually to the Downloads folder.',
+
+    'step3.count.time': 'With run time',
+    'step3.count.status': 'With NAS, NIZ or DIS',
+    'step3.count.open': 'Still open',
+    'step3.add': 'Add a racer',
+    'step3.addNote': 'For late entries. Once the category is chosen, the page proposes the '
+      + 'category’s first free start number.',
+    'step3.addButton': 'Add racer',
+    'step3.added': 'No. {number} {name} is added. If the Starterliste or the Zielblatt is already '
+      + 'printed, print it again in step 2. Save the race file now.',
+    'step3.typing': 'The racers are in Zielblatt order. Type the run time, e.g. 1:08,34 or 68,34; '
+      + 'the Enter key moves on to the next racer.',
+    'step3.noRacers': 'No racers yet. Use “Add a racer” to add them.',
+    'step3.col.number': 'No.',
+    'step3.col.name': 'Name and club',
+    'step3.col.time': 'Run time',
+    'step3.col.status': 'NAS, NIZ, DIS',
+    'step3.timeLabel': 'Run time no. {number} {name}',
+    'step3.statusLabel': 'NAS, NIZ or DIS for no. {number} {name}',
+    'step3.NAS': 'did not start',
+    'step3.NIZ': 'did not finish',
+    'step3.DIS': 'disqualified',
+    'step3.badTime': 'Not a valid time – example 1:08,34',
+    'step3.edit': 'Edit',
+    'step3.editLabel': 'Edit: no. {number} {name}',
+    'step3.editTitle': 'Edit no. {number} {name}',
+    'step3.field.name': 'Name',
+    'step3.field.club': 'Club (Musikverein)',
+    'step3.field.year': 'Year of birth',
+    'step3.field.category': 'Category',
+    'step3.field.number': 'Start number',
+    'step3.field.roles': 'Role',
+    'step3.yearNote': 'Leave empty if unknown; then no age points count.',
+    'step3.chooseCategory': 'Please choose',
+    'step3.numberTaken': 'Start number {number} already belongs to {name}.',
+    'step3.needName': 'Please enter the name.',
+    'step3.needClub': 'Please enter the club.',
+    'step3.badYear': 'The year of birth is a year like 1985, or empty if it is unknown.',
+    'step3.needCategory': 'Please choose the category.',
+    'step3.badNumber': 'The start number is a whole number from 1 up.',
+    'step3.apply': 'Apply',
+    'step3.cancel': 'Cancel',
+    'step3.remove': 'Remove racer',
+    'step3.removeConfirm': 'Remove no. {number} {name} from the race data?\n\n'
+      + 'OK: remove.\nCancel: keep.',
+    'step3.removeConfirmTime': 'Remove no. {number} {name} with the run time {time} from the race '
+      + 'data? The run time is lost with it.\n\nOK: remove.\nCancel: keep.',
+    'step3.removed': 'No. {number} {name} is removed. Save the race file now.',
+    'step3.saveNow': 'The race data has changed. Save the race file now so nothing is lost.',
+    'step3.allDone': 'Every racer has a run time or NAS, NIZ, DIS. Save the race file now, then '
+      + 'check in step 4.',
 
     'anmeldung.pasted': 'pasted text',
     'anmeldung.line': '{source}, line {line}',

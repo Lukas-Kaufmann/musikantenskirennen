@@ -63,6 +63,48 @@
     return p ? p.id : null;
   }
 
+  // Text on its way to a time, e.g. "1:0" while "1:08,34" is typed.
+  const UNFINISHED = /^(?:\d*|\d+[.,]|\d{1,2}:(?:[0-5]?\d?|[0-5]?\d[.,]))$/;
+
+  // What a time field holds: kind 'time' (with `time` in hundredths), 'empty', 'unfinished' or
+  // 'invalid'. Only a time is stored. A run time of zero is a typing mistake: counted as a time
+  // it would become the best time and wipe out every age bonus.
+  function timeEntry(text) {
+    const value = text.trim();
+    if (!value) return { kind: 'empty', time: null };
+    const time = MSK.time.parse(value);
+    if (time) return { kind: 'time', time };
+    return { kind: time === null && UNFINISHED.test(value) ? 'unfinished' : 'invalid', time: null };
+  }
+
+  // Race-day progress: racers with NAS, NIZ or DIS; else with a time; else still open.
+  function progress(race) {
+    const status = race.racers.filter((p) => p.status !== null).length;
+    const time = race.racers.filter((p) => p.status === null && p.time !== null).length;
+    return { time, status, open: race.racers.length - time - status };
+  }
+
+  // The texts of the add or edit form as racer fields: { fields }, or { error, field } with the
+  // error's text key and the first field to fix. Without a Jahrgang a racer gets no age points.
+  function racerFields(values) {
+    const { CATEGORIES, ROLES } = MSK.anmeldungen;
+    const name = values.name.trim();
+    const club = values.club.trim();
+    const year = values.year.trim();
+    const number = values.number.trim();
+    if (!name) return { error: 'step3.needName', field: 'name' };
+    if (!club) return { error: 'step3.needClub', field: 'club' };
+    if (year && !/^(?:19|20)\d{2}$/.test(year)) return { error: 'step3.badYear', field: 'year' };
+    if (!CATEGORIES.includes(values.category)) {
+      return { error: 'step3.needCategory', field: 'category' };
+    }
+    if (!/^\d+$/.test(number) || Number(number) < 1) {
+      return { error: 'step3.badNumber', field: 'number' };
+    }
+    return { fields: { number: Number(number), name, club, year: year ? Number(year) : null,
+      category: values.category, roles: ROLES.filter((role) => values.roles.includes(role)) } };
+  }
+
   // Steps
 
   function intro(body, number) {
@@ -277,7 +319,7 @@
           el('p', { text: MSK.text.hint(h) }),
           where
             ? el('p', { class: 'hint-source', text: t('step1.from', { text: where }) }) : null,
-          id && button(t('step1.showRacer'), () => openStep(3, { id }),
+          id && button(t('step1.showRacer'), () => openStep(3, { id, edit: true }),
             { class: 'button link' }));
       })),
     ];
@@ -305,9 +347,262 @@
       task('excel', exportExcel)));
   }
 
-  function renderStep3(body) {
+  // The add and edit form for a racer. `values` holds the racer's fields; `exceptId` is the racer
+  // being edited, who may keep their own start number.
+  function racerForm(prefix, values, { submit, onSubmit, actions = [], exceptId = null,
+    propose = false }) {
+    const { CATEGORIES, ROLES } = MSK.anmeldungen;
+    const fieldId = (key) => `${prefix}-${key}`;
+    const input = (key, value, attrs = {}) => el('input', { type: 'text', id: fieldId(key),
+      autocomplete: 'off', value, ...attrs });
+    const inputs = {
+      name: input('name', values.name),
+      club: input('club', values.club, { list: 'step3-clubs' }),
+      year: input('year', values.year === null ? '' : String(values.year),
+        { inputmode: 'numeric', maxlength: '4', 'aria-describedby': fieldId('year-note') }),
+      category: el('select', { id: fieldId('category'), value: values.category || '' },
+        !values.category && el('option', { value: '', text: t('step3.chooseCategory') }),
+        CATEGORIES.map((c) => el('option', { value: c, text: c }))),
+      number: input('number', values.number === null ? '' : String(values.number),
+        { inputmode: 'numeric', 'aria-describedby': fieldId('number-note') }),
+    };
+    const roleBoxes = ROLES.map((role, i) => el('input', { type: 'checkbox',
+      id: fieldId(`role-${i}`), value: role, checked: values.roles.includes(role) }));
+    const numberNote = el('p', { class: 'field-note warn', id: fieldId('number-note'),
+      'aria-live': 'polite' });
+    const showNumberNote = () => {
+      const n = Number(inputs.number.value.trim());
+      const other = session.race.racers.find((p) => p.number === n && p.id !== exceptId);
+      numberNote.textContent = other ? t('step3.numberTaken', { number: n, name: other.name })
+        : '';
+    };
+    showNumberNote();
+    inputs.number.addEventListener('input', showNumberNote);
+    if (propose) {
+      inputs.category.addEventListener('change', () => {
+        const category = inputs.category.value;
+        inputs.number.value = category
+          ? String(MSK.race.proposeNumber(session.race, category)) : '';
+        showNumberNote();
+      });
+    }
+    const error = el('div', { class: 'inline-error', role: 'alert' });
+    const field = (key, ...notes) => el('div', { class: `field racer-field-${key}` },
+      el('label', { for: fieldId(key), text: t(`step3.field.${key}`) }), inputs[key], notes);
+
+    return el('form', { class: 'racer-form', novalidate: true,
+      onsubmit: (event) => {
+        event.preventDefault();
+        const values = Object.fromEntries(Object.entries(inputs)
+          .map(([key, node]) => [key, node.value]));
+        values.roles = roleBoxes.filter((box) => box.checked).map((box) => box.value);
+        const result = racerFields(values);
+        for (const node of Object.values(inputs)) node.removeAttribute('aria-invalid');
+        if (result.error) {
+          error.replaceChildren(el('p', { text: t(result.error) }));
+          inputs[result.field].setAttribute('aria-invalid', 'true');
+          inputs[result.field].focus();
+          return;
+        }
+        error.replaceChildren();
+        onSubmit(result.fields);
+      } },
+    el('div', { class: 'fields' },
+      field('name'),
+      field('club'),
+      field('year', el('p', { class: 'field-note', id: fieldId('year-note'),
+        text: t('step3.yearNote') })),
+      field('category'),
+      field('number', numberNote),
+      el('fieldset', { class: 'field roles' },
+        el('legend', { text: t('step3.field.roles') }),
+        roleBoxes.map((box, i) => el('label', { class: 'check', for: box.id }, box, ROLES[i])))),
+    error,
+    el('div', { class: 'actions' },
+      el('button', { type: 'submit', class: 'button primary', text: submit }),
+      actions));
+  }
+
+  // The rows are drawn once; a typed time or a status updates its row and the counts in place,
+  // so the focus stays in the field being typed in.
+  function renderStep3(body, target) {
     intro(body, 3);
     if (missingRace(body)) return;
+    const race = session.race;
+    const racers = [...race.racers].sort((a, b) => a.number - b.number);
+    const current = (id) => MSK.race.racer(session.race, id);
+    const label = (p) => ({ number: p.number, name: p.name });
+
+    const figures = { time: el('dd'), status: el('dd'), open: el('dd') };
+    let openBefore = progress(race).open;
+    function showProgress() {
+      const now = progress(session.race);
+      for (const [key, dd] of Object.entries(figures)) dd.textContent = String(now[key]);
+      if (openBefore > 0 && now.open === 0) askToSave(t('step3.allDone'));
+      openBefore = now.open;
+    }
+    showProgress();
+
+    const rows = el('tbody');
+    function moveFrom(field, step) {
+      const fields = Array.from(rows.querySelectorAll('input.time'));
+      const next = fields[fields.indexOf(field) + step];
+      if (!next) return;
+      next.focus();
+      next.select();
+    }
+
+    function racerRow(p) {
+      const { id } = p;
+      const error = el('p', { class: 'time-error', id: `time-error-${id}` });
+      const time = el('input', { type: 'text', class: 'time', id: `time-${id}`,
+        inputmode: 'decimal', autocomplete: 'off', spellcheck: 'false',
+        'aria-label': t('step3.timeLabel', label(p)), 'aria-describedby': error.id,
+        value: p.time === null ? '' : MSK.time.format(p.time) });
+      const mark = (bad) => {
+        time.setAttribute('aria-invalid', String(bad));
+        error.textContent = bad ? t('step3.badTime') : '';
+      };
+      // Whatever the field holds is the racer's time: no time while it is not a valid one.
+      time.addEventListener('input', () => {
+        const entry = timeEntry(time.value);
+        if (current(id).time !== entry.time) edit((r) => MSK.race.setTime(r, id, entry.time));
+        mark(entry.kind === 'invalid');
+        showProgress();
+      });
+      const tidy = () => {
+        const entry = timeEntry(time.value);
+        if (entry.kind === 'time') time.value = MSK.time.format(entry.time);
+        mark(entry.kind === 'invalid' || entry.kind === 'unfinished');
+        return entry.kind;
+      };
+      time.addEventListener('blur', tidy);
+      // Enter goes on to the next row as in a spreadsheet, Shift+Enter back.
+      time.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        const kind = tidy();
+        if (kind === 'invalid' || kind === 'unfinished') return;
+        moveFrom(time, event.shiftKey ? -1 : 1);
+      });
+
+      const statusButtons = MSK.race.STATUSES.map((code) => el('button', { type: 'button',
+        class: 'status', text: code, title: t(`step3.${code}`),
+        'aria-pressed': String(p.status === code),
+        onclick: () => {
+          const status = current(id).status === code ? null : code;
+          edit((r) => MSK.race.setStatus(r, id, status));
+          row.classList.toggle('out', status !== null);
+          for (const b of statusButtons) {
+            b.setAttribute('aria-pressed', String(b.textContent === status));
+          }
+          showProgress();
+        } }));
+
+      const row = el('tr', { class: p.status === null ? 'racer-row' : 'racer-row out',
+        id: `racer-${id}` },
+      el('td', { class: 'racer-number', text: String(p.number) }),
+      el('td', { class: 'racer-name' },
+        el('span', { class: 'name', text: p.name }),
+        el('span', { class: 'club', text: p.club })),
+      el('td', { class: 'racer-time' }, time, error),
+      el('td', { class: 'racer-status' },
+        el('div', { class: 'statuses', role: 'group',
+          'aria-label': t('step3.statusLabel', label(p)) }, statusButtons)),
+      el('td', { class: 'racer-actions' },
+        button(t('step3.edit'), () => openEditor(id), { class: 'button link',
+          id: `edit-${id}`, 'aria-expanded': 'false',
+          'aria-label': t('step3.editLabel', label(p)) })));
+      return row;
+    }
+
+    let editor = null; // { panel, toggle }
+    function closeEditor() {
+      if (!editor) return;
+      editor.panel.remove();
+      editor.toggle.setAttribute('aria-expanded', 'false');
+      editor = null;
+    }
+
+    function openEditor(id) {
+      closeEditor();
+      const p = current(id);
+      const toggle = document.getElementById(`edit-${id}`);
+      const form = racerForm('edit', p, { submit: t('step3.apply'), exceptId: id,
+        onSubmit: (fields) => {
+          edit((r) => MSK.race.updateRacer(r, id, fields));
+          openStep(3, { id });
+        },
+        actions: [
+          button(t('step3.cancel'), () => {
+            closeEditor();
+            toggle.focus();
+          }),
+          button(t('step3.remove'), () => removeRacer(id), { class: 'button danger' }),
+        ] });
+      const panel = el('tr', { class: 'racer-edit', id: 'racer-editor' },
+        el('td', { colspan: '5' },
+          el('h3', { text: t('step3.editTitle', label(p)) }),
+          form));
+      document.getElementById(`racer-${id}`).after(panel);
+      toggle.setAttribute('aria-expanded', 'true');
+      editor = { panel, toggle };
+      panel.scrollIntoView({ block: 'nearest' });
+      form.querySelector('input').focus({ preventScroll: true });
+    }
+
+    function removeRacer(id) {
+      const p = current(id);
+      const question = p.time === null ? t('step3.removeConfirm', label(p))
+        : t('step3.removeConfirmTime', { ...label(p), time: MSK.time.format(p.time) });
+      if (!window.confirm(question)) return;
+      const i = racers.findIndex((r) => r.id === id);
+      const neighbour = racers[i + 1] || racers[i - 1];
+      edit((r) => MSK.race.removeRacer(r, id));
+      openStep(3, neighbour ? { id: neighbour.id } : null);
+      askToSave(t('step3.removed', label(p)));
+    }
+
+    const clubs = [...new Set(race.racers.map((p) => p.club.trim()).filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b, 'de'));
+    const addForm = racerForm('add', { number: null, name: '', club: '', year: null,
+      category: '', roles: [] }, { submit: t('step3.addButton'), propose: true,
+      onSubmit: (fields) => {
+        const id = edit((r) => MSK.race.addRacer(r, fields));
+        openStep(3, { id });
+        askToSave(t('step3.added', label(fields)));
+      } });
+
+    rows.append(...racers.map(racerRow));
+    const figure = (key) => el('div', { class: 'figure' },
+      el('dt', { text: t(`step3.count.${key}`) }), figures[key]);
+    body.append(
+      el('dl', { class: 'figures' }, figure('time'), figure('status'), figure('open')),
+      el('details', { class: 'add-racer' },
+        el('summary', { text: t('step3.add') }),
+        el('div', { class: 'add-racer-body' },
+          el('p', { class: 'field-note', text: t('step3.addNote') }),
+          addForm)),
+      el('datalist', { id: 'step3-clubs' }, clubs.map((club) => el('option', { value: club }))),
+      ...(racers.length ? [
+        el('p', { text: t('step3.typing') }),
+        el('div', { class: 'table-wrap' },
+          el('table', { class: 'racers' },
+            el('thead', {}, el('tr', {},
+              el('th', { text: t('step3.col.number') }),
+              el('th', { text: t('step3.col.name') }),
+              el('th', { text: t('step3.col.time') }),
+              el('th', { text: t('step3.col.status') }),
+              el('th', {}, el('span', { class: 'visually-hidden', text: t('step3.edit') })))),
+            rows)),
+      ] : [el('p', { text: t('step3.noRacers') })]));
+
+    const row = target && document.getElementById(`racer-${target.id}`);
+    if (!row) return;
+    row.classList.add('target');
+    row.scrollIntoView({ block: 'center' });
+    if (target.edit) openEditor(target.id);
+    else document.getElementById(`time-${target.id}`).focus({ preventScroll: true });
   }
 
   function renderStep4(body) {
@@ -413,6 +708,8 @@
       // The body is in the document by now, so a step can focus its own elements.
       if (open) open.step.render(open.body, state.target);
     });
+    // A target is a one-time jump; a later redraw, e.g. after opening a file, starts plain.
+    state.target = null;
   }
 
   function rerender() {
@@ -420,11 +717,18 @@
     renderSteps();
   }
 
+  // Times and corrections are typed in step 3, so leaving it is the moment to save them.
+  function leaving(from, to) {
+    if (from === 3 && to !== 3) askToSave(t('step3.saveNow'));
+  }
+
   // `target` is handed to the step's render function, e.g. the racer to show.
   function openStep(number, target = null) {
+    const from = state.open;
     state.open = number;
     state.target = target;
     renderSteps();
+    leaving(from, number);
     if (target === null) document.getElementById(`step-toggle-${number}`).focus();
   }
 
@@ -436,6 +740,7 @@
     state.open = null;
     state.target = null;
     renderSteps();
+    leaving(number, null);
   }
 
   function showMessage(text, kind = 'info') {
@@ -607,7 +912,7 @@
 
   const app = { session, t, rerender, renderHeader, openStep, showMessage, askToSave, edit,
     confirmReplace, replaceRace, save, chooseFile, openFile, download,
-    helpers: { startNumbers, racerOfHint } };
+    helpers: { startNumbers, racerOfHint, timeEntry, progress, racerFields } };
   MSK.app = app;
 
   window.addEventListener('DOMContentLoaded', start);

@@ -19,6 +19,11 @@
   --ok: #2e7d32;
 }
 
+/* Keeps a field the page scrolls to clear of the message bar at the bottom. */
+html {
+  scroll-padding-bottom: 8rem;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -378,7 +383,22 @@ legend,
   color: var(--muted);
 }
 
+.field-note.warn {
+  font-weight: 600;
+  color: var(--warn);
+}
+
+.field-note:empty {
+  display: none;
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
 .field input,
+.field select,
 textarea {
   width: 100%;
   min-height: 2.75rem;
@@ -391,6 +411,7 @@ textarea {
 }
 
 .field input:hover,
+.field select:hover,
 textarea:hover {
   border-color: var(--muted);
 }
@@ -555,6 +576,214 @@ textarea.mails {
   padding: 1rem 1.25rem;
   border: 1px solid var(--line);
   border-radius: 0.5rem;
+}
+
+/* Step 3 */
+
+.add-racer {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.add-racer summary {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.add-racer-body {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.racer-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.racer-form .fields {
+  margin-top: 0;
+}
+
+.racer-form input[inputmode="numeric"] {
+  max-width: 9rem;
+}
+
+.roles {
+  display: block;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.roles legend {
+  margin-bottom: 0.25rem;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.field .check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  margin-right: 1.25rem;
+  font-weight: normal;
+}
+
+.field .check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  margin: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.racers {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.racers th,
+.racers td {
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.racers th {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.racers .racer-number {
+  padding-top: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.racer-name .name,
+.racer-name .club {
+  display: block;
+}
+
+.racer-name .name {
+  font-weight: 600;
+}
+
+.racer-name .club {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+input.time {
+  width: 7.5rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 0.4rem;
+}
+
+input.time:hover {
+  border-color: var(--muted);
+}
+
+input.time[aria-invalid="true"] {
+  background: var(--error-soft);
+  border-color: var(--error);
+}
+
+.time-error {
+  max-width: 9rem;
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--error);
+}
+
+.time-error:empty {
+  display: none;
+}
+
+.statuses {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.status {
+  min-width: 3.25rem;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.status:hover {
+  border-color: var(--muted);
+}
+
+.status[aria-pressed="true"] {
+  color: #fff;
+  background: var(--error);
+  border-color: var(--error);
+}
+
+.racers .racer-actions {
+  text-align: right;
+}
+
+/* A racer with NAS, NIZ or DIS is out of the ranking. */
+.racer-row.out td {
+  background: var(--ground);
+}
+
+.racer-row.out .name,
+.racer-row.out .club,
+.racer-row.out input.time {
+  color: var(--muted);
+}
+
+.racer-row.target td {
+  background: var(--accent-soft);
+}
+
+.racer-edit td {
+  padding: 0.75rem 1rem 1rem;
+  background: var(--accent-soft);
+}
+
+.racer-edit h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.button.danger {
+  margin-left: auto;
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.button.danger:hover {
+  background: var(--error-soft);
 }
 
 @media (max-width: 40rem) {
