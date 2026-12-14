@@ -50,6 +50,9 @@ Extracted from the VBA macros in `Musikantenskirennen 2025 mit Fahnrich.xlsm`.
 - A racer with more than one role appears only in the first: Kapellmeister, then Obmann, then
   Fähnrich. The rules above list them in each.
 - The cutoff year is a fixed value in sheet `Daten`, cell C28, and has to be updated by hand.
+- In the individual results it orders equal times by the unrounded total time, so the older
+  racer comes first only when the unrounded totals are exactly equal. Racers with the same
+  rounded time still share a rank. The rules above compare the rounded time (rules 5 and 6).
 ## Deutsch
 
 ### Angaben pro Läufer
@@ -104,6 +107,10 @@ Extracted from the VBA macros in `Musikantenskirennen 2025 mit Fahnrich.xlsm`.
   Fähnrich. Laut den Regeln oben erscheint er in jeder dieser Wertungen.
 - Der Stichjahrgang steht als fester Wert im Blatt `Daten`, Zelle C28, und muss händisch
   angepasst werden.
+- In der Einzelwertung reiht es gleiche Zeiten nach der ungerundeten Gesamtzeit; der ältere
+  Läufer steht also nur vorne, wenn die ungerundeten Gesamtzeiten genau gleich sind. Gleiche
+  gerundete Zeiten ergeben trotzdem den gleichen Rang. Die Regeln oben vergleichen die gerundete
+  Zeit (Regeln 5 und 6).
 ---
 
 🤖 claude opus 5.5 contributed

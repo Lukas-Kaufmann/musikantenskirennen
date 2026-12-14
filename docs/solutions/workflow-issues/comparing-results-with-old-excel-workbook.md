@@ -34,8 +34,8 @@ Expect these differences; none of them is a page defect:
 - **Order of tied racers.** The old tool orders equal rounded totals by the unrounded total.
   The page follows rules.md rule 6: the older racer first, then the lower start number
   (`page/js/rules.js`, the `sorted` helper). In 2025 three tied pairs in Herren Alpin came out in
-  a different order; ranks were the same. This deviation is not yet listed under "Notes on
-  the old Excel tool" in rules.md.
+  a different order; ranks were the same. rules.md lists this under "Notes on the old Excel
+  tool".
 - **Damen Snowboard in the Laufzeitwertung.** The old tool leaves them out (documented in
   rules.md); the page lists them, so the page's list is longer by that many racers.
 - **Duplicate start numbers.** The 2025 workbook used two start numbers twice (each once by a
@@ -57,7 +57,6 @@ or "fixes" the page towards a deviation of the old tool that rules.md does not w
 ## When to Apply
 
 - Before trusting or rejecting a difference found by comparing with an old workbook.
-- When rules.md "Notes on the old Excel tool" is updated: the tie order above is a candidate.
 
 ## Related
 
