@@ -13,6 +13,10 @@ decided, so there are no build or test commands.
   rules; those deviations must not be ported.
 - `requirements.md`: agreed requirements for the new implementation beyond the rules (data
   checks, re-run behaviour).
+- `tools/startliste.py`: builds the Startliste (.xlsx, old tool's layout) from the website
+  form's registration e-mails (examples: `tools/testdata/anmeldungen/`). Run with
+  `uv run tools/startliste.py <mails.txt>... -o <out.xlsx>`. Real registrations and the output
+  hold personal data: keep them in `sandbox/`.
 
 ## Old Excel tool
 
