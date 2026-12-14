@@ -194,6 +194,52 @@
     'step3.allDone': 'Alle Läufer haben eine Laufzeit oder NAS, NIZ, DIS. Jetzt die Renndatei '
       + 'speichern, danach in Schritt 4 prüfen.',
 
+    'step4.items': 'Offene Punkte',
+    'step4.itemsNote': 'Jeder Punkt führt zu den Läufern in Schritt 3, wo er sich klären lässt. '
+      + 'Gedruckt werden kann trotzdem; offene Punkte stehen dann auf der letzten Seite der '
+      + 'Ergebnisse.',
+    'step4.noItems': 'Keine offenen Punkte: Die Renndaten sind vollständig.',
+    'step4.fix.noTime': 'Laufzeit oder NAS, NIZ, DIS eintragen',
+    'step4.fix.noYear': 'Jahrgang eintragen',
+    'step4.fixLabel': '{text}: Nr. {number} {name}',
+    'step4.racer': 'Nr. {number} {name}',
+    'step4.club': '„{club}“:',
+    'step4.best': 'Bestzeit und Stichjahrgang',
+    'step4.bestNote': 'Aus beiden ergibt sich die Gutschrift für die Alterspunkte. Ist die '
+      + 'Bestzeit falsch eingetippt, stimmt keine Gesamtzeit: deshalb mit dem Zielblatt '
+      + 'vergleichen.',
+    'step4.bestTime': 'Bestzeit',
+    'step4.cutoff': 'Stichjahrgang',
+    'step4.bestBy': 'Die Bestzeit hat Nr. {number} {name}, {club}.',
+    'step4.noBest': 'Noch keine Bestzeit: Es ist keine Laufzeit eingetragen.',
+    'step4.noCutoff': 'Ohne Datum des Rennens gibt es keinen Stichjahrgang und keine '
+      + 'Alterspunkte. Das Datum in Schritt 1 eintragen.',
+    'step4.showRacer': 'In Schritt 3 zeigen',
+    'step4.kontrollliste': 'Kontrollliste',
+    'step4.kontrolllisteNote': 'Alle Läufer in der Reihenfolge des Zielblatts, mit der '
+      + 'eingetragenen Laufzeit oder NAS, NIZ, DIS. Eine zweite Person vergleicht sie Zeile für '
+      + 'Zeile mit dem Zielblatt; Abweichungen in Schritt 3 korrigieren.',
+    'step4.kontrolllisteButton': 'Kontrollliste drucken',
+    'step4.next': 'Danach: die Renndatei speichern und in Schritt 5 die Ergebnisse drucken.',
+    'step4.toStep5': 'Zu Schritt 5',
+
+    'step5.results': 'Ergebnislisten',
+    'step5.resultsNote': 'Jede Liste beginnt auf einer neuen A4-Seite. Zum Verschicken an die '
+      + 'Vereine im Druckfenster „Als PDF speichern“ wählen.',
+    'step5.printButton': 'Ergebnisse drucken / als PDF speichern',
+    'step5.items': 'Offene Punkte: {count}',
+    'step5.itemsNote': 'Drucken geht trotzdem. Die offenen Punkte stehen dann auf der letzten '
+      + 'Seite der Ergebnisse.',
+    'step5.noItems': 'Keine offenen Punkte.',
+    'step5.saveFirst': 'Seit dem letzten Speichern haben sich die Renndaten geändert. Am besten '
+      + 'zuerst die Renndatei speichern, damit sie zu den gedruckten Ergebnissen passt.',
+    'step5.saveAndPrint': 'Speichern, dann drucken',
+    'step5.printOnly': 'Ohne Speichern drucken',
+    'step5.archive': 'Archiv',
+    'step5.archiveNote': 'Nach dem Drucken für das Archiv: die Renndatei speichern und die '
+      + 'Excel-Datei herunterladen. Die Excel-Datei hat den Aufbau des alten Excel-Werkzeugs, mit '
+      + 'Laufzeiten und NAS, NIZ, DIS.',
+
     'anmeldung.pasted': 'eingefügter Text',
     'anmeldung.line': '{source}, Zeile {line}',
 
@@ -419,6 +465,50 @@
     'step3.saveNow': 'The race data has changed. Save the race file now so nothing is lost.',
     'step3.allDone': 'Every racer has a run time or NAS, NIZ, DIS. Save the race file now, then '
       + 'check in step 4.',
+
+    'step4.items': 'Open items',
+    'step4.itemsNote': 'Each item leads to the racers in step 3, where it can be settled. '
+      + 'Printing works anyway; open items then appear on the last page of the results.',
+    'step4.noItems': 'No open items: the race data is complete.',
+    'step4.fix.noTime': 'Enter run time or NAS, NIZ, DIS',
+    'step4.fix.noYear': 'Enter year of birth',
+    'step4.fixLabel': '{text}: no. {number} {name}',
+    'step4.racer': 'No. {number} {name}',
+    'step4.club': '“{club}”:',
+    'step4.best': 'Best time and cutoff year',
+    'step4.bestNote': 'Together they give the credit for the age points. If the best time is '
+      + 'mistyped, no total time is right: so compare it with the Zielblatt.',
+    'step4.bestTime': 'Best time',
+    'step4.cutoff': 'Cutoff year',
+    'step4.bestBy': 'The best time is by no. {number} {name}, {club}.',
+    'step4.noBest': 'No best time yet: no run time is entered.',
+    'step4.noCutoff': 'Without the race date there is no cutoff year and no age points. Enter '
+      + 'the date in step 1.',
+    'step4.showRacer': 'Show in step 3',
+    'step4.kontrollliste': 'Kontrollliste',
+    'step4.kontrolllisteNote': 'All racers in Zielblatt order, with the entered run time or NAS, '
+      + 'NIZ, DIS. A second person compares it line by line with the Zielblatt; correct any '
+      + 'difference in step 3.',
+    'step4.kontrolllisteButton': 'Print Kontrollliste',
+    'step4.next': 'Then: save the race file and print the results in step 5.',
+    'step4.toStep5': 'Go to step 5',
+
+    'step5.results': 'Result lists',
+    'step5.resultsNote': 'Each list starts on a new A4 page. To send them to the clubs, choose '
+      + '“Save as PDF” in the print window.',
+    'step5.printButton': 'Print results / save as PDF',
+    'step5.items': 'Open items: {count}',
+    'step5.itemsNote': 'Printing works anyway. The open items then appear on the last page of '
+      + 'the results.',
+    'step5.noItems': 'No open items.',
+    'step5.saveFirst': 'The race data has changed since it was last saved. Best save the race '
+      + 'file first, so it matches the printed results.',
+    'step5.saveAndPrint': 'Save, then print',
+    'step5.printOnly': 'Print without saving',
+    'step5.archive': 'Archive',
+    'step5.archiveNote': 'After printing, for the archive: save the race file and download the '
+      + 'Excel file. The Excel file has the layout of the old Excel tool, with run times and NAS, '
+      + 'NIZ, DIS.',
 
     'anmeldung.pasted': 'pasted text',
     'anmeldung.line': '{source}, line {line}',

@@ -105,6 +105,19 @@
       category: values.category, roles: ROLES.filter((role) => values.roles.includes(role)) } };
   }
 
+  // The racers an Offener Punkt names, as jumps to step 3: a missing time goes to the racer's
+  // time field, anything else to the edit form. Similar club names come grouped by spelling, so
+  // the admin sees which racers carry which one.
+  function openItemRacers(race, item) {
+    const racers = item.ids.map((id) => MSK.race.racer(race, id))
+      .sort((a, b) => a.number - b.number);
+    const edit = item.kind !== 'noTime';
+    const link = (p) => ({ id: p.id, number: p.number, name: p.name, edit });
+    if (item.kind !== 'similarClubs') return [{ club: null, racers: racers.map(link) }];
+    return item.params.names.map((club) => ({ club,
+      racers: racers.filter((p) => p.club.trim() === club).map(link) }));
+  }
+
   // Steps
 
   function intro(body, number) {
@@ -605,14 +618,117 @@
     else document.getElementById(`time-${target.id}`).focus({ preventScroll: true });
   }
 
+  // The Offene Punkte in words, each with jumps to where it is fixed in step 3.
+  function openItemList(race, items) {
+    const jump = (r, text, attrs = {}) => button(text,
+      () => openStep(3, { id: r.id, edit: r.edit }), { class: 'button link', ...attrs });
+    return el('ul', { class: 'open-items' }, items.map((item) => {
+      const groups = openItemRacers(race, item);
+      let jumps;
+      if (item.kind === 'noTime' || item.kind === 'noYear') {
+        const r = groups[0].racers[0];
+        const text = t(`step4.fix.${item.kind}`);
+        jumps = jump(r, text, { 'aria-label': t('step4.fixLabel', { text, ...r }) });
+      } else {
+        jumps = groups.map((g) => el('p', { class: 'open-item-racers' },
+          g.club && el('span', { text: t('step4.club', { club: g.club }) }),
+          g.racers.map((r) => jump(r, t('step4.racer', r)))));
+      }
+      return el('li', { class: 'open-item' }, el('p', { text: MSK.text.openItem(item) }), jumps);
+    }));
+  }
+
   function renderStep4(body) {
     intro(body, 4);
     if (missingRace(body)) return;
+    const race = session.race;
+    const items = MSK.checks.openItems(race);
+    const { best, cutoff } = MSK.rules.evaluate(race);
+    const fastest = best && MSK.race.racer(race, best.id);
+    const figure = (label, value) => el('div', { class: 'figure' },
+      el('dt', { text: label }), el('dd', { text: value }));
+
+    body.append(
+      el('div', { class: 'tasks' },
+        el('section', { class: 'task' },
+          el('h3', { text: t('step4.items') }),
+          items.length
+            ? [el('p', { text: t('step4.itemsNote') }), openItemList(race, items)]
+            : el('p', { class: 'all-clear', text: t('step4.noItems') })),
+        el('section', { class: 'task' },
+          el('h3', { text: t('step4.best') }),
+          el('p', { text: t('step4.bestNote') }),
+          el('dl', { class: 'figures' },
+            figure(t('step4.bestTime'), best ? MSK.time.format(best.time) : '–'),
+            figure(t('step4.cutoff'), cutoff === null ? '–' : String(cutoff))),
+          fastest
+            ? el('p', { class: 'best-by' },
+              t('step4.bestBy', { number: fastest.number, name: fastest.name, club: fastest.club }),
+              ' ',
+              button(t('step4.showRacer'), () => openStep(3, { id: fastest.id }),
+                { class: 'button link' }))
+            : el('p', { text: t('step4.noBest') }),
+          cutoff === null && el('p', { class: 'field-note warn', text: t('step4.noCutoff') })),
+        el('section', { class: 'task' },
+          el('h3', { text: t('step4.kontrollliste') }),
+          el('p', { text: t('step4.kontrolllisteNote') }),
+          el('div', { class: 'actions' },
+            button(t('step4.kontrolllisteButton'),
+              () => MSK.print.show(MSK.print.kontrollliste(session.race)),
+              { id: 'step4-kontrollliste' })))),
+      el('p', { text: t('step4.next') }),
+      el('div', { class: 'actions' }, button(t('step4.toStep5'), () => openStep(5))));
   }
 
   function renderStep5(body) {
     intro(body, 5);
     if (missingRace(body)) return;
+    const race = session.race;
+    const items = MSK.checks.openItems(race);
+
+    const printNow = () => {
+      choice.hidden = true;
+      MSK.print.show(MSK.print.ergebnisse(session.race));
+    };
+    // Unsaved changes get a choice rather than a block: the printout is what counts on race day.
+    const print = () => {
+      if (!session.changed) {
+        printNow();
+        return;
+      }
+      choice.hidden = false;
+      saveFirst.focus();
+    };
+    const saveFirst = button(t('step5.saveAndPrint'), async () => {
+      await save();
+      if (!session.changed) printNow();
+    }, { id: 'step5-save-print', class: 'button primary', 'aria-describedby': 'step5-save-note' });
+    const choice = el('div', { class: 'notice save-first', hidden: true },
+      el('p', { id: 'step5-save-note', text: t('step5.saveFirst') }),
+      el('div', { class: 'actions' },
+        saveFirst,
+        button(t('step5.printOnly'), printNow, { id: 'step5-print-only' })));
+
+    body.append(el('div', { class: 'tasks' },
+      el('section', { class: 'task' },
+        el('h3', { text: t('step5.results') }),
+        el('p', { text: t('step5.resultsNote') }),
+        el('div', { class: 'print-row' },
+          el('div', { class: 'actions' },
+            button(t('step5.printButton'), print, { id: 'step5-print', class: 'button primary' })),
+          el('div', { class: 'print-items' }, items.length ? [
+            el('p', { class: 'print-items-count',
+              text: t('step5.items', { count: items.length }) }),
+            openItemList(race, items),
+            el('p', { class: 'field-note', text: t('step5.itemsNote') }),
+          ] : el('p', { class: 'all-clear', text: t('step5.noItems') }))),
+        choice),
+      el('section', { class: 'task' },
+        el('h3', { text: t('step5.archive') }),
+        el('p', { text: t('step5.archiveNote') }),
+        el('div', { class: 'actions' },
+          button(t('save.button'), save, { id: 'step5-save' }),
+          button(t('step2.excelButton'), exportExcel, { id: 'step5-excel' })))));
   }
 
   // Rendering
@@ -912,7 +1028,7 @@
 
   const app = { session, t, rerender, renderHeader, openStep, showMessage, askToSave, edit,
     confirmReplace, replaceRace, save, chooseFile, openFile, download,
-    helpers: { startNumbers, racerOfHint, timeEntry, progress, racerFields } };
+    helpers: { startNumbers, racerOfHint, timeEntry, progress, racerFields, openItemRacers } };
   MSK.app = app;
 
   window.addEventListener('DOMContentLoaded', start);

@@ -167,3 +167,35 @@ test('the racer form names the first field that needs fixing', () => {
       number);
   }
 });
+
+const { openItemRacers } = MSK.app.helpers;
+
+test('an Offener Punkt leads to every racer it names, a missing time to the time field', () => {
+  const r = raceWith({ 'Damen Alpin': [1, 5] });
+  const [a, b, c, d, e] = r.racers;
+  for (const p of r.racers) race.setTime(r, p.id, 6000);
+  race.setTime(r, a.id, null);
+  race.updateRacer(r, b.id, { year: null });
+  race.updateRacer(r, e.id, { number: 3 });
+  race.updateRacer(r, d.id, { club: 'MV-Probe' });
+  const items = MSK.checks.openItems(r);
+  const of = (kind) => plain(openItemRacers(r, items.find((i) => i.kind === kind)));
+  const link = (p, edit) => ({ id: p.id, number: p.number, name: p.name, edit });
+  assert.deepStrictEqual(of('noTime'), [{ club: null, racers: [link(a, false)] }]);
+  assert.deepStrictEqual(of('noYear'), [{ club: null, racers: [link(b, true)] }]);
+  assert.deepStrictEqual(of('duplicateNumber'),
+    [{ club: null, racers: [link(c, true), link(e, true)] }]);
+});
+
+test('similar club names lead to their racers, grouped by spelling', () => {
+  const r = raceWith({ 'Damen Alpin': [1, 4] });
+  const [a, b, c, d] = r.racers;
+  race.updateRacer(r, b.id, { club: 'MV-Probe' });
+  race.updateRacer(r, d.id, { club: ' MV-Probe ' });
+  const item = MSK.checks.openItems(r).find((i) => i.kind === 'similarClubs');
+  const link = (p) => ({ id: p.id, number: p.number, name: p.name, edit: true });
+  assert.deepStrictEqual(plain(openItemRacers(r, item)), [
+    { club: 'MV Probe', racers: [link(a), link(c)] },
+    { club: 'MV-Probe', racers: [link(b), link(d)] },
+  ]);
+});

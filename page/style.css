@@ -525,7 +525,8 @@ textarea.mails {
   color: var(--muted);
 }
 
-.hints {
+.hints,
+.open-items {
   display: grid;
   gap: 0.6rem;
   margin: 0;
@@ -533,7 +534,8 @@ textarea.mails {
   list-style: none;
 }
 
-.hint {
+.hint,
+.open-item {
   display: grid;
   gap: 0.2rem;
   justify-items: start;
@@ -576,6 +578,68 @@ textarea.mails {
   padding: 1rem 1.25rem;
   border: 1px solid var(--line);
   border-radius: 0.5rem;
+}
+
+/* Steps 4 and 5 */
+
+.open-item-racers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+
+.all-clear {
+  padding: 0.6rem 0.9rem;
+  font-weight: 600;
+  color: var(--ok);
+  background: #edf7ee;
+  border-left: 0.3rem solid var(--ok);
+  border-radius: 0.25rem;
+}
+
+.best-by .button.link {
+  min-height: 0;
+}
+
+/* The open items stand beside the print button, wrapping below it on a narrow window. */
+.print-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem 1.5rem;
+  justify-self: stretch;
+}
+
+.print-items {
+  flex: 1 1 18rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.print-items-count {
+  font-weight: 700;
+}
+
+/* Before race day every racer is still an open item; the list must not push the rest away. */
+.print-items .open-items {
+  max-height: 18rem;
+  overflow-y: auto;
+}
+
+.print-items .open-item {
+  padding: 0.4rem 0.7rem;
+  font-size: 0.95rem;
+}
+
+.save-first {
+  display: grid;
+  gap: 0.6rem;
+  justify-self: stretch;
+}
+
+.save-first[hidden] {
+  display: none;
 }
 
 /* Step 3 */
