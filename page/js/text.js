@@ -80,6 +80,71 @@
     'step5.intro': 'Die Ergebnisse werden aus den Renndaten berechnet: Kategorien, Kapellmeister, '
       + 'Obmänner, Fähnriche und Mannschaften. Vor dem Drucken die Renndatei speichern.',
 
+    'step1.race': 'Das Rennen',
+    'step1.raceNote': 'Diese Angaben stehen so oben auf jedem Ausdruck. Nötig ist nur das Datum.',
+    'step1.date': 'Datum des Rennens',
+    'step1.name': 'Name des Rennens',
+    'step1.place': 'Ort',
+    'step1.start': 'Start',
+    'step1.judges': 'Kampfrichter',
+    'step1.cutoff': 'Stichjahrgang für die Alterspunkte: {year} (Rennjahr minus 30).',
+    'step1.cutoffMissing': 'Aus dem Datum ergibt sich der Stichjahrgang für die Alterspunkte.',
+    'step1.mails': 'Anmelde-E-Mails',
+    'step1.mailsNote': 'Den Text aller Anmelde-E-Mails hier einfügen, gerne alle auf einmal. Als '
+      + 'Textdatei gespeicherte E-Mails lassen sich auch auf dieses Feld ziehen.',
+    'step1.files': 'Hinzugefügte Dateien:',
+    'step1.fileCount': '{name} – Anmeldungen: {count}',
+    'step1.fileNone': '{name} – keine Anmeldung gefunden',
+    'step1.clearFiles': 'Dateien entfernen',
+    'step1.unreadable': '„{name}“ lässt sich nicht lesen.',
+    'step1.replaceNote': 'Es gibt schon eine Startliste mit {count} Läufern. Eine neue Startliste '
+      + 'ersetzt sie samt allen Laufzeiten und Korrekturen, und die Startnummern können sich '
+      + 'ändern. Deshalb nur, solange die Starterliste noch nicht verschickt ist.',
+    'step1.create': 'Startliste erstellen',
+    'step1.recreate': 'Startliste neu erstellen',
+    'step1.needDate': 'Zuerst oben das Datum des Rennens eintragen.',
+    'step1.needText': 'Zuerst den Text der Anmelde-E-Mails in das Feld einfügen.',
+    'step1.result': 'Die Startliste',
+    'step1.registrations': 'Anmeldungen',
+    'step1.racers': 'Läufer',
+    'step1.hintCount': 'Hinweise',
+    'step1.category': 'Kategorie',
+    'step1.count': 'Läufer',
+    'step1.numbers': 'Startnummern',
+    'step1.free': 'Frei für Nachmeldungen',
+    'step1.freeFrom': 'ab {number}',
+    'step1.hints': 'Hinweise zu den Anmeldungen',
+    'step1.hintsIntro': 'Jeder Hinweis braucht eine Entscheidung: den Läufer in Schritt 3 '
+      + 'korrigieren oder beim Verein nachfragen.',
+    'step1.noHints': 'Keine Hinweise: Die Anmeldungen sind vollständig.',
+    'step1.hintsLater': 'Die Hinweise zu den Anmeldungen zeigt die Seite nur gleich nach dem '
+      + 'Erstellen der Startliste.',
+    'step1.from': 'Anmeldung: {text}',
+    'step1.showRacer': 'In Schritt 3 öffnen',
+    'step1.saveNow': 'Die Startliste ist erstellt. Jetzt die Renndatei speichern, damit sie '
+      + 'nicht verloren geht.',
+    'step1.next': 'Danach: die Hinweise klären, die Renndatei speichern und in Schritt 2 die '
+      + 'Starterliste drucken.',
+    'step1.toStep2': 'Zu Schritt 2',
+
+    'step2.starterliste': 'Starterliste',
+    'step2.starterlisteNote': 'Startnummer, Name, Verein und Jahrgang, nach Kategorien. Für den '
+      + 'Start und für die Vereine: Zum Verschicken im Druckfenster „Als PDF speichern“ wählen.',
+    'step2.starterlisteButton': 'Starterliste drucken',
+    'step2.zielblatt': 'Zielblatt',
+    'step2.zielblattNote': 'Alle Läufer nach Startnummer, mit leeren Spalten für die Laufzeit und '
+      + 'NAS, NIZ, DIS. Für das Ziel, zum Ausfüllen von Hand.',
+    'step2.zielblattButton': 'Zielblatt drucken',
+    'step2.excel': 'Excel-Datei',
+    'step2.excelNote': 'Die Startliste im Aufbau des alten Excel-Werkzeugs: für das Archiv, oder '
+      + 'um die Zeilen in das alte Excel-Werkzeug zu kopieren.',
+    'step2.excelButton': 'Excel-Datei herunterladen',
+    'step2.excelDone': 'Die Excel-Datei „{name}“ ist heruntergeladen, meist in den Ordner '
+      + 'Downloads.',
+
+    'anmeldung.pasted': 'eingefügter Text',
+    'anmeldung.line': '{source}, Zeile {line}',
+
     'hint.noClub': 'Eine Anmeldung hat keinen Musikverein.',
     'hint.noStamp': '„{club}“ hat kein Datum/Uhrzeit und kommt deshalb nach den anderen '
       + 'Anmeldungen.',
@@ -190,6 +255,70 @@
     'step5.intro': 'The results are computed from the race data: categories, Kapellmeister, '
       + 'Obmänner, Fähnriche and teams. Save the race file before printing.',
 
+    'step1.race': 'The race',
+    'step1.raceNote': 'These details head every printout as they are written here. Only the date '
+      + 'is required.',
+    'step1.date': 'Race date',
+    'step1.name': 'Name of the race',
+    'step1.place': 'Place',
+    'step1.start': 'Start',
+    'step1.judges': 'Judges (Kampfrichter)',
+    'step1.cutoff': 'Cutoff year for the age points: {year} (race year minus 30).',
+    'step1.cutoffMissing': 'The date gives the cutoff year for the age points.',
+    'step1.mails': 'Registration e-mails',
+    'step1.mailsNote': 'Paste the text of all registration e-mails here, all at once is fine. '
+      + 'E-mails saved as text files can also be dragged onto this box.',
+    'step1.files': 'Added files:',
+    'step1.fileCount': '{name} – registrations: {count}',
+    'step1.fileNone': '{name} – no registration found',
+    'step1.clearFiles': 'Remove files',
+    'step1.unreadable': '“{name}” cannot be read.',
+    'step1.replaceNote': 'There already is a start list with {count} racers. A new start list '
+      + 'replaces it with all run times and corrections, and start numbers may change. So only '
+      + 'do this while the Starterliste has not been sent out.',
+    'step1.create': 'Create start list',
+    'step1.recreate': 'Create start list again',
+    'step1.needDate': 'Enter the race date above first.',
+    'step1.needText': 'Paste the text of the registration e-mails into the box first.',
+    'step1.result': 'The start list',
+    'step1.registrations': 'Registrations',
+    'step1.racers': 'Racers',
+    'step1.hintCount': 'Notes',
+    'step1.category': 'Category',
+    'step1.count': 'Racers',
+    'step1.numbers': 'Start numbers',
+    'step1.free': 'Free for late entries',
+    'step1.freeFrom': 'from {number}',
+    'step1.hints': 'Notes on the registrations',
+    'step1.hintsIntro': 'Each note needs a decision: correct the racer in step 3 or ask the '
+      + 'club.',
+    'step1.noHints': 'No notes: the registrations are complete.',
+    'step1.hintsLater': 'The notes on the registrations show only right after the start list is '
+      + 'created.',
+    'step1.from': 'Registration: {text}',
+    'step1.showRacer': 'Open in step 3',
+    'step1.saveNow': 'The start list is ready. Save the race file now so it is not lost.',
+    'step1.next': 'Then: settle the notes, save the race file and print the Starterliste in '
+      + 'step 2.',
+    'step1.toStep2': 'Go to step 2',
+
+    'step2.starterliste': 'Starterliste',
+    'step2.starterlisteNote': 'Start number, name, club and year of birth, by category. For the '
+      + 'start and for the clubs: to send it, choose “Save as PDF” in the print window.',
+    'step2.starterlisteButton': 'Print Starterliste',
+    'step2.zielblatt': 'Zielblatt',
+    'step2.zielblattNote': 'All racers by start number, with empty columns for the run time and '
+      + 'NAS, NIZ, DIS. For the finish, to fill in by hand.',
+    'step2.zielblattButton': 'Print Zielblatt',
+    'step2.excel': 'Excel file',
+    'step2.excelNote': 'The start list in the layout of the old Excel tool: for the archive, or to '
+      + 'copy the rows into the old Excel tool.',
+    'step2.excelButton': 'Download Excel file',
+    'step2.excelDone': 'The Excel file “{name}” is downloaded, usually to the Downloads folder.',
+
+    'anmeldung.pasted': 'pasted text',
+    'anmeldung.line': '{source}, line {line}',
+
     'hint.noClub': 'A registration has no club (Musikverein).',
     'hint.noStamp': '“{club}” has no date and time, so it comes after the other registrations.',
     'hint.slotWithoutName': 'A racer without a name but with year of birth {year} is left out.',
@@ -249,6 +378,20 @@
     return t(`hint.${key}`, params);
   }
 
+  // The Anmeldung a Hinweis came from: club, time of sending, file and line. '' for a Hinweis
+  // about the whole Startliste.
+  function hintSource(h) {
+    const parts = [];
+    if (h.club) parts.push(h.club);
+    const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(h.stamp || '');
+    if (m) parts.push(dateTime(new Date(m[1], m[2] - 1, m[3], m[4], m[5])));
+    if (h.line !== null && h.line !== undefined) {
+      parts.push(t('anmeldung.line', { source: h.source || t('anmeldung.pasted'),
+        line: h.line }));
+    }
+    return parts.join(' · ');
+  }
+
   // An Offener Punkt from MSK.checks.openItems.
   function openItem(item) {
     const params = { ...item.params, count: item.ids.length };
@@ -270,7 +413,7 @@
   }
 
   const browserLanguage = typeof navigator === 'undefined' ? '' : navigator.language;
-  const text = { lang: chooseLanguage(browserLanguage), t, hint, openItem, parseError, dateTime,
-    chooseLanguage, strings };
+  const text = { lang: chooseLanguage(browserLanguage), t, hint, hintSource, openItem, parseError,
+    dateTime, chooseLanguage, strings };
   MSK.text = text;
 })(window.MSK);

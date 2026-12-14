@@ -23,6 +23,46 @@
   const button = (text, onclick, attrs = {}) => el('button',
     { type: 'button', class: 'button', text, onclick, ...attrs });
 
+  // Helpers without the document
+
+  // Per category: the number of racers, their lowest and highest start number, and the numbers
+  // free for late entries as [from, to] ranges, lowest first, as MSK.race.proposeNumber hands
+  // them out. Free numbers lie between the category's first number and the next category's;
+  // when there are none, late entries follow the highest start number: [after, null].
+  function startNumbers(race) {
+    const { CATEGORIES } = MSK.anmeldungen;
+    const numbersOf = (c) => race.racers.filter((p) => p.category === c).map((p) => p.number);
+    const taken = new Set(race.racers.map((p) => p.number));
+    const after = Math.max(0, ...taken) + 1;
+    return CATEGORIES.map((category, i) => {
+      const own = numbersOf(category);
+      const next = CATEGORIES.slice(i + 1).map(numbersOf).find((numbers) => numbers.length);
+      const free = [];
+      if (own.length && next) {
+        for (let n = Math.min(...own); n < Math.min(...next); n++) {
+          if (taken.has(n)) continue;
+          const range = free[free.length - 1];
+          if (range && range[1] === n - 1) range[1] = n;
+          else free.push([n, n]);
+        }
+      }
+      if (!free.length) free.push([after, null]);
+      return { category, count: own.length, first: own.length ? Math.min(...own) : null,
+        last: own.length ? Math.max(...own) : null, free };
+    });
+  }
+
+  // The id of the racer a Hinweis is about, when that racer is in the race data: same name in
+  // any word order, and the Hinweis's club when it has one. Null otherwise.
+  function racerOfHint(race, h) {
+    const name = h.params && h.params.name;
+    if (!name) return null;
+    const { nameKey } = MSK.anmeldungen;
+    const p = race.racers.find((r) => nameKey(r.name) === nameKey(name)
+      && (!h.club || r.club === h.club));
+    return p ? p.id : null;
+  }
+
   // Steps
 
   function intro(body, number) {
@@ -40,13 +80,229 @@
     return true;
   }
 
+  // Step 1 keeps what was entered before a Startliste exists, and the last Startliste made during
+  // this page visit with its Hinweise, which the race data does not hold.
+  const step1 = {
+    draft: Object.fromEntries(MSK.race.HEADER_FIELDS.map((key) => [key, ''])),
+    pasted: '',
+    files: [], // { name, text }
+    last: null, // { race, result }
+  };
+
+  const cutoffOf = (date) => MSK.race.cutoffYear({ header: { date } });
+  const currentHeader = () => (session.race ? session.race.header : step1.draft);
+
   function renderStep1(body) {
     intro(body, 1);
+    const race = session.race;
+    const error = el('div', { class: 'inline-error', role: 'alert' });
+    const fail = (text, field) => {
+      error.replaceChildren(el('p', { text }));
+      if (field) field.focus();
+    };
+    const clearError = () => error.replaceChildren();
+
+    const cutoff = el('p', { class: 'field-note', id: 'race-cutoff', 'aria-live': 'polite' });
+    const showCutoff = () => {
+      const year = cutoffOf(currentHeader().date);
+      cutoff.textContent = year ? t('step1.cutoff', { year }) : t('step1.cutoffMissing');
+    };
+    showCutoff();
+    // Typing goes straight into the race data once there is one; the step is not drawn anew, so
+    // the field keeps the focus.
+    const field = (key, attrs = {}) => el('div', { class: `field field-${key}` },
+      el('label', { for: `race-${key}`, text: t(`step1.${key}`) }),
+      el('input', { type: 'text', id: `race-${key}`, value: currentHeader()[key], ...attrs,
+        oninput: (event) => {
+          const value = event.target.value;
+          if (!session.race) step1.draft[key] = value;
+          else if (session.race.header[key] !== value) {
+            edit((r) => MSK.race.updateHeader(r, { [key]: value }));
+          }
+          if (key === 'date') showCutoff();
+          clearError();
+        } }),
+      key === 'date' && cutoff);
+    const dateField = field('date', { type: 'date', required: true,
+      'aria-describedby': 'race-cutoff' });
+
+    const textarea = el('textarea', { id: 'step1-mails', class: 'mails', rows: '12',
+      spellcheck: 'false', 'aria-describedby': 'step1-mails-note', value: step1.pasted,
+      oninput: () => {
+        step1.pasted = textarea.value;
+        clearError();
+      } });
+    const fileList = el('div', { class: 'files', 'aria-live': 'polite' });
+    const showFiles = () => fileList.replaceChildren(...(step1.files.length ? [
+      el('p', { text: t('step1.files') }),
+      el('ul', {}, step1.files.map((f) => {
+        const count = MSK.anmeldungen.read([f]).registrations.length;
+        return el('li', { class: count ? null : 'warn',
+          text: t(count ? 'step1.fileCount' : 'step1.fileNone', { name: f.name, count }) });
+      })),
+      el('div', { class: 'actions' }, button(t('step1.clearFiles'), () => {
+        step1.files = [];
+        showFiles();
+        textarea.focus();
+      })),
+    ] : []));
+    showFiles();
+
+    async function addFiles(event) {
+      zone.classList.remove('dragging');
+      const list = Array.from(event.dataTransfer?.files || []);
+      // A Renndatei dropped here opens as one, as anywhere else on the page.
+      if (!list.length || list.some((f) => /\.json$/i.test(f.name))) return;
+      event.preventDefault();
+      clearError();
+      for (const file of list) {
+        let text;
+        try {
+          text = await file.text();
+        } catch {
+          fail(t('step1.unreadable', { name: file.name }));
+          continue;
+        }
+        // The same file dropped twice would register every racer twice.
+        if (!step1.files.some((f) => f.name === file.name && f.text === text)) {
+          step1.files.push({ name: file.name, text });
+        }
+      }
+      showFiles();
+    }
+
+    const zone = el('div', { class: 'drop-zone',
+      ondragover: (event) => {
+        if (carriesFiles(event)) zone.classList.add('dragging');
+      },
+      ondragleave: (event) => {
+        if (!zone.contains(event.relatedTarget)) zone.classList.remove('dragging');
+      },
+      ondrop: addFiles },
+    el('label', { for: 'step1-mails', class: 'field-label', text: t('step1.mails') }),
+    el('p', { class: 'field-note', id: 'step1-mails-note', text: t('step1.mailsNote') }),
+    textarea,
+    fileList);
+
+    function create() {
+      const header = currentHeader();
+      if (!cutoffOf(header.date)) {
+        fail(t('step1.needDate'), document.getElementById('race-date'));
+        return;
+      }
+      const sources = [...step1.files];
+      if (step1.pasted.trim()) sources.push({ name: '', text: step1.pasted });
+      if (!sources.length) {
+        fail(t('step1.needText'), textarea);
+        return;
+      }
+      const result = MSK.anmeldungen.read(sources);
+      if (result.error) {
+        fail(MSK.text.hint({ kind: result.error }), textarea);
+        return;
+      }
+      const created = MSK.race.create(header, result);
+      const before = { ...step1 };
+      // Set before the replace, which draws the step anew with them.
+      Object.assign(step1, { pasted: '', files: [], last: { race: created, result } });
+      if (!replaceRace(created)) {
+        Object.assign(step1, before);
+        return;
+      }
+      askToSave(t('step1.saveNow'));
+      document.getElementById('step1-result').focus();
+    }
+
+    body.append(
+      el('fieldset', { class: 'form-section' },
+        el('legend', { text: t('step1.race') }),
+        el('p', { class: 'field-note', text: t('step1.raceNote') }),
+        el('div', { class: 'fields' },
+          dateField,
+          field('name'),
+          field('place'),
+          field('start'),
+          field('judges'))),
+      el('div', { class: 'form-section' },
+        zone,
+        race && el('p', { class: 'notice',
+          text: t('step1.replaceNote', { count: race.racers.length }) }),
+        el('div', { class: 'actions' },
+          button(t(race ? 'step1.recreate' : 'step1.create'), create,
+            { id: 'step1-create', class: 'button primary' })),
+        error),
+      race && startlisteResult(race));
+  }
+
+  function numbersText(first, last) {
+    if (first === null) return '–';
+    return first === last ? String(first) : `${first}–${last}`;
+  }
+
+  // The Startliste in the race data, with the Hinweise when it was made during this page visit.
+  function startlisteResult(race) {
+    const result = step1.last && step1.last.race === race ? step1.last.result : null;
+    const figure = (label, value) => el('div', { class: 'figure' },
+      el('dt', { text: label }), el('dd', { text: String(value) }));
+    const cells = (tag, values) => el('tr', {}, values.map((text) => el(tag, { text })));
+    const free = (ranges) => ranges.map(([from, to]) => (to === null
+      ? t('step1.freeFrom', { number: from }) : numbersText(from, to))).join(', ');
+
+    return el('section', { class: 'result' },
+      el('h3', { id: 'step1-result', tabindex: '-1', text: t('step1.result') }),
+      el('dl', { class: 'figures' },
+        result && figure(t('step1.registrations'), result.registrations.length),
+        figure(t('step1.racers'), race.racers.length),
+        result && figure(t('step1.hintCount'), result.hints.length)),
+      el('table', { class: 'summary' },
+        el('thead', {}, cells('th', [t('step1.category'), t('step1.count'), t('step1.numbers'),
+          t('step1.free')])),
+        el('tbody', {}, startNumbers(race).map((s) => cells('td', [s.category, String(s.count),
+          numbersText(s.first, s.last), free(s.free)])))),
+      el('h3', { text: t('step1.hints') }),
+      result ? hintList(race, result.hints)
+        : el('p', { class: 'field-note', text: t('step1.hintsLater') }),
+      el('p', { text: t('step1.next') }),
+      el('div', { class: 'actions' }, button(t('step1.toStep2'), () => openStep(2))));
+  }
+
+  function hintList(race, hints) {
+    if (!hints.length) return el('p', { text: t('step1.noHints') });
+    return [
+      el('p', { text: t('step1.hintsIntro') }),
+      el('ol', { class: 'hints' }, hints.map((h) => {
+        const where = MSK.text.hintSource(h);
+        const id = racerOfHint(race, h);
+        return el('li', { class: 'hint' },
+          el('p', { text: MSK.text.hint(h) }),
+          where
+            ? el('p', { class: 'hint-source', text: t('step1.from', { text: where }) }) : null,
+          id && button(t('step1.showRacer'), () => openStep(3, { id }),
+            { class: 'button link' }));
+      })),
+    ];
+  }
+
+  const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+
+  function exportExcel() {
+    const name = MSK.xlsx.fileName(session.race, new Date());
+    download(name, MSK.xlsx.workbook(session.race), XLSX_TYPE);
+    showMessage(t('step2.excelDone', { name }));
   }
 
   function renderStep2(body) {
     intro(body, 2);
     if (missingRace(body)) return;
+    const task = (key, action) => el('section', { class: 'task' },
+      el('h3', { text: t(`step2.${key}`) }),
+      el('p', { text: t(`step2.${key}Note`) }),
+      el('div', { class: 'actions' },
+        button(t(`step2.${key}Button`), action, { id: `step2-${key}` })));
+    body.append(el('div', { class: 'tasks' },
+      task('starterliste', () => MSK.print.show(MSK.print.starterliste(session.race))),
+      task('zielblatt', () => MSK.print.show(MSK.print.zielblatt(session.race))),
+      task('excel', exportExcel)));
   }
 
   function renderStep3(body) {
@@ -350,7 +606,8 @@
   }
 
   const app = { session, t, rerender, renderHeader, openStep, showMessage, askToSave, edit,
-    confirmReplace, replaceRace, save, chooseFile, openFile, download };
+    confirmReplace, replaceRace, save, chooseFile, openFile, download,
+    helpers: { startNumbers, racerOfHint } };
   MSK.app = app;
 
   window.addEventListener('DOMContentLoaded', start);
