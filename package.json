@@ -1,0 +1,8 @@
+{
+  "name": "musikantenskirennen-auswertung",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"page/test/*.test.mjs\"",
+    "build": "node tools/build-page.mjs"
+  }
+}
