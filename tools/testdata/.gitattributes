@@ -1,0 +1,2 @@
+# Keep Windows line endings: this file tests that the tool reads them
+anmeldungen/*-crlf.txt -text
