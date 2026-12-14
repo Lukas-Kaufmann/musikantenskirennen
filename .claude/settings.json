@@ -1,0 +1,5 @@
+{
+  "env": {
+    "LOVELY_BAYMAX_PUSH_DEFAULT": "allow"
+  }
+}
