@@ -8,6 +8,8 @@
   const VERSION = 1;
   const HEADER_FIELDS = ['name', 'date', 'place', 'start', 'judges'];
   const RACER_FIELDS = ['number', 'name', 'club', 'year', 'category', 'roles'];
+  // A typo like 460000000 would make the free-number search count up to it on every redraw.
+  const MAX_NUMBER = 9999;
   const STATUSES = ['NAS', 'NIZ', 'DIS'];
   // Age points count from the year racers turn this old in the race year (rules.md).
   const AGE = 30;
@@ -121,5 +123,5 @@
   }
 
   MSK.race = { create, cutoffYear, freeNumbers, proposeNumber, racer, setTime, setStatus,
-    addRacer, updateRacer, removeRacer, updateHeader, FORMAT, VERSION, HEADER_FIELDS, STATUSES };
+    addRacer, updateRacer, removeRacer, updateHeader, FORMAT, VERSION, HEADER_FIELDS, STATUSES, MAX_NUMBER };
 })(window.MSK);

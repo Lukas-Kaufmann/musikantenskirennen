@@ -83,7 +83,7 @@
     if (!CATEGORIES.includes(values.category)) {
       return { error: 'step3.needCategory', field: 'category' };
     }
-    if (!/^\d+$/.test(number) || Number(number) < 1) {
+    if (!/^\d+$/.test(number) || Number(number) < 1 || Number(number) > MSK.race.MAX_NUMBER) {
       return { error: 'step3.badNumber', field: 'number' };
     }
     return { fields: { number: Number(number), name, club, year: year ? Number(year) : null,
@@ -360,7 +360,7 @@
         !values.category && el('option', { value: '', text: t('step3.chooseCategory') }),
         CATEGORIES.map((c) => el('option', { value: c, text: c }))),
       number: input('number', values.number === null ? '' : String(values.number),
-        { inputmode: 'numeric', 'aria-describedby': fieldId('number-note') }),
+        { inputmode: 'numeric', maxlength: '4', 'aria-describedby': fieldId('number-note') }),
     };
     const roleBoxes = ROLES.map((role, i) => el('input', { type: 'checkbox',
       id: fieldId(`role-${i}`), value: role, checked: values.roles.includes(role) }));
@@ -995,6 +995,7 @@
   function start() {
     document.documentElement.lang = MSK.text.lang;
     document.title = t('app.title');
+    document.getElementById('print-hint').textContent = t('print.hint');
     session = MSK.storage.createSession({ storage: browserStorage() });
     app.session = session;
     session.restore();

@@ -50,6 +50,9 @@
 
     'message.close': 'Schließen',
 
+    'print.hint': 'Bitte mit den Knöpfen der Seite drucken: Starterliste und Zielblatt in '
+      + 'Schritt 2, Kontrollliste in Schritt 4, Ergebnisse in Schritt 5.',
+
     'step.label': 'Schritt {number}',
     'step.when': 'Wann: {text}',
     'step.needs': 'Braucht: {text}',
@@ -185,7 +188,7 @@
     'step3.needClub': 'Bitte den Musikverein eintragen.',
     'step3.badYear': 'Der Jahrgang ist eine Jahreszahl wie 1985, oder leer, wenn er unbekannt ist.',
     'step3.needCategory': 'Bitte die Kategorie wählen.',
-    'step3.badNumber': 'Die Startnummer ist eine ganze Zahl ab 1.',
+    'step3.badNumber': 'Die Startnummer ist eine ganze Zahl von 1 bis 9999.',
     'step3.apply': 'Übernehmen',
     'step3.cancel': 'Abbrechen',
     'step3.remove': 'Läufer entfernen',
@@ -332,6 +335,9 @@
 
     'message.close': 'Close',
 
+    'print.hint': 'Please print with the page’s buttons: Starterliste and Zielblatt in step 2, '
+      + 'Kontrollliste in step 4, Ergebnisse in step 5.',
+
     'step.label': 'Step {number}',
     'step.when': 'When: {text}',
     'step.needs': 'Needs: {text}',
@@ -465,7 +471,7 @@
     'step3.needClub': 'Please enter the club.',
     'step3.badYear': 'The year of birth is a year like 1985, or empty if it is unknown.',
     'step3.needCategory': 'Please choose the category.',
-    'step3.badNumber': 'The start number is a whole number from 1 up.',
+    'step3.badNumber': 'The start number is a whole number from 1 to 9999.',
     'step3.apply': 'Apply',
     'step3.cancel': 'Cancel',
     'step3.remove': 'Remove racer',

@@ -162,10 +162,11 @@ test('the racer form names the first field that needs fixing', () => {
   }
   assert.deepStrictEqual(error({ category: '' }),
     { error: 'step3.needCategory', field: 'category' });
-  for (const number of ['', '0', '-3', '3.5', 'x']) {
+  for (const number of ['', '0', '-3', '3.5', 'x', '10000', '460000000']) {
     assert.deepStrictEqual(error({ number }), { error: 'step3.badNumber', field: 'number' },
       number);
   }
+  assert.equal(racerFields(form({ number: '9999' })).fields.number, 9999);
 });
 
 const { openItemRacers } = MSK.app.helpers;

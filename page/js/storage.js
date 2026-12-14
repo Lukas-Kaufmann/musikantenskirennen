@@ -27,6 +27,7 @@
 
   function validRacer(p) {
     return isObject(p) && isText(p.id) && p.id !== '' && Number.isInteger(p.number)
+      && p.number >= 1 && p.number <= MSK.race.MAX_NUMBER
       && isText(p.name) && isText(p.club) && (p.year === null || Number.isInteger(p.year))
       && CATEGORIES.includes(p.category)
       && Array.isArray(p.roles) && p.roles.every((role) => ROLES.includes(role))

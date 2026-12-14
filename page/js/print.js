@@ -146,9 +146,13 @@
     return printout('ergebnisse', pages);
   }
 
-  // Browser only: the print CSS shows the print area alone, so the dialog prints just this.
+  // Browser only: the print CSS shows the print area alone, and only while `printing` is set, so
+  // a later Ctrl+P prints a hint instead of this printout, which may be outdated by then.
   function show(html) {
     document.getElementById('print-area').innerHTML = html;
+    document.body.classList.add('printing');
+    window.addEventListener('afterprint', () => document.body.classList.remove('printing'),
+      { once: true });
     window.print();
   }
 

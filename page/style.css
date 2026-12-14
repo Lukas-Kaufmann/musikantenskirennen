@@ -875,7 +875,8 @@ input.time[aria-invalid="true"] {
   }
 }
 
-#print-area {
+#print-area,
+#print-hint {
   display: none;
 }
 
@@ -886,8 +887,18 @@ input.time[aria-invalid="true"] {
     display: none;
   }
 
-  #print-area {
+  /* Ctrl+P or the browser menu print the hint; a print button shows its printout instead. */
+  #print-hint {
     display: block;
+    font-size: 14pt;
+  }
+
+  body.printing #print-area {
+    display: block;
+  }
+
+  body.printing #print-hint {
+    display: none;
   }
 
   body {

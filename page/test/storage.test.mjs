@@ -151,6 +151,8 @@ test('reading rejects a Renndatei with broken racers or header', () => {
     (d) => { delete d.racers[0].id; },
     (d) => { d.racers[1].id = d.racers[0].id; },
     (d) => { d.racers[0].number = '1'; },
+    (d) => { d.racers[0].number = 0; },
+    (d) => { d.racers[0].number = 10000; },
     (d) => { d.racers[0].name = null; },
     (d) => { d.racers[0].club = 3; },
     (d) => { d.racers[0].year = '1980'; },
