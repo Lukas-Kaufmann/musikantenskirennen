@@ -43,6 +43,11 @@
       + 'gespeichert. Die echten Renndaten bleiben unverändert.',
     'probelauf.end': 'Probelauf beenden',
 
+    'stale.text': 'Diese Seite ist nicht mehr aktuell: Die Renndaten wurden in einem anderen '
+      + 'Fenster oder Tab geändert. Hier wird nichts mehr gespeichert. Bitte neu laden, dann geht '
+      + 'es mit den aktuellen Renndaten weiter.',
+    'stale.reload': 'Neu laden',
+
     'message.close': 'Schließen',
 
     'step.label': 'Schritt {number}',
@@ -200,6 +205,7 @@
       + 'Ergebnisse.',
     'step4.noItems': 'Keine offenen Punkte: Die Renndaten sind vollständig.',
     'step4.fix.noTime': 'Laufzeit oder NAS, NIZ, DIS eintragen',
+    'step4.fix.zeroTime': 'Laufzeit korrigieren',
     'step4.fix.noYear': 'Jahrgang eintragen',
     'step4.fixLabel': '{text}: Nr. {number} {name}',
     'step4.racer': 'Nr. {number} {name}',
@@ -267,6 +273,8 @@
       + '„Musikverein: …“, so wie in den E-Mails der Website.',
 
     'item.noTime': 'Nr. {number} {name}: keine Laufzeit und weder NAS, NIZ noch DIS.',
+    'item.zeroTime': 'Nr. {number} {name}: Laufzeit 0:00. Bitte mit dem Zielblatt prüfen – als '
+      + 'Bestzeit fiele damit jeder Altersbonus weg.',
     'item.noYear': 'Nr. {number} {name}: Der Jahrgang fehlt, es zählen keine Alterspunkte.',
     'item.similarClubs': 'Ähnliche Vereinsnamen: {names}. Eine Mannschaft oder getrennte?',
     'item.duplicateNumber': 'Die Startnummer {number} ist {count}-mal vergeben.',
@@ -317,6 +325,10 @@
     'probelauf.banner': 'Trial run – sample data, none of it is kept in this browser. The real '
       + 'race data stays unchanged.',
     'probelauf.end': 'End trial run',
+
+    'stale.text': 'This page is out of date: the race data was changed in another window or tab. '
+      + 'Nothing is saved here any more. Reload to continue with the current race data.',
+    'stale.reload': 'Reload',
 
     'message.close': 'Close',
 
@@ -471,6 +483,7 @@
       + 'Printing works anyway; open items then appear on the last page of the results.',
     'step4.noItems': 'No open items: the race data is complete.',
     'step4.fix.noTime': 'Enter run time or NAS, NIZ, DIS',
+    'step4.fix.zeroTime': 'Correct the run time',
     'step4.fix.noYear': 'Enter year of birth',
     'step4.fixLabel': '{text}: no. {number} {name}',
     'step4.racer': 'No. {number} {name}',
@@ -534,6 +547,8 @@
       + 'as in the website’s e-mails.',
 
     'item.noTime': 'No. {number} {name}: no run time and no NAS, NIZ or DIS.',
+    'item.zeroTime': 'No. {number} {name}: run time 0:00. Check it against the Zielblatt – as the '
+      + 'best time it sets every age bonus to zero.',
     'item.noYear': 'No. {number} {name}: the year of birth is missing, so no age points count.',
     'item.similarClubs': 'Similar club names: {names}. One team or separate ones?',
     'item.duplicateNumber': 'Start number {number} is given {count} times.',

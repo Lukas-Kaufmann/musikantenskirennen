@@ -176,7 +176,8 @@ h1 {
   background: var(--focus);
 }
 
-.probelauf-banner {
+.probelauf-banner,
+.stale-banner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

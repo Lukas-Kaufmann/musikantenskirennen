@@ -175,6 +175,7 @@ test('an Offener Punkt leads to every racer it names, a missing time to the time
   const [a, b, c, d, e] = r.racers;
   for (const p of r.racers) race.setTime(r, p.id, 6000);
   race.setTime(r, a.id, null);
+  race.setTime(r, d.id, 0);
   race.updateRacer(r, b.id, { year: null });
   race.updateRacer(r, e.id, { number: 3 });
   race.updateRacer(r, d.id, { club: 'MV-Probe' });
@@ -182,6 +183,7 @@ test('an Offener Punkt leads to every racer it names, a missing time to the time
   const of = (kind) => plain(openItemRacers(r, items.find((i) => i.kind === kind)));
   const link = (p, edit) => ({ id: p.id, number: p.number, name: p.name, edit });
   assert.deepStrictEqual(of('noTime'), [{ club: null, racers: [link(a, false)] }]);
+  assert.deepStrictEqual(of('zeroTime'), [{ club: null, racers: [link(d, false)] }]);
   assert.deepStrictEqual(of('noYear'), [{ club: null, racers: [link(b, true)] }]);
   assert.deepStrictEqual(of('duplicateNumber'),
     [{ club: null, racers: [link(c, true), link(e, true)] }]);

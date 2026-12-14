@@ -104,6 +104,8 @@
       // The file saved to in place; it belongs to this race only.
       fileHandle: null,
       storageError: null,
+      // Set when another window of the page wrote the working copy after this one loaded it.
+      stale: false,
       now,
       restore,
       needsConfirmation,
@@ -115,7 +117,9 @@
     };
 
     function write() {
-      if (session.probelauf) return;
+      // A stale session's race is older than the working copy; writing it would erase what the
+      // other window stored.
+      if (session.probelauf || session.stale) return;
       try {
         storage.setItem(KEY, JSON.stringify({ race: session.race,
           lastSaved: session.lastSaved ? session.lastSaved.toISOString() : null,

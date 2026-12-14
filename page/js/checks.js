@@ -29,6 +29,8 @@
         params: { number: same[0].number } }));
     return [
       ...racers.filter((p) => p.time === null && p.status === null).map(single('noTime')),
+      // As the best time, 0:00 would wipe out every age bonus; most likely a typo.
+      ...racers.filter((p) => p.time === 0 && p.status === null).map(single('zeroTime')),
       ...racers.filter((p) => p.year === null).map(single('noYear')),
       ...similarClubs,
       ...duplicateNumber,

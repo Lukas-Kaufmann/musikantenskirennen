@@ -234,6 +234,19 @@ test('every edit of a real race writes the working copy once', () => {
   assert.equal(stored.race.racers[0].status, 'NAS');
 });
 
+test('a stale session writes nothing, so the newer working copy of another window stays', () => {
+  const store = fakeStorage();
+  const s = session(store);
+  s.replace(sampleRace());
+  const newer = store.data.get(KEY);
+  const writes = store.writes;
+  s.stale = true;
+  s.edit((r) => race.setTime(r, r.racers[0].id, 6834));
+  s.replace(sampleRace());
+  assert.equal(store.writes, writes);
+  assert.equal(store.data.get(KEY), newer);
+});
+
 test('an edit returns what the change returns, and a refused change writes nothing', () => {
   const store = fakeStorage();
   const s = session(store);

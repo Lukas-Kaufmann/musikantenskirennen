@@ -37,6 +37,14 @@ test('a racer without time and without NAS, NIZ or DIS is an Offener Punkt', () 
   ])), [{ kind: 'noTime', ids: ['r47'], params: { number: 47, name: 'Max Muster' } }]);
 });
 
+test('a run time of 0:00 is an Offener Punkt, unless NAS, NIZ or DIS is set', () => {
+  assert.deepStrictEqual(items(raceOf([
+    racer(1),
+    racer(9, { time: 0, name: 'Paul Null' }),
+    racer(10, { time: 0, status: 'DIS' }),
+  ])), [{ kind: 'zeroTime', ids: ['r9'], params: { number: 9, name: 'Paul Null' } }]);
+});
+
 test('a racer without Jahrgang is an Offener Punkt, with or without a time', () => {
   assert.deepStrictEqual(items(raceOf([
     racer(8, { year: null, name: 'Eva Muster' }),

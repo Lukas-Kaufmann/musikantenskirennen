@@ -30,6 +30,7 @@ const HINTS = [
 
 const OPEN_ITEMS = [
   { kind: 'noTime', ids: ['r47'], params: { number: 47, name: 'Max Muster' } },
+  { kind: 'zeroTime', ids: ['r9'], params: { number: 9, name: 'Paul Null' } },
   { kind: 'noYear', ids: ['r12'], params: { number: 12, name: 'Eva Muster' } },
   { kind: 'similarClubs', ids: ['r1', 'r2'], params: { names: ['MV Bizau', 'MV-Bizau'] } },
   { kind: 'duplicateNumber', ids: ['r3', 'r9'], params: { number: 3 } },
@@ -109,7 +110,8 @@ test('parameters are filled into the text', () => {
     assert.ok(mismatch.includes(part), mismatch);
   }
   assert.match(german.hint(HINTS[11]), /„MV Sonnenhalde“, „MV-Sonnenhalde“/);
-  assert.match(german.openItem(OPEN_ITEMS[3]), /Startnummer 3 .*2/);
+  assert.match(german.openItem(OPEN_ITEMS.find((i) => i.kind === 'duplicateNumber')),
+    /Startnummer 3 .*2/);
 });
 
 test('dates show the way the page language writes them', () => {

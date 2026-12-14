@@ -106,6 +106,7 @@
     const p = item.params;
     switch (item.kind) {
       case 'noTime': return `St.Nr ${p.number} ${p.name}: keine Zeit und kein NAS, NIZ oder DIS`;
+      case 'zeroTime': return `St.Nr ${p.number} ${p.name}: Laufzeit 0:00`;
       case 'noYear': return `St.Nr ${p.number} ${p.name}: Jahrgang fehlt`;
       case 'similarClubs': return `Ähnliche Vereinsnamen: ${p.names.join(', ')}`;
       case 'duplicateNumber': return `St.Nr ${p.number} ist mehrfach vergeben: `

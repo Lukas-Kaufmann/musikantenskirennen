@@ -236,12 +236,14 @@ test('the Offene Punkte name every kind of item in German', () => {
   const html = print.ergebnisse(raceOf([
     racer(1),
     racer(12, { year: null, name: 'Hans Huber' }),
+    racer(15, { time: 0, name: 'Paul Null' }),
     racer(20, { club: 'MV-Bizau' }),
     racer(21, { club: 'MV Bizau' }),
     racer(30, { name: 'Anna' }),
     racer(30, { id: 'r30b', name: 'Berta' }),
   ]));
   assert.deepStrictEqual(bodyRows(section(html, 'Offene Punkte')), [
+    ['St.Nr 15 Paul Null: Laufzeit 0:00'],
     ['St.Nr 12 Hans Huber: Jahrgang fehlt'],
     ['Ähnliche Vereinsnamen: MV Bizau, MV-Bizau'],
     ['St.Nr 30 ist mehrfach vergeben: Anna, Berta'],

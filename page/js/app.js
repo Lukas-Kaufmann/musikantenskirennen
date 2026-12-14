@@ -96,7 +96,7 @@
   function openItemRacers(race, item) {
     const racers = item.ids.map((id) => MSK.race.racer(race, id))
       .sort((a, b) => a.number - b.number);
-    const toForm = item.kind !== 'noTime';
+    const toForm = item.kind !== 'noTime' && item.kind !== 'zeroTime';
     const link = (p) => ({ id: p.id, number: p.number, name: p.name, edit: toForm });
     if (item.kind !== 'similarClubs') return [{ club: null, racers: racers.map(link) }];
     return item.params.names.map((club) => ({ club,
@@ -608,7 +608,7 @@
     return el('ul', { class: 'open-items' }, items.map((item) => {
       const groups = openItemRacers(race, item);
       let jumps;
-      if (item.kind === 'noTime' || item.kind === 'noYear') {
+      if (['noTime', 'zeroTime', 'noYear'].includes(item.kind)) {
         const r = groups[0].racers[0];
         const text = t(`step4.fix.${item.kind}`);
         jumps = jump(r, text, { 'aria-label': t('step4.fixLabel', { text, ...r }) });
@@ -748,7 +748,11 @@
     const saved = saveState();
     document.body.classList.toggle('probelauf', session.probelauf);
     const parts = [
-      session.probelauf && el('div', { class: 'probelauf-banner' },
+      session.stale && el('div', { class: 'stale-banner', role: 'alert' },
+        el('p', { text: t('stale.text') }),
+        button(t('stale.reload'), () => window.location.reload(),
+          { id: 'stale-reload', class: 'button primary' })),
+      !session.stale && session.probelauf && el('div', { class: 'probelauf-banner' },
         el('p', { text: t('probelauf.banner') }),
         button(t('probelauf.end'), endProbelauf, { id: 'probelauf-end' })),
       el('div', { class: 'header-row' },
@@ -756,7 +760,7 @@
           el('h1', { text: t('app.title') }),
           race && race.header.name && el('p', { class: 'race-name', text: race.header.name }),
           el('p', { class: `save-state ${saved.kind}`, text: saved.text })),
-        el('div', { class: 'actions' },
+        !session.stale && el('div', { class: 'actions' },
           button(t('save.button'), save,
             { id: 'save-button', class: 'button primary', disabled: !race }),
           button(t('open.button'), chooseFile, { id: 'open-button' }),
@@ -811,6 +815,8 @@
   function rerender() {
     renderHeader();
     renderSteps();
+    // A stale window shows its outdated data but takes no input until it is reloaded.
+    document.getElementById('app').inert = session.stale;
   }
 
   // Times and corrections are typed in step 3, so leaving it is the moment to save them.
@@ -1003,6 +1009,14 @@
     document.body.append(fileInput);
     document.addEventListener('dragover', onDragOver);
     document.addEventListener('drop', onDrop);
+    // Another window of the page stored the working copy; this window's race is outdated from now
+    // on, and only a reload brings the current one.
+    window.addEventListener('storage', (event) => {
+      if (event.key !== MSK.storage.KEY || session.stale) return;
+      session.stale = true;
+      state.message = null;
+      rerender();
+    });
     rerender();
   }
 
