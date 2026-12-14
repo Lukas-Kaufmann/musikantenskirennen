@@ -1,0 +1,995 @@
+{
+  "registrations": 17,
+  "racers": [
+    {
+      "number": 1,
+      "name": "Sophie Vögel",
+      "club": "MV Hinterberg 1",
+      "year": 2009,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 2,
+      "name": "Hanna Nenning",
+      "club": "MV Hinterberg 2",
+      "year": 1985,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 3,
+      "name": "Lena Hagspiel",
+      "club": "Bürgermusik Oberau",
+      "year": 1988,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 4,
+      "name": "Nadine Vögel",
+      "club": "MV Cäcilia Unterwald",
+      "year": 2006,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 5,
+      "name": "Hanna Gmeiner",
+      "club": "MV Sonnenhalde",
+      "year": 1998,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 6,
+      "name": "Anna Steurer",
+      "club": "Musikverein Talbach",
+      "year": 2002,
+      "category": "Damen Alpin",
+      "roles": [
+        "Fähnrich"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Sarah Österle",
+      "club": "MV Alpenrose Hochegg",
+      "year": 1989,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 8,
+      "name": "Laura Böhler",
+      "club": "MV-Sonnenhalde",
+      "year": 1995,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 9,
+      "name": "Julia Bereuter",
+      "club": "Trachtenkapelle Brunnwald",
+      "year": 1972,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 10,
+      "name": "Anna Steurer",
+      "club": "Musikverein Talbach",
+      "year": 2002,
+      "category": "Damen Alpin",
+      "roles": [
+        "Fähnrich"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Theresa Lässer",
+      "club": "MV Harmonie Kleinwalden",
+      "year": 1991,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 12,
+      "name": "Theresa Fässler",
+      "club": "MV Bergklang Lechau",
+      "year": 1961,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 13,
+      "name": "Hanna Natter",
+      "club": "Jugendkapelle Ried",
+      "year": 2007,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 14,
+      "name": "Anna Metzler",
+      "club": "MV Seeblick",
+      "year": 1982,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 15,
+      "name": "Lisa Felder",
+      "club": "MV Hinterberg 3",
+      "year": 1984,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 16,
+      "name": "Johanna Ölz",
+      "club": "Stadtmusik Feldau",
+      "year": 2005,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 17,
+      "name": "Lena Metzler",
+      "club": "MV Waldegg",
+      "year": 2002,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 18,
+      "name": "Eva Kaufmann-Moll",
+      "club": "MV Hinterberg 1",
+      "year": 1969,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 19,
+      "name": "Magdalena Böhler",
+      "club": "MV Hinterberg 2",
+      "year": 1987,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 20,
+      "name": "Nadine Natter",
+      "club": "Bürgermusik Oberau",
+      "year": 2006,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 21,
+      "name": "Anna Schedler",
+      "club": "MV Cäcilia Unterwald",
+      "year": 1998,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 22,
+      "name": "Monika Lässer",
+      "club": "MV Sonnenhalde",
+      "year": 2010,
+      "category": "Damen Alpin",
+      "roles": [
+        "Kapellmeister"
+      ]
+    },
+    {
+      "number": 23,
+      "name": "Laura Nenning",
+      "club": "MV Alpenrose Hochegg",
+      "year": 2003,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 24,
+      "name": "Eva Schedler",
+      "club": "MV-Sonnenhalde",
+      "year": 1970,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 25,
+      "name": "Sarah Muxel",
+      "club": "Musikverein Talbach",
+      "year": 1984,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 26,
+      "name": "Nadine Hagspiel",
+      "club": "MV Harmonie Kleinwalden",
+      "year": 1999,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 27,
+      "name": "Katharina Steurer",
+      "club": "MV Bergklang Lechau",
+      "year": 1959,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 28,
+      "name": "Lena Fetz",
+      "club": "MV Seeblick",
+      "year": 1982,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 29,
+      "name": "Lena Moosbrugger",
+      "club": "Stadtmusik Feldau",
+      "year": 1980,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 30,
+      "name": "Monika Ölz",
+      "club": "MV Waldegg",
+      "year": 1964,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 31,
+      "name": "Miriam Gmeiner",
+      "club": "MV Hinterberg 1",
+      "year": 1977,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 32,
+      "name": "Sarah Natter",
+      "club": "Bürgermusik Oberau",
+      "year": 2009,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 33,
+      "name": "Eva Schwarzmann",
+      "club": "MV Alpenrose Hochegg",
+      "year": 1994,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 34,
+      "name": "Simone Metzler",
+      "club": "MV Harmonie Kleinwalden",
+      "year": 1999,
+      "category": "Damen Alpin",
+      "roles": [
+        "Obmann",
+        "Fähnrich"
+      ]
+    },
+    {
+      "number": 35,
+      "name": "Rosa Simma",
+      "club": "MV Harmonie Kleinwalden",
+      "year": 2002,
+      "category": "Damen Alpin",
+      "roles": []
+    },
+    {
+      "number": 46,
+      "name": "Carmen Bischof",
+      "club": "MV Hinterberg 2",
+      "year": 2005,
+      "category": "Damen Snowboard",
+      "roles": []
+    },
+    {
+      "number": 47,
+      "name": "Monika Eberle",
+      "club": "MV Cäcilia Unterwald",
+      "year": 1962,
+      "category": "Damen Snowboard",
+      "roles": []
+    },
+    {
+      "number": 48,
+      "name": "Sophie Schedler",
+      "club": "Trachtenkapelle Brunnwald",
+      "year": 1971,
+      "category": "Damen Snowboard",
+      "roles": []
+    },
+    {
+      "number": 49,
+      "name": "Theresa Rüf",
+      "club": "MV Harmonie Kleinwalden",
+      "year": 1963,
+      "category": "Damen Snowboard",
+      "roles": []
+    },
+    {
+      "number": 50,
+      "name": "Carmen Rüf",
+      "club": "Jugendkapelle Ried",
+      "year": 2007,
+      "category": "Damen Snowboard",
+      "roles": []
+    },
+    {
+      "number": 51,
+      "name": "Carmen Feuerstein",
+      "club": "Stadtmusik Feldau",
+      "year": 1979,
+      "category": "Damen Snowboard",
+      "roles": []
+    },
+    {
+      "number": 52,
+      "name": "Lena Bechter",
+      "club": "MV Harmonie Kleinwalden",
+      "year": 1958,
+      "category": "Damen Snowboard",
+      "roles": []
+    },
+    {
+      "number": 53,
+      "name": "Marlene Albrecht",
+      "club": "Jugendkapelle Ried",
+      "year": 2006,
+      "category": "Damen Snowboard",
+      "roles": []
+    },
+    {
+      "number": 64,
+      "name": "Franz Moosbrugger",
+      "club": "MV Hinterberg 1",
+      "year": 1998,
+      "category": "Herren Snowboard",
+      "roles": [
+        "Fähnrich"
+      ]
+    },
+    {
+      "number": 65,
+      "name": "Tobias Willam",
+      "club": "MV Cäcilia Unterwald",
+      "year": 1971,
+      "category": "Herren Snowboard",
+      "roles": []
+    },
+    {
+      "number": 66,
+      "name": "Gebhard Schedler",
+      "club": "Musikverein Talbach",
+      "year": 1993,
+      "category": "Herren Snowboard",
+      "roles": []
+    },
+    {
+      "number": 67,
+      "name": "Matthias Mätzler",
+      "club": "MV-Sonnenhalde",
+      "year": 1974,
+      "category": "Herren Snowboard",
+      "roles": []
+    },
+    {
+      "number": 68,
+      "name": "Gebhard Schedler",
+      "club": "Musikverein Talbach",
+      "year": 1993,
+      "category": "Herren Snowboard",
+      "roles": []
+    },
+    {
+      "number": 69,
+      "name": "Bernhard Meusburger",
+      "club": "Jugendkapelle Ried",
+      "year": 2012,
+      "category": "Herren Snowboard",
+      "roles": []
+    },
+    {
+      "number": 70,
+      "name": "Anton Metzler",
+      "club": "MV Seeblick",
+      "year": 1994,
+      "category": "Herren Snowboard",
+      "roles": [
+        "Fähnrich"
+      ]
+    },
+    {
+      "number": 71,
+      "name": "Konrad Rusch",
+      "club": "Jugendkapelle Ried",
+      "year": 2011,
+      "category": "Herren Snowboard",
+      "roles": []
+    },
+    {
+      "number": 82,
+      "name": "Michael Fässler",
+      "club": "MV Hinterberg 1",
+      "year": 1963,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 83,
+      "name": "Raphael Willam",
+      "club": "MV Hinterberg 2",
+      "year": 1968,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 84,
+      "name": "Franz Greber",
+      "club": "Bürgermusik Oberau",
+      "year": 1966,
+      "category": "Herren Alpin",
+      "roles": [
+        "Kapellmeister",
+        "Obmann"
+      ]
+    },
+    {
+      "number": 85,
+      "name": "Simon Greber",
+      "club": "MV Cäcilia Unterwald",
+      "year": 1977,
+      "category": "Herren Alpin",
+      "roles": [
+        "Fähnrich"
+      ]
+    },
+    {
+      "number": 86,
+      "name": "Daniel Kohler",
+      "club": "MV Sonnenhalde",
+      "year": 1976,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 87,
+      "name": "Florian Schwarzmann",
+      "club": "Musikverein Talbach",
+      "year": 1996,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 88,
+      "name": "Daniel Willam",
+      "club": "MV Alpenrose Hochegg",
+      "year": 1964,
+      "category": "Herren Alpin",
+      "roles": [
+        "Obmann"
+      ]
+    },
+    {
+      "number": 89,
+      "name": "Martin Fässler",
+      "club": "MV-Sonnenhalde",
+      "year": 1966,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 90,
+      "name": "Valentin Felder",
+      "club": "Trachtenkapelle Brunnwald",
+      "year": 1970,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 91,
+      "name": "Florian Schwarzmann",
+      "club": "Musikverein Talbach",
+      "year": 1996,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 92,
+      "name": "Johannes Eberle",
+      "club": "MV Harmonie Kleinwalden",
+      "year": 1982,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 93,
+      "name": "Raphael Gmeiner",
+      "club": "MV Bergklang Lechau",
+      "year": 1956,
+      "category": "Herren Alpin",
+      "roles": [
+        "Obmann"
+      ]
+    },
+    {
+      "number": 94,
+      "name": "Elias Steurer",
+      "club": "Jugendkapelle Ried",
+      "year": 2007,
+      "category": "Herren Alpin",
+      "roles": [
+        "Fähnrich"
+      ]
+    },
+    {
+      "number": 95,
+      "name": "Herbert Fässler",
+      "club": "MV Seeblick",
+      "year": 2009,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 96,
+      "name": "Jakob Nenning",
+      "club": "MV Hinterberg 3",
+      "year": 1960,
+      "category": "Herren Alpin",
+      "roles": [
+        "Obmann"
+      ]
+    },
+    {
+      "number": 97,
+      "name": "Daniel Kaufmann-Moll",
+      "club": "Stadtmusik Feldau",
+      "year": 1970,
+      "category": "Herren Alpin",
+      "roles": [
+        "Obmann"
+      ]
+    },
+    {
+      "number": 98,
+      "name": "Gebhard Fink",
+      "club": "MV Waldegg",
+      "year": 1961,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 99,
+      "name": "Lukas Ölz",
+      "club": "MV Hinterberg 1",
+      "year": 1978,
+      "category": "Herren Alpin",
+      "roles": [
+        "Obmann"
+      ]
+    },
+    {
+      "number": 100,
+      "name": "Wendelin Gmeiner",
+      "club": "MV Hinterberg 2",
+      "year": 1980,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 101,
+      "name": "Florian Albrecht",
+      "club": "Bürgermusik Oberau",
+      "year": 1964,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 102,
+      "name": "Raphael Natter",
+      "club": "MV Cäcilia Unterwald",
+      "year": 1992,
+      "category": "Herren Alpin",
+      "roles": [
+        "Kapellmeister"
+      ]
+    },
+    {
+      "number": 103,
+      "name": "Tobias Fässler",
+      "club": "MV Sonnenhalde",
+      "year": 1971,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 104,
+      "name": "Noah Nenning",
+      "club": "Musikverein Talbach",
+      "year": 1998,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 105,
+      "name": "Josef Simma",
+      "club": "MV Alpenrose Hochegg",
+      "year": null,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 106,
+      "name": "Anton Strolz",
+      "club": "MV-Sonnenhalde",
+      "year": 1968,
+      "category": "Herren Alpin",
+      "roles": [
+        "Fähnrich"
+      ]
+    },
+    {
+      "number": 107,
+      "name": "Jakob Berger",
+      "club": "Trachtenkapelle Brunnwald",
+      "year": 1987,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 108,
+      "name": "Noah Nenning",
+      "club": "Musikverein Talbach",
+      "year": 1998,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 109,
+      "name": "Stefan Strolz",
+      "club": "MV Bergklang Lechau",
+      "year": 1953,
+      "category": "Herren Alpin",
+      "roles": [
+        "Kapellmeister"
+      ]
+    },
+    {
+      "number": 110,
+      "name": "Wendelin Schedler",
+      "club": "MV Seeblick",
+      "year": 1994,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 111,
+      "name": "Josef Rüf",
+      "club": "MV Hinterberg 3",
+      "year": 1996,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 112,
+      "name": "Stefan Österle",
+      "club": "Stadtmusik Feldau",
+      "year": 2007,
+      "category": "Herren Alpin",
+      "roles": [
+        "Kapellmeister"
+      ]
+    },
+    {
+      "number": 113,
+      "name": "Anton Dorner",
+      "club": "MV Waldegg",
+      "year": 2009,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 114,
+      "name": "Stefan Böhler",
+      "club": "MV Hinterberg 1",
+      "year": 1969,
+      "category": "Herren Alpin",
+      "roles": [
+        "Kapellmeister"
+      ]
+    },
+    {
+      "number": 115,
+      "name": "Peter Metzler",
+      "club": "MV Hinterberg 2",
+      "year": 2008,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 116,
+      "name": "Florian Eberle",
+      "club": "Bürgermusik Oberau",
+      "year": 1982,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 117,
+      "name": "Michael Dür",
+      "club": "MV Cäcilia Unterwald",
+      "year": 1966,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 118,
+      "name": "Valentin Lässer",
+      "club": "MV Sonnenhalde",
+      "year": 1987,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 119,
+      "name": "Florian Winder",
+      "club": "MV Alpenrose Hochegg",
+      "year": 2005,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 120,
+      "name": "Simon Simma",
+      "club": "Trachtenkapelle Brunnwald",
+      "year": 1958,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 121,
+      "name": "Konrad Schwarzmann",
+      "club": "MV Bergklang Lechau",
+      "year": 1962,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 122,
+      "name": "Matthias Winder",
+      "club": "MV Seeblick",
+      "year": 2006,
+      "category": "Herren Alpin",
+      "roles": [
+        "Kapellmeister"
+      ]
+    },
+    {
+      "number": 123,
+      "name": "Anton Steurer",
+      "club": "MV Hinterberg 3",
+      "year": 1976,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 124,
+      "name": "Gebhard Winder",
+      "club": "Stadtmusik Feldau",
+      "year": 1981,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 125,
+      "name": "Raphael Rüf",
+      "club": "MV Waldegg",
+      "year": 1974,
+      "category": "Herren Alpin",
+      "roles": [
+        "Kapellmeister"
+      ]
+    },
+    {
+      "number": 126,
+      "name": "Florian Strolz",
+      "club": "MV Hinterberg 1",
+      "year": 2001,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 127,
+      "name": "Stefan Felder",
+      "club": "Bürgermusik Oberau",
+      "year": 1995,
+      "category": "Herren Alpin",
+      "roles": [
+        "Fähnrich"
+      ]
+    },
+    {
+      "number": 128,
+      "name": "Johannes Winder",
+      "club": "MV Cäcilia Unterwald",
+      "year": 1958,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 129,
+      "name": "Franz Flatz",
+      "club": "MV Alpenrose Hochegg",
+      "year": null,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 130,
+      "name": "Matthias Rusch",
+      "club": "Trachtenkapelle Brunnwald",
+      "year": 1975,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 131,
+      "name": "Johannes Fetz",
+      "club": "MV Bergklang Lechau",
+      "year": 1964,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 132,
+      "name": "Thomas Metzler",
+      "club": "MV Hinterberg 3",
+      "year": 1967,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 133,
+      "name": "Florian Fässler",
+      "club": "Stadtmusik Feldau",
+      "year": 1987,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 134,
+      "name": "Raphael Eberle",
+      "club": "MV Alpenrose Hochegg",
+      "year": 1999,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 135,
+      "name": "Bernhard Böhler",
+      "club": "Trachtenkapelle Brunnwald",
+      "year": 1965,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 136,
+      "name": "Noah Albrecht",
+      "club": "MV Bergklang Lechau",
+      "year": 1966,
+      "category": "Herren Alpin",
+      "roles": []
+    },
+    {
+      "number": 137,
+      "name": "Wendelin Metzler",
+      "club": "Stadtmusik Feldau",
+      "year": 1984,
+      "category": "Herren Alpin",
+      "roles": [
+        "Fähnrich"
+      ]
+    },
+    {
+      "number": 138,
+      "name": "Tobias Moosbrugger",
+      "club": "MV Bergklang Lechau",
+      "year": 1956,
+      "category": "Herren Alpin",
+      "roles": [
+        "Fähnrich"
+      ]
+    }
+  ],
+  "free": {
+    "Damen Alpin": [
+      36,
+      45
+    ],
+    "Damen Snowboard": [
+      54,
+      63
+    ],
+    "Herren Snowboard": [
+      72,
+      81
+    ]
+  },
+  "hints": [
+    {
+      "source": "14-sammel-weitergeleitet.txt",
+      "line": 200,
+      "message": "'MV Waldegg' ohne Datum/Uhrzeit: kommt nach den Anmeldungen mit"
+    },
+    {
+      "source": "02-mv-hinterberg-2.txt",
+      "line": 81,
+      "message": "Kapellmeister 'Stefan Böhler' steht nicht unter den Teilnehmern: Funktion nicht vergeben"
+    },
+    {
+      "source": "04-mv-caecilia-unterwald.txt",
+      "line": 87,
+      "message": "Fähnrich 'Simon Greber': Jahrgang 1967, als Teilnehmer 1977"
+    },
+    {
+      "source": "07-mv-alpenrose-hochegg.txt",
+      "line": 27,
+      "message": "Josef Simma: Jahrgang fehlt oder ungültig ('')"
+    },
+    {
+      "source": "07-mv-alpenrose-hochegg.txt",
+      "line": 51,
+      "message": "Franz Flatz: Jahrgang fehlt oder ungültig ('85')"
+    },
+    {
+      "source": "07-mv-alpenrose-hochegg.txt",
+      "line": 81,
+      "message": "Kapellmeister 'Gebhard Nichtfahrer' steht nicht unter den Teilnehmern: Funktion nicht vergeben"
+    },
+    {
+      "source": "10-musikverein-talbach-nochmal.txt",
+      "line": 5,
+      "message": "Verein 'Musikverein Talbach' hat 2 Anmeldungen (06-musikverein-talbach.txt:5, 10-musikverein-talbach-nochmal.txt:5): gelten als eine Mannschaft. Doppelt angemeldet, oder braucht die zweite Gruppe einen eigenen Namen?"
+    },
+    {
+      "source": "",
+      "line": null,
+      "message": "Ähnliche Vereinsnamen: 'MV Sonnenhalde', 'MV-Sonnenhalde'. Eine Mannschaft oder getrennte?"
+    },
+    {
+      "source": "10-musikverein-talbach-nochmal.txt",
+      "line": 11,
+      "message": "Florian Schwarzmann (1996) ist 2× angemeldet: 06-musikverein-talbach.txt:11, 10-musikverein-talbach-nochmal.txt:11"
+    },
+    {
+      "source": "10-musikverein-talbach-nochmal.txt",
+      "line": 19,
+      "message": "Anna Steurer (2002) ist 2× angemeldet: 06-musikverein-talbach.txt:19, 10-musikverein-talbach-nochmal.txt:19"
+    },
+    {
+      "source": "10-musikverein-talbach-nochmal.txt",
+      "line": 27,
+      "message": "Noah Nenning (1998) ist 2× angemeldet: 06-musikverein-talbach.txt:27, 10-musikverein-talbach-nochmal.txt:27"
+    },
+    {
+      "source": "10-musikverein-talbach-nochmal.txt",
+      "line": 35,
+      "message": "Gebhard Schedler (1993) ist 2× angemeldet: 06-musikverein-talbach.txt:35, 10-musikverein-talbach-nochmal.txt:35"
+    }
+  ]
+}
