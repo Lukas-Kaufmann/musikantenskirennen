@@ -30,6 +30,9 @@
   const DIGIT = /^\p{Nd}$/u;
   const NON_WORD = /[^\p{L}\p{N}]/gu;
 
+  // Club names that differ only in case, spaces or punctuation share this key.
+  const clubKey = (club) => casefold(club).replace(NON_WORD, '');
+
   // "Key: value"; tolerates the leading space the form puts before the first field and "> "
   // quoting from forwarded mails.
   const FIELD = new RegExp(`^[${WS}>]*([^:]+?)[${WS}]*:[ \\t]*(.*?)[${WS}]*$`, 'su');
@@ -191,7 +194,7 @@
       if (count < 5) warn('teamTooSmall', { club, count }, same[0].where, same[0]);
     }
 
-    const spellings = group(byClub.keys(), (club) => casefold(club).replace(NON_WORD, ''));
+    const spellings = group(byClub.keys(), clubKey);
     for (const names of spellings.values()) {
       if (names.length > 1) warn('similarClubs', { names: names.sort(byCodePoint) }, null, null);
     }
@@ -278,5 +281,6 @@
     };
   }
 
-  MSK.anmeldungen = { read, CATEGORIES, BLOCKS, ROLES, HEADER, LATE_ENTRIES, nameKey, casefold };
+  MSK.anmeldungen = { read, CATEGORIES, BLOCKS, ROLES, HEADER, LATE_ENTRIES, nameKey, casefold,
+    clubKey };
 })(window.MSK);

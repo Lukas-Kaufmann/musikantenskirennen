@@ -3,9 +3,6 @@
 (function (MSK) {
   'use strict';
 
-  // Spellings of one club name, as the Startliste check sees them.
-  const spelling = (club) => MSK.anmeldungen.casefold(club).replace(/[^\p{L}\p{N}]/gu, '');
-
   function group(items, keyOf) {
     const groups = new Map();
     for (const item of items) {
@@ -21,7 +18,7 @@
 
   function openItems(race) {
     const racers = [...race.racers].sort((a, b) => a.number - b.number);
-    const similarClubs = group(racers, (p) => spelling(p.club))
+    const similarClubs = group(racers, (p) => MSK.anmeldungen.clubKey(p.club))
       .map((same) => ({ same, names: [...new Set(same.map((p) => p.club.trim()))].sort() }))
       .filter(({ names }) => names.length > 1)
       .map(({ same, names }) => ({ kind: 'similarClubs', ids: same.map((p) => p.id),

@@ -40,22 +40,31 @@
     return m ? Number(m[1]) - AGE : null;
   }
 
-  // A late entry's number: the lowest free one between the category's first start number and
-  // the next category's, else one past the highest start number in the race.
-  function proposeNumber(race, category) {
+  // The numbers free for a category's late entries, as [from, to] ranges, lowest first: those
+  // between the category's first start number and the next category's. When there are none,
+  // late entries follow the highest start number in the race: [[after, null]].
+  function freeNumbers(race, category) {
     const numbersOf = (c) => race.racers.filter((p) => p.category === c).map((p) => p.number);
-    const used = race.racers.map((p) => p.number);
-    const after = Math.max(0, ...used) + 1;
+    const taken = new Set(race.racers.map((p) => p.number));
     const own = numbersOf(category);
     const next = CATEGORIES.slice(CATEGORIES.indexOf(category) + 1)
       .map(numbersOf)
       .find((numbers) => numbers.length);
-    if (!own.length || !next) return after;
-    const taken = new Set(used);
-    for (let n = Math.min(...own); n < Math.min(...next); n++) {
-      if (!taken.has(n)) return n;
+    const free = [];
+    if (own.length && next) {
+      for (let n = Math.min(...own); n < Math.min(...next); n++) {
+        if (taken.has(n)) continue;
+        const range = free[free.length - 1];
+        if (range && range[1] === n - 1) range[1] = n;
+        else free.push([n, n]);
+      }
     }
-    return after;
+    return free.length ? free : [[Math.max(0, ...taken) + 1, null]];
+  }
+
+  // A late entry's number: the lowest free one for its category.
+  function proposeNumber(race, category) {
+    return freeNumbers(race, category)[0][0];
   }
 
   function racer(race, id) {
@@ -111,6 +120,6 @@
     race.header = header({ ...race.header, ...fields });
   }
 
-  MSK.race = { create, cutoffYear, proposeNumber, racer, setTime, setStatus, addRacer,
-    updateRacer, removeRacer, updateHeader, FORMAT, VERSION, HEADER_FIELDS, STATUSES };
+  MSK.race = { create, cutoffYear, freeNumbers, proposeNumber, racer, setTime, setStatus,
+    addRacer, updateRacer, removeRacer, updateHeader, FORMAT, VERSION, HEADER_FIELDS, STATUSES };
 })(window.MSK);

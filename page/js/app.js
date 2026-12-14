@@ -22,33 +22,18 @@
 
   const button = (text, onclick, attrs = {}) => el('button',
     { type: 'button', class: 'button', text, onclick, ...attrs });
+  const figure = (label, value) => el('div', { class: 'figure' },
+    el('dt', { text: label }), el('dd', { text: String(value) }));
 
   // Helpers without the document
 
   // Per category: the number of racers, their lowest and highest start number, and the numbers
-  // free for late entries as [from, to] ranges, lowest first, as MSK.race.proposeNumber hands
-  // them out. Free numbers lie between the category's first number and the next category's;
-  // when there are none, late entries follow the highest start number: [after, null].
+  // free for late entries (MSK.race.freeNumbers).
   function startNumbers(race) {
-    const { CATEGORIES } = MSK.anmeldungen;
-    const numbersOf = (c) => race.racers.filter((p) => p.category === c).map((p) => p.number);
-    const taken = new Set(race.racers.map((p) => p.number));
-    const after = Math.max(0, ...taken) + 1;
-    return CATEGORIES.map((category, i) => {
-      const own = numbersOf(category);
-      const next = CATEGORIES.slice(i + 1).map(numbersOf).find((numbers) => numbers.length);
-      const free = [];
-      if (own.length && next) {
-        for (let n = Math.min(...own); n < Math.min(...next); n++) {
-          if (taken.has(n)) continue;
-          const range = free[free.length - 1];
-          if (range && range[1] === n - 1) range[1] = n;
-          else free.push([n, n]);
-        }
-      }
-      if (!free.length) free.push([after, null]);
+    return MSK.anmeldungen.CATEGORIES.map((category) => {
+      const own = race.racers.filter((p) => p.category === category).map((p) => p.number);
       return { category, count: own.length, first: own.length ? Math.min(...own) : null,
-        last: own.length ? Math.max(...own) : null, free };
+        last: own.length ? Math.max(...own) : null, free: MSK.race.freeNumbers(race, category) };
     });
   }
 
@@ -111,8 +96,8 @@
   function openItemRacers(race, item) {
     const racers = item.ids.map((id) => MSK.race.racer(race, id))
       .sort((a, b) => a.number - b.number);
-    const edit = item.kind !== 'noTime';
-    const link = (p) => ({ id: p.id, number: p.number, name: p.name, edit });
+    const toForm = item.kind !== 'noTime';
+    const link = (p) => ({ id: p.id, number: p.number, name: p.name, edit: toForm });
     if (item.kind !== 'similarClubs') return [{ club: null, racers: racers.map(link) }];
     return item.params.names.map((club) => ({ club,
       racers: racers.filter((p) => p.club.trim() === club).map(link) }));
@@ -297,8 +282,6 @@
   // The Startliste in the race data, with the Hinweise when it was made during this page visit.
   function startlisteResult(race) {
     const result = step1.last && step1.last.race === race ? step1.last.result : null;
-    const figure = (label, value) => el('div', { class: 'figure' },
-      el('dt', { text: label }), el('dd', { text: String(value) }));
     const cells = (tag, values) => el('tr', {}, values.map((text) => el(tag, { text })));
     const free = (ranges) => ranges.map(([from, to]) => (to === null
       ? t('step1.freeFrom', { number: from }) : numbersText(from, to))).join(', ');
@@ -645,9 +628,6 @@
     const items = MSK.checks.openItems(race);
     const { best, cutoff } = MSK.rules.evaluate(race);
     const fastest = best && MSK.race.racer(race, best.id);
-    const figure = (label, value) => el('div', { class: 'figure' },
-      el('dt', { text: label }), el('dd', { text: value }));
-
     body.append(
       el('div', { class: 'tasks' },
         el('section', { class: 'task' },

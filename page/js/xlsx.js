@@ -136,7 +136,7 @@
   const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
   const NOT_XML = /[^\t\n\r\x20-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu;
 
-  function escape(text) {
+  function xmlEscape(text) {
     return String(text).replace(NOT_XML, '').replace(/[&<>"]/g, (c) => ENTITIES[c]);
   }
 
@@ -148,7 +148,7 @@
       return style ? `<c r="${ref}"${s}/>` : '';
     }
     if (typeof value === 'number') return `<c r="${ref}"${s}><v>${value}</v></c>`;
-    return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${escape(value)}</t></is>`
+    return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${xmlEscape(value)}</t></is>`
       + '</c>';
   }
 
