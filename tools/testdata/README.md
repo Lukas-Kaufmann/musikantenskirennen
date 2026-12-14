@@ -1,10 +1,12 @@
-# Test data for `startliste.py`
+# Test data for the Startliste
 
 Registration e-mails in the website form's format. Clubs, people and phone numbers are made up.
 
-```sh
-uv run tools/startliste.py tools/testdata/anmeldungen/*.txt -o sandbox/Startliste.xlsx
-```
+`page/test/anmeldungen.test.mjs` reads them and compares the page's Startliste with
+`startliste-expected.json`: the racers, start numbers, free numbers and Hinweise that the former
+`tools/startliste.py` (in git history) produced from these files. The Probelauf
+(`page/js/probelauf.js`) embeds the same e-mails; `page/test/probelauf.test.mjs` keeps the copy
+equal.
 
 Expected: 17 registrations, 108 racers, 12 Hinweise.
 

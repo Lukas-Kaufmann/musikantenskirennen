@@ -5,18 +5,29 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Purpose
 
 Evaluation (Auswertung) of the Vorarlberger Musikantenskirennen, a ski race for music clubs. It
-replaces an old Excel/VBA tool. There is no implementation yet and the target platform is not
-decided, so there are no build or test commands.
+replaces an old Excel/VBA tool with one HTML page that the race admin opens from disk: Startliste
+from the registration e-mails, printouts, times typed in the page, results as PDF. Plan:
+`docs/plans/2026-12-14-0928-feat-race-page-plan.md`.
+
+```sh
+npm test        # Node 22: node --test "page/test/*.test.mjs"
+npm run build   # dist/Musikantenskirennen.html, the one file handed to the race admin
+```
 
 - `rules.md`: how results are computed, in English and German. Source of truth; keep both
   languages in sync. Its "Notes on the old Excel tool" list where the old tool deviates from the
   rules; those deviations must not be ported.
 - `requirements.md`: agreed requirements for the new implementation beyond the rules (data
   checks, re-run behaviour).
-- `tools/startliste.py`: builds the Startliste (.xlsx, old tool's layout) from the website
-  form's registration e-mails (examples: `tools/testdata/anmeldungen/`). Run with
-  `uv run tools/startliste.py <mails.txt>... -o <out.xlsx>`. Real registrations and the output
-  hold personal data: keep them in `sandbox/`.
+- `page/`: the page. Classic scripts under `window.MSK` in `page/js/`, loaded in the order of
+  `page/index.html` (browsers refuse ES modules from disk), no dependencies. Open
+  `page/index.html` directly while developing; tests load the same scripts into a Node `vm`
+  context (`page/test/load.mjs`). `dist/` is built, not committed.
+- `tools/testdata/`: made-up registration e-mails and the expected Startliste the page is tested
+  against.
+- `tools/renndatei_aus_xlsm.py`: converts an old workbook into a Renndatei (the page's save file)
+  to compare results: `uv run tools/renndatei_aus_xlsm.py <workbook.xlsm> -o sandbox/claude/x.json`.
+- Real registrations, Renndateien and exports hold personal data: keep them in `sandbox/`.
 
 ## Old Excel tool
 

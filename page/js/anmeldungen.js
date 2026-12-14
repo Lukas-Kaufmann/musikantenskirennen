@@ -1,7 +1,7 @@
 // Turns the registration e-mails of the website form into the Startliste: racers with start
 // numbers, the numbers left free per category for late entries, and a Hinweis for anything that
-// needs a human decision. A port of tools/startliste.py, held to the results that script gives
-// for the sample e-mails (tools/testdata/startliste-expected.json).
+// needs a human decision. A port of the former tools/startliste.py (in git history), held to the
+// results that script gave for the sample e-mails (tools/testdata/startliste-expected.json).
 (function (MSK) {
   'use strict';
 

@@ -18,8 +18,8 @@ const samples = readdirSync(join(dataDir, 'anmeldungen'))
   .map((name) => ({ name, text: readFileSync(join(dataDir, 'anmeldungen', name), 'utf8') }));
 const sample = (prefix) => samples.find((s) => s.name.startsWith(prefix));
 
-// The words tools/startliste.py prints for each Hinweis, so the kind and its parameters can be
-// held against the messages in the fixture.
+// The words the former tools/startliste.py printed for each Hinweis, so the kind and its
+// parameters can be held against the messages in the fixture.
 const repr = (s) => (s === null ? 'None' : `'${s}'`);
 const at = (places) => places.map((p) => `${p.source}:${p.line}`).join(', ');
 const MESSAGES = {
