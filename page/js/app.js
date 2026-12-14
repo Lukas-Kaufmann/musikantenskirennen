@@ -271,7 +271,7 @@
           button(t(race ? 'step1.recreate' : 'step1.create'), create,
             { id: 'step1-create', class: 'button primary' })),
         error),
-      race && startlisteResult(race));
+      ...(race ? [startlisteResult(race)] : []));
   }
 
   function numbersText(first, last) {
