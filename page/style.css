@@ -2,26 +2,357 @@
   box-sizing: border-box;
 }
 
+:root {
+  --ink: #1b1f24;
+  --muted: #4b5563;
+  --line: #d4d0c8;
+  --paper: #ffffff;
+  --ground: #f5f3ef;
+  --accent: #1f4e79;
+  --accent-dark: #163a5c;
+  --accent-soft: #e8eff6;
+  --focus: #e09a00;
+  --warn: #8a5a00;
+  --warn-soft: #fff4d6;
+  --error: #a3261c;
+  --error-soft: #fdecea;
+  --ok: #2e7d32;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.5;
-  color: #1f2328;
-  background: #fafafa;
+  color: var(--ink);
+  background: var(--ground);
+}
+
+/* A Probelauf must never be mistaken for the real race. */
+@media screen {
+  body.probelauf {
+    border-top: 0.5rem solid var(--focus);
+  }
 }
 
 #app-header,
 #app,
 #app-footer {
-  max-width: 64rem;
+  max-width: 60rem;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1rem 1.25rem;
 }
 
 #app-footer {
+  /* Room for the message bar, so it never covers the end of the page. */
+  margin-bottom: 7rem;
   font-size: 0.8125rem;
-  color: #6b7280;
+  color: var(--muted);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Buttons */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--paper);
+  border: 2px solid var(--accent);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--accent-soft);
+}
+
+.button.primary {
+  color: #fff;
+  background: var(--accent);
+}
+
+.button.primary:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.button:disabled {
+  color: var(--muted);
+  background: var(--ground);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+/* Header */
+
+#app-header {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.5rem;
+}
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.header-title {
+  display: grid;
+  gap: 0.25rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.race-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.save-state {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+}
+
+.save-state::before {
+  content: "";
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.save-state.saved::before {
+  background: var(--ok);
+}
+
+.save-state.changed {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.save-state.changed::before {
+  background: var(--focus);
+}
+
+.probelauf-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.9rem 1.25rem;
+  font-weight: 600;
+  background: var(--warn-soft);
+  border: 2px solid var(--focus);
+  border-radius: 0.5rem;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  background: var(--warn-soft);
+  border-left: 0.3rem solid var(--focus);
+  border-radius: 0.25rem;
+}
+
+/* Messages after saving or opening, and the save prompt: at the bottom of the window, where
+   they show wherever the page is scrolled to. */
+.message {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+  width: min(58rem, calc(100% - 2rem));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--paper);
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.18);
+}
+
+.message p {
+  flex: 1 1 20rem;
+}
+
+.message.prompt {
+  background: var(--accent-soft);
+}
+
+.message.error {
+  background: var(--error-soft);
+  border-color: var(--error);
+}
+
+/* Steps */
+
+.lead {
+  font-size: 1.1rem;
+}
+
+.tips {
+  margin: 0.5rem 0 1.5rem;
+  padding-left: 1.25rem;
+  color: var(--muted);
+}
+
+.steps {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+}
+
+.step.open {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0.2rem 0.75rem rgba(0, 0, 0, 0.08);
+}
+
+.step-head {
+  font-size: inherit;
+}
+
+.step-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+.step-toggle:hover {
+  background: var(--accent-soft);
+}
+
+.step.open .step-toggle {
+  border-radius: 0.6rem 0.6rem 0 0;
+}
+
+.step-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+}
+
+.step.open .step-number {
+  color: #fff;
+  background: var(--accent);
+}
+
+.step-text {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.step-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.step-meta {
+  color: var(--muted);
+  font-weight: normal;
+}
+
+.step-body {
+  display: grid;
+  gap: 1rem;
+  padding: 0.25rem 1.25rem 1.5rem 5.75rem;
+}
+
+.missing {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--ground);
+  border-radius: 0.4rem;
+}
+
+@media (max-width: 40rem) {
+  #app-header,
+  #app,
+  #app-footer {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .step-toggle {
+    gap: 0.9rem;
+    padding: 0.9rem;
+  }
+
+  .step-number {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.25rem;
+  }
+
+  .step-body {
+    padding: 0.25rem 0.9rem 1.25rem;
+  }
 }
 
 #print-area {
