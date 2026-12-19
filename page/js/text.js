@@ -568,11 +568,6 @@
   const strings = { de, en };
   const QUOTES = { de: ['„', '“'], en: ['“', '”'] };
 
-  // The browser's first language only: the page is German or English, nothing in between.
-  function chooseLanguage(languageString) {
-    return /^de(?![a-z])/i.test(languageString || '') ? 'de' : 'en';
-  }
-
   // A key without a text shows itself, so a gap is visible rather than blank.
   function t(key, params) {
     const template = strings[text.lang][key] ?? key;
@@ -627,8 +622,8 @@
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${time}`;
   }
 
-  const browserLanguage = typeof navigator === 'undefined' ? '' : navigator.language;
-  const text = { lang: chooseLanguage(browserLanguage), t, hint, hintSource, openItem, parseError,
-    dateTime, chooseLanguage, strings };
+  // Always German, whatever the browser language: the team asked for it. The English texts stay
+  // so English can be offered again later.
+  const text = { lang: 'de', t, hint, hintSource, openItem, parseError, dateTime, strings };
   MSK.text = text;
 })(window.MSK);

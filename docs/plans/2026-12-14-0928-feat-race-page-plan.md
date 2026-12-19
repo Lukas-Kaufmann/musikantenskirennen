@@ -105,9 +105,10 @@ wrong fast time shifts every age bonus (rules.md, rule 4).
 - **One self-contained file; hosting later.** (session-settled: user-directed — chosen over
   hosting on Cloudflare from the start: works offline, needs no accounts yet, and the rehearsed
   file is the race-day file.) Governs R4.
-- **Page text in German or English; outputs always German.** The user set German, or English by
-  browser language, with no other languages. (session-settled: user-approved — outputs stay German
-  rather than following the page language: they go to the clubs.) Governs R3.
+- **Page text in German; outputs always German.** The user first set German, or English by
+  browser language, then changed it to German always, with the English texts kept for later.
+  (session-settled: user-approved — outputs stay German rather than following the page language:
+  they go to the clubs.) Governs R3.
 - **E-mail text is pasted.** The admin's mail program is unknown, and copying text works in all of
   them. Governs R13.
 - **The cutoff year comes from the race date.** A typed cutoff year drifted in the 2025 workbook
@@ -122,8 +123,8 @@ wrong fast time shifts every age bonus (rules.md, rule 4).
   and what it needs.
 - R2. Every step can be opened at any time; a step that needs race data says so when none is
   loaded.
-- R3. Page text is German, or English when the browser language is not German; no other languages.
-  Printouts and the Excel export are always German.
+- R3. Page text is always German, whatever the browser language. The English texts stay in the
+  page for later use; no other languages. Printouts and the Excel export are always German.
 - R4. The page is one self-contained file that works when opened from disk without internet and
   loads nothing from the internet. The same file can later be served from a web address unchanged.
 - R5. A Probelauf loads made-up race data so every step, printouts included, can be tried; it
@@ -251,8 +252,8 @@ flowchart TB
   step 1 again, then the page asks before replacing the racers.
 - AE4. Covers R5. Given real race data in the working copy, when the admin runs the Probelauf and
   goes back, then the real race data is unchanged.
-- AE5. Covers R3. Given the browser language is English, then the page text is English, and the
-  Starterliste and the Excel export are German.
+- AE5. Covers R3. Given the browser language is English, then the page text is German. Given the
+  page is switched to English by hand, then the Starterliste and the Excel export stay German.
 - AE6. Covers R22. Given Damen Alpin uses St.Nr 1–35 and 36–45 are free, when a Damen Alpin late
   entry is added, then the page proposes 36. Given 36–45 are all taken, then it proposes the number
   after the highest start number.

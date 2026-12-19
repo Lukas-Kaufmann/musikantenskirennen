@@ -251,7 +251,8 @@ test('the Offene Punkte name every kind of item in German', () => {
 });
 
 test('printouts are German whatever the page language', () => {
-  const english = load({ language: 'en-US' });
+  const english = load();
+  english.text.lang = 'en';
   const race = fullRace();
   race.racers.push(racer(47, { time: null }));
   assert.deepStrictEqual(titles(english.print.starterliste(race)), ['Starterliste – Damen Alpin',

@@ -16,9 +16,8 @@ export function scriptFiles() {
 }
 
 export function load(options = {}) {
-  const language = options.language ?? 'de-AT';
   const context = vm.createContext({
-    navigator: { language, languages: [language] },
+    navigator: { language: 'de-AT', languages: ['de-AT'] },
     addEventListener() {},
     removeEventListener() {},
     console,

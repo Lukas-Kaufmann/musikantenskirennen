@@ -3,8 +3,10 @@ import { test } from 'node:test';
 
 import { load } from './load.mjs';
 
-const german = load({ language: 'de-AT' }).text;
-const english = load({ language: 'en-US' }).text;
+const german = load().text;
+// The page is always German; switching by hand checks the English texts that are kept.
+const english = load().text;
+english.lang = 'en';
 
 // One example of every Hinweis from the Startliste, with the parameters it comes with.
 const HINTS = [
@@ -79,25 +81,10 @@ test('the two languages say different things', () => {
   assert.notEqual(german.hint(HINTS[1]), english.hint(HINTS[1]));
 });
 
-test('a browser language starting with de selects German, anything else English', () => {
-  const { chooseLanguage } = german;
-  assert.equal(chooseLanguage('de-AT'), 'de');
-  assert.equal(chooseLanguage('de'), 'de');
-  assert.equal(chooseLanguage('de-CH'), 'de');
-  assert.equal(chooseLanguage('en-US'), 'en');
-  assert.equal(chooseLanguage('fr'), 'en');
-  assert.equal(chooseLanguage(''), 'en');
-  assert.equal(chooseLanguage(undefined), 'en');
-});
-
-test('the page language follows the first browser language only', () => {
-  assert.equal(german.lang, 'de');
-  assert.equal(english.lang, 'en');
-  const englishFirst = load({ globals: { navigator: { language: 'en-US',
-    languages: ['en-US', 'de-AT'] } } }).text;
-  assert.equal(englishFirst.lang, 'en');
-  assert.equal(englishFirst.t('save.button'), english.t('save.button'));
-  assert.equal(load({ language: '' }).text.lang, 'en');
+test('the page is German whatever the browser language', () => {
+  const text = load({ globals: { navigator: { language: 'en-US', languages: ['en-US'] } } }).text;
+  assert.equal(text.lang, 'de');
+  assert.equal(text.t('save.button'), 'Renndatei speichern');
 });
 
 test('parameters are filled into the text', () => {
