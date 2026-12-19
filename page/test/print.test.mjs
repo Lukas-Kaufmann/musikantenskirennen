@@ -33,7 +33,8 @@ function fullRace() {
 
 const strip = (html) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 const sections = (html) => [...html.matchAll(/<section\b[\s\S]*?<\/section>/g)].map((m) => m[0]);
-const titleOf = (section) => strip(/<div class="title">([\s\S]*?)<\/div>/.exec(section)[1]);
+// The Starterliste has no list title, like the old tool's.
+const titleOf = (section) => strip(/<div class="title">([\s\S]*?)<\/div>/.exec(section)?.[1] ?? '');
 const titles = (html) => sections(html).map(titleOf);
 const headOf = (section) => /<thead>([\s\S]*?)<\/thead>/.exec(section)[1];
 // The race header and list title, without the column labels.
@@ -58,7 +59,16 @@ test('every printout is one root element', () => {
   }
 });
 
-test('the Starterliste lists St.Nr, name, club and Jahrgang per category, St.Nr ascending', () => {
+// The Starterliste's categories: name, column labels and body rows of each.
+function groups(html) {
+  return [...html.matchAll(/<table>[\s\S]*?<\/table>/g)].map(([table]) => ({
+    category: strip(/<tr class="group"><th[^>]*>([\s\S]*?)<\/th>/.exec(table)[1]),
+    columns: columnsOf(table),
+    rows: bodyRows(table),
+  }));
+}
+
+test('the Starterliste lists every category like the old tool, St.Nr ascending', () => {
   const html = print.starterliste(raceOf([
     racer(12, { category: 'Herren Alpin', name: 'Hans Huber', club: 'MV Au', year: 1975 }),
     racer(3, { category: 'Damen Alpin' }),
@@ -66,18 +76,30 @@ test('the Starterliste lists St.Nr, name, club and Jahrgang per category, St.Nr 
     racer(8, { category: 'Damen Snowboard' }),
     racer(10, { category: 'Herren Alpin' }),
   ]));
-  assert.deepStrictEqual(titles(html), ['Starterliste – Damen Alpin',
-    'Starterliste – Damen Snowboard', 'Starterliste – Herren Alpin']);
-  assert.deepStrictEqual(bodyRows(section(html, 'Starterliste – Damen Alpin')), [
-    ['1', 'Eva Muster', 'MV Bizau', ''],
-    ['3', 'Fahrer 3', 'MV Probe', '1980'],
+  const columns = ['St.Nr.', 'Name', 'Verein', 'Jhg', 'NAS', 'NIZ', 'DIS', 'Laufzeit'];
+  assert.deepStrictEqual(groups(html), [
+    { category: 'Damen Alpin', columns, rows: [
+      ['1', 'Eva Muster', 'MV Bizau', '', '', '', '', ''],
+      ['3', 'Fahrer 3', 'MV Probe', '1980', '', '', '', ''],
+    ] },
+    { category: 'Damen Snowboard', columns, rows: [
+      ['8', 'Fahrer 8', 'MV Probe', '1980', '', '', '', ''],
+    ] },
+    { category: 'Herren Alpin', columns, rows: [
+      ['10', 'Fahrer 10', 'MV Probe', '1980', '', '', '', ''],
+      ['12', 'Hans Huber', 'MV Au', '1975', '', '', '', ''],
+    ] },
   ]);
-  assert.deepStrictEqual(bodyRows(section(html, 'Starterliste – Herren Alpin')), [
-    ['10', 'Fahrer 10', 'MV Probe', '1980'],
-    ['12', 'Hans Huber', 'MV Au', '1975'],
-  ]);
-  assert.deepStrictEqual(columnsOf(section(html, 'Starterliste – Herren Alpin')),
-    ['St.Nr', 'Name', 'Verein', 'Jg.']);
+});
+
+test('the Starterliste header has race name, date with weekday, place and start', () => {
+  const head = (fields) => strip(/<div class="kopf">([\s\S]*?)<\/div><table>/
+    .exec(print.starterliste(raceOf([racer(1)], fields)))[1]);
+  assert.equal(head({ date: '2027-01-30', start: '10:30' }),
+    'Musikantenskirennen 2026 Samstag, 30.01.2027 Schoppernau Start: 10:30');
+  assert.equal(head({ start: 'Start: 9:30' }),
+    'Musikantenskirennen 2026 Samstag, 24.01.2026 Schoppernau Start: 9:30');
+  assert.equal(head({ name: '', date: '', place: '', start: '' }), 'Musikantenskirennen');
 });
 
 test('the Zielblatt lists every racer by St.Nr with empty time, NAS, NIZ and DIS cells', () => {
@@ -255,9 +277,9 @@ test('printouts are German whatever the page language', () => {
   english.text.lang = 'en';
   const race = fullRace();
   race.racers.push(racer(47, { time: null }));
-  assert.deepStrictEqual(titles(english.print.starterliste(race)), ['Starterliste – Damen Alpin',
-    'Starterliste – Damen Snowboard', 'Starterliste – Herren Snowboard',
-    'Starterliste – Herren Alpin']);
+  assert.deepStrictEqual(groups(english.print.starterliste(race)).map((g) => g.columns[0]),
+    ['St.Nr.', 'St.Nr.', 'St.Nr.', 'St.Nr.']);
+  assert.match(english.print.starterliste(race), /Samstag, 24\.01\.2026/);
   assert.match(english.print.zielblatt(race), /<div class="title">Zielblatt<\/div>/);
   assert.match(english.print.kontrollliste(race), /<div class="title">Kontrollliste<\/div>/);
   const ergebnisse = english.print.ergebnisse(race);

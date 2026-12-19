@@ -51,14 +51,56 @@
 
   const printout = (kind, pages) => `<div class="printout ${kind}">${pages.join('')}</div>`;
 
+  const WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag',
+    'Samstag'];
+
+  // "Samstag, 30.01.2027", the way the old Excel tool's header showed the race date.
+  function longDate(text) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+    if (!m) return text;
+    const weekday = WEEKDAYS[new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getDay()];
+    return `${weekday}, ${m[3]}.${m[2]}.${m[1]}`;
+  }
+
+  // The old Excel tool's header, centred: race name, then date, place and start time. Older race
+  // data has the label in the start time already ("Start: 10:30").
+  function excelHead(race) {
+    const h = race.header;
+    const start = h.start.trim();
+    const lines = [longDate(h.date.trim()), h.place.trim(),
+      start && !/^start\b/i.test(start) ? `Start: ${start}` : start].filter(Boolean);
+    return '<div class="kopf">'
+      + `<div class="name">${esc(h.name.trim() || 'Musikantenskirennen')}</div>`
+      + lines.map((line) => `<div>${esc(line)}</div>`).join('')
+      + '</div>';
+  }
+
+  // The columns of the old tool's Starterliste, with the class that sets their width.
+  const STARTER = [['St.Nr.', 'nr'], ['Name', 'name'], ['Verein', 'club'], ['Jhg', 'year'],
+    ['NAS', 'mark'], ['NIZ', 'mark'], ['DIS', 'mark'], ['Laufzeit', 'time']];
+
+  // One table per category, so its name and the column labels repeat when it runs onto the next
+  // page.
+  function starterGroup(category, racers, mark) {
+    return '<table>'
+      + `<colgroup>${STARTER.map(([, cls]) => `<col class="${cls}">`).join('')}</colgroup>`
+      + `<thead><tr class="group"><th colspan="${STARTER.length}">${esc(category)}${mark}</th></tr>`
+      + `<tr>${STARTER.map(([label]) => `<th>${label}</th>`).join('')}</tr></thead>`
+      + `<tbody>${racers.map((p) => `<tr><td class="num">${esc(p.number)}</td>`
+        + `<td>${esc(p.name)}</td><td>${esc(p.club)}</td><td class="num">${esc(p.year)}</td>`
+        + '<td></td><td></td><td></td><td></td></tr>').join('')}</tbody>`
+      + '</table>';
+  }
+
+  // Looks like the Starterliste of the old Excel tool, which the team knows: the header once,
+  // then the categories one after another, NAS, NIZ, DIS and Laufzeit left empty.
   function starterliste(race) {
-    const head = raceHead(race);
-    const columns = [NR, NAME, CLUB, col('Jg.', 'num')];
-    return printout('starterliste', CATEGORIES
+    const mark = race.probelauf ? '<span class="probelauf">PROBELAUF</span>' : '';
+    return printout('starterliste', ['<section>' + excelHead(race) + CATEGORIES
       .map((category) => [category, byNumber(race.racers.filter((p) => p.category === category))])
       .filter(([, racers]) => racers.length)
-      .map(([category, racers]) => page(head, `Starterliste – ${category}`, columns,
-        rows(columns, racers.map((p) => [esc(p.number), esc(p.name), esc(p.club), esc(p.year)])))));
+      .map(([category, racers]) => starterGroup(category, racers, mark))
+      .join('') + '</section>']);
   }
 
   function zielblatt(race) {
@@ -149,6 +191,11 @@
   // Browser only: the print CSS shows the print area alone, and only while `printing` is set, so
   // a later Ctrl+P prints a hint instead of this printout, which may be outdated by then.
   function show(html) {
+    const today = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    // The print date at the bottom right of every page, as the old Excel tool printed it.
+    document.getElementById('print-date').textContent = '@page { @bottom-right { content: "'
+      + `${pad(today.getDate())}.${pad(today.getMonth() + 1)}.${today.getFullYear()}"; } }`;
     document.getElementById('print-area').innerHTML = html;
     document.body.classList.add('printing');
     window.addEventListener('afterprint', () => document.body.classList.remove('printing'),

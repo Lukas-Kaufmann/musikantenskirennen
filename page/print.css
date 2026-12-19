@@ -4,6 +4,27 @@
 @page {
   size: A4 portrait;
   margin: 12mm 12mm 15mm;
+
+  /* Page numbers as the old Excel tool printed them (print.js adds the date). Margin boxes at the
+     top and bottom also keep Chrome and Edge from printing their own header and footer there:
+     time, title, file path. */
+  @top-center {
+    content: "";
+  }
+
+  @bottom-center {
+    content: counter(page) "/" counter(pages);
+    font: 9pt Arial, Helvetica, sans-serif;
+  }
+
+  @bottom-right {
+    font: 9pt Arial, Helvetica, sans-serif;
+  }
+}
+
+/* The old Excel tool's page margins. */
+@page starterliste {
+  margin: 20mm 20mm 22mm;
 }
 
 .printout {
@@ -105,4 +126,63 @@
   padding-top: 6mm;
   font-weight: bold;
   font-style: italic;
+}
+
+/* The Starterliste as the old Excel tool printed it: Arial, the race header centred, every
+   category with its name above, a heavy frame around the column labels, every cell framed. */
+.starterliste {
+  page: starterliste;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.25;
+}
+
+.starterliste .kopf {
+  margin-bottom: 9mm;
+  text-align: center;
+  font-size: 14pt;
+}
+
+.starterliste .kopf .name {
+  margin-bottom: 4.5mm;
+  font-size: 20pt;
+  font-weight: bold;
+}
+
+.starterliste table {
+  table-layout: fixed;
+}
+
+.starterliste table + table {
+  margin-top: 10mm;
+}
+
+.starterliste col.nr { width: 7%; }
+.starterliste col.name { width: 26%; }
+.starterliste col.club { width: 30%; }
+.starterliste col.year { width: 7%; }
+.starterliste col.mark { width: 6%; }
+.starterliste col.time { width: 12%; }
+
+.starterliste thead th,
+.starterliste td {
+  padding: 0.4mm 1mm;
+  border: 0.75pt solid #000;
+  font-weight: normal;
+}
+
+.starterliste thead tr:last-child th {
+  border: 2pt solid #000;
+}
+
+.starterliste thead tr.group th {
+  padding: 0 0 4.5mm;
+  border: none;
+  font-size: 12pt;
+  font-weight: bold;
+}
+
+.starterliste tr.group .probelauf {
+  margin: 0 0 0 4mm;
+  font-size: 10pt;
 }

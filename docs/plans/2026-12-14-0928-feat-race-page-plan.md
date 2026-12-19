@@ -162,7 +162,8 @@ wrong fast time shifts every age bonus (rules.md, rule 4).
 #### Step 2: Starterliste and Zielblatt
 
 - R17. The Starterliste lists St.Nr, name, club and Jahrgang per category, for the start and the
-  clubs.
+  clubs. It looks like the old Excel tool's: the race header once, the categories one after
+  another, empty NAS, NIZ, DIS and Laufzeit columns, every cell framed.
 - R18. The Zielblatt lists all racers in St.Nr order with empty columns for time and NAS/NIZ/DIS,
   for the finish crew to fill in by hand.
 
@@ -752,7 +753,7 @@ run-time list, the teams and the open-items page. Print CSS sets A4 portrait and
 
 **Test scenarios:**
 - The Starterliste groups by category in category order, St.Nr ascending within each, with
-  St.Nr, name, club and Jahrgang.
+  St.Nr., Name, Verein, Jhg and empty NAS, NIZ, DIS and Laufzeit, like the old tool's.
 - The Zielblatt lists every racer by St.Nr with empty time, NAS, NIZ and DIS cells.
 - The Kontrollliste shows a stored time as `mm:ss.00`, a status as its letters, and nothing for a
   missing time.
