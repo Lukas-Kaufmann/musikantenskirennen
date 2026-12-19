@@ -75,40 +75,46 @@
       + '</div>';
   }
 
+  // A table in the old tool's look, its title above it. Title and column labels repeat when it
+  // runs onto the next page. `columns` are [label, width class]; `cells` are escaped markup.
+  function excelTable(title, columns, cells, race) {
+    const mark = race.probelauf ? '<span class="probelauf">PROBELAUF</span>' : '';
+    const td = (value, i) => `<td${['nr', 'year'].includes(columns[i][1]) ? ' class="num"' : ''}>`
+      + `${value}</td>`;
+    return '<table>'
+      + `<colgroup>${columns.map(([, cls]) => `<col class="${cls}">`).join('')}</colgroup>`
+      + `<thead><tr class="group"><th colspan="${columns.length}">${esc(title)}${mark}</th></tr>`
+      + `<tr>${columns.map(([label]) => `<th>${label}</th>`).join('')}</tr></thead>`
+      + `<tbody>${cells.map((values) => `<tr>${values.map(td).join('')}</tr>`).join('')}</tbody>`
+      + '</table>';
+  }
+
   // The columns of the old tool's Starterliste, with the class that sets their width.
   const STARTER = [['St.Nr.', 'nr'], ['Name', 'name'], ['Verein', 'club'], ['Jhg', 'year'],
     ['NAS', 'mark'], ['NIZ', 'mark'], ['DIS', 'mark'], ['Laufzeit', 'time']];
 
-  // One table per category, so its name and the column labels repeat when it runs onto the next
-  // page.
-  function starterGroup(category, racers, mark) {
-    return '<table>'
-      + `<colgroup>${STARTER.map(([, cls]) => `<col class="${cls}">`).join('')}</colgroup>`
-      + `<thead><tr class="group"><th colspan="${STARTER.length}">${esc(category)}${mark}</th></tr>`
-      + `<tr>${STARTER.map(([label]) => `<th>${label}</th>`).join('')}</tr></thead>`
-      + `<tbody>${racers.map((p) => `<tr><td class="num">${esc(p.number)}</td>`
-        + `<td>${esc(p.name)}</td><td>${esc(p.club)}</td><td class="num">${esc(p.year)}</td>`
-        + '<td></td><td></td><td></td><td></td></tr>').join('')}</tbody>`
-      + '</table>';
-  }
-
   // Looks like the Starterliste of the old Excel tool, which the team knows: the header once,
   // then the categories one after another, NAS, NIZ, DIS and Laufzeit left empty.
   function starterliste(race) {
-    const mark = race.probelauf ? '<span class="probelauf">PROBELAUF</span>' : '';
     return printout('starterliste', ['<section>' + excelHead(race) + CATEGORIES
       .map((category) => [category, byNumber(race.racers.filter((p) => p.category === category))])
       .filter(([, racers]) => racers.length)
-      .map(([category, racers]) => starterGroup(category, racers, mark))
+      .map(([category, racers]) => excelTable(category, STARTER, racers.map((p) =>
+        [esc(p.number), esc(p.name), esc(p.club), esc(p.year), '', '', '', '']), race))
       .join('') + '</section>']);
   }
 
+  // Laufzeit first, in the order step 3 asks for it.
+  const ZIEL = [['St.Nr.', 'nr'], ['Name', 'name'], ['Verein', 'club'], ['Laufzeit', 'time'],
+    ['NAS', 'mark'], ['NIZ', 'mark'], ['DIS', 'mark']];
+
+  // In the old tool's look like the Starterliste, but one list in St.Nr order, with rows tall
+  // enough to write a time by hand.
   function zielblatt(race) {
-    const columns = [NR, NAME, CLUB, col('Zeit', 'write'), col('NAS', 'mark'),
-      col('NIZ', 'mark'), col('DIS', 'mark')];
-    return printout('zielblatt', [page(raceHead(race), 'Zielblatt', columns, rows(columns,
-      byNumber(race.racers).map((p) => [esc(p.number), esc(p.name), esc(p.club),
-        '', '', '', ''])))]);
+    return printout('zielblatt', ['<section>' + excelHead(race)
+      + excelTable('Zielblatt', ZIEL, byNumber(race.racers).map((p) =>
+        [esc(p.number), esc(p.name), esc(p.club), '', '', '', '']), race)
+      + '</section>']);
   }
 
   function kontrollliste(race) {

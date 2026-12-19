@@ -107,15 +107,15 @@ test('the Zielblatt lists every racer by St.Nr with empty time, NAS, NIZ and DIS
     racer(5, { category: 'Damen Alpin', time: 5000 }),
     racer(2, { status: 'NIZ' }),
     racer(9, { category: 'Herren Snowboard', time: null }),
-  ]));
-  assert.deepStrictEqual(titles(html), ['Zielblatt']);
-  assert.deepStrictEqual(bodyRows(html), [
-    ['2', 'Fahrer 2', 'MV Probe', '', '', '', ''],
-    ['5', 'Fahrer 5', 'MV Probe', '', '', '', ''],
-    ['9', 'Fahrer 9', 'MV Probe', '', '', '', ''],
-  ]);
-  assert.deepStrictEqual(columnsOf(html),
-    ['St.Nr', 'Name', 'Verein', 'Zeit', 'NAS', 'NIZ', 'DIS']);
+  ], { date: '2027-01-30' }));
+  assert.deepStrictEqual(groups(html), [{ category: 'Zielblatt',
+    columns: ['St.Nr.', 'Name', 'Verein', 'Laufzeit', 'NAS', 'NIZ', 'DIS'], rows: [
+      ['2', 'Fahrer 2', 'MV Probe', '', '', '', ''],
+      ['5', 'Fahrer 5', 'MV Probe', '', '', '', ''],
+      ['9', 'Fahrer 9', 'MV Probe', '', '', '', ''],
+    ] }]);
+  assert.match(html, /<div class="kopf"><div class="name">Musikantenskirennen 2026<\/div>/);
+  assert.match(html, /Samstag, 30\.01\.2027/);
 });
 
 test('the Kontrollliste shows a time as mm:ss.00, a status as its letters, else nothing', () => {
@@ -136,13 +136,13 @@ test('the Kontrollliste shows a time as mm:ss.00, a status as its letters, else 
 });
 
 test('the race header shows the name and the filled-in values, date as DD.MM.YYYY', () => {
-  const html = print.zielblatt(raceOf([racer(1)],
+  const html = print.kontrollliste(raceOf([racer(1)],
     { place: '', judges: 'Kampfrichter: A. Muster' }));
   assert.equal(pageHeadOf(html),
-    'Musikantenskirennen 2026 24.01.2026 · 10:00 · Kampfrichter: A. Muster Zielblatt');
+    'Musikantenskirennen 2026 24.01.2026 · 10:00 · Kampfrichter: A. Muster Kontrollliste');
 
-  const unnamed = print.zielblatt(raceOf([racer(1)], { name: '', date: '', start: '' }));
-  assert.equal(pageHeadOf(unnamed), 'Musikantenskirennen Schoppernau Zielblatt');
+  const unnamed = print.kontrollliste(raceOf([racer(1)], { name: '', date: '', start: '' }));
+  assert.equal(pageHeadOf(unnamed), 'Musikantenskirennen Schoppernau Kontrollliste');
 });
 
 test('every Ergebnisse page header shows the best time with its St.Nr and the cutoff year', () => {
@@ -280,7 +280,7 @@ test('printouts are German whatever the page language', () => {
   assert.deepStrictEqual(groups(english.print.starterliste(race)).map((g) => g.columns[0]),
     ['St.Nr.', 'St.Nr.', 'St.Nr.', 'St.Nr.']);
   assert.match(english.print.starterliste(race), /Samstag, 24\.01\.2026/);
-  assert.match(english.print.zielblatt(race), /<div class="title">Zielblatt<\/div>/);
+  assert.equal(groups(english.print.zielblatt(race))[0].columns[3], 'Laufzeit');
   assert.match(english.print.kontrollliste(race), /<div class="title">Kontrollliste<\/div>/);
   const ergebnisse = english.print.ergebnisse(race);
   assert.deepStrictEqual(titles(ergebnisse), titles(print.ergebnisse(race)));

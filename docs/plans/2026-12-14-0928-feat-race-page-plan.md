@@ -165,7 +165,7 @@ wrong fast time shifts every age bonus (rules.md, rule 4).
   clubs. It looks like the old Excel tool's: the race header once, the categories one after
   another, empty NAS, NIZ, DIS and Laufzeit columns, every cell framed.
 - R18. The Zielblatt lists all racers in St.Nr order with empty columns for time and NAS/NIZ/DIS,
-  for the finish crew to fill in by hand.
+  for the finish crew to fill in by hand, in the look of the Starterliste.
 
 #### Step 3: Renndaten
 
