@@ -169,9 +169,15 @@ test('the racer form names the first field that needs fixing', () => {
   assert.equal(racerFields(form({ number: '9999' })).fields.number, 9999);
 });
 
+test('a Jahrgang after the race year is refused, one in the race year is not', () => {
+  assert.deepStrictEqual(plain(racerFields(form({ year: '2028' }), 2027)),
+    { error: 'step3.lateYear', field: 'year', params: { year: 2027 } });
+  assert.equal(racerFields(form({ year: '2027' }), 2027).fields.year, 2027);
+});
+
 const { openItemRacers } = MSK.app.helpers;
 
-test('an Offener Punkt leads to every racer it names, a missing time to the time field', () => {
+test('an Offener Punkt leads to the field it is about: the time, or a field of the form', () => {
   const r = raceWith({ 'Damen Alpin': [1, 5] });
   const [a, b, c, d, e] = r.racers;
   for (const p of r.racers) race.setTime(r, p.id, 6000);
@@ -182,12 +188,13 @@ test('an Offener Punkt leads to every racer it names, a missing time to the time
   race.updateRacer(r, d.id, { club: 'MV-Probe' });
   const items = MSK.checks.openItems(r);
   const of = (kind) => plain(openItemRacers(r, items.find((i) => i.kind === kind)));
-  const link = (p, edit) => ({ id: p.id, number: p.number, name: p.name, edit });
-  assert.deepStrictEqual(of('noTime'), [{ club: null, racers: [link(a, false)] }]);
-  assert.deepStrictEqual(of('zeroTime'), [{ club: null, racers: [link(d, false)] }]);
-  assert.deepStrictEqual(of('noYear'), [{ club: null, racers: [link(b, true)] }]);
+  const link = (p, field = null) => ({ id: p.id, number: p.number, name: p.name,
+    edit: field !== null, field });
+  assert.deepStrictEqual(of('noTime'), [{ club: null, racers: [link(a)] }]);
+  assert.deepStrictEqual(of('zeroTime'), [{ club: null, racers: [link(d)] }]);
+  assert.deepStrictEqual(of('noYear'), [{ club: null, racers: [link(b, 'year')] }]);
   assert.deepStrictEqual(of('duplicateNumber'),
-    [{ club: null, racers: [link(c, true), link(e, true)] }]);
+    [{ club: null, racers: [link(c, 'number'), link(e, 'number')] }]);
 });
 
 test('similar club names lead to their racers, grouped by spelling', () => {
@@ -196,7 +203,7 @@ test('similar club names lead to their racers, grouped by spelling', () => {
   race.updateRacer(r, b.id, { club: 'MV-Probe' });
   race.updateRacer(r, d.id, { club: ' MV-Probe ' });
   const item = MSK.checks.openItems(r).find((i) => i.kind === 'similarClubs');
-  const link = (p) => ({ id: p.id, number: p.number, name: p.name, edit: true });
+  const link = (p) => ({ id: p.id, number: p.number, name: p.name, edit: true, field: 'club' });
   assert.deepStrictEqual(plain(openItemRacers(r, item)), [
     { club: 'MV Probe', racers: [link(a), link(c)] },
     { club: 'MV-Probe', racers: [link(b), link(d)] },

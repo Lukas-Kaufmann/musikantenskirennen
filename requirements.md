@@ -19,6 +19,10 @@ in [rules.md](rules.md).
 - Club names that differ only in spelling are flagged, e.g. "MV Bizau" and "MV-Bizau". They can be
   correct, so the organizer decides whether they are one team.
 - Duplicate start numbers are flagged.
+- A missing race date is flagged: without it there is no cutoff year, so nobody gets age points.
+- A best time more than 20 % faster than the second best is flagged. It is most likely a typing
+  slip (e.g. "8,34" for "48,34"), and as the best time it sets every age bonus. In 2025 the best
+  time was 4 % ahead.
 
 ### Limits
 

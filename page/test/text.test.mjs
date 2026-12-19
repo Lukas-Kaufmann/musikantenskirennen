@@ -107,18 +107,16 @@ test('dates show the way the page language writes them', () => {
   assert.equal(english.dateTime(when), '2027-01-23 14:05');
 });
 
-test('a Hinweis names its Anmeldung: club, time, file and line', () => {
+test('a Hinweis names its Anmeldung by club and time, by file and line only without them', () => {
   const h = { kind: 'officialNotRacer', params: { role: 'Kapellmeister', name: 'Stefan Böhler' },
     source: '02-mv-hinterberg-2.txt', line: 81, club: 'MV Hinterberg 2',
     stamp: '2026-12-01 19:10:05' };
-  assert.equal(german.hintSource(h),
-    'MV Hinterberg 2 · 01.12.2026, 19:10 · 02-mv-hinterberg-2.txt, Zeile 81');
-  assert.equal(english.hintSource(h),
-    'MV Hinterberg 2 · 2026-12-01 19:10 · 02-mv-hinterberg-2.txt, line 81');
-  assert.equal(german.hintSource({ ...h, source: '', stamp: null }),
-    'MV Hinterberg 2 · eingefügter Text, Zeile 81');
-  assert.equal(german.hintSource({ kind: 'noClub', params: {}, source: '', line: 3, club: '',
-    stamp: null }), 'eingefügter Text, Zeile 3');
+  assert.equal(german.hintSource(h), 'MV Hinterberg 2 · 01.12.2026, 19:10');
+  assert.equal(english.hintSource(h), 'MV Hinterberg 2 · 2026-12-01 19:10');
+  assert.equal(german.hintSource({ ...h, source: '', stamp: null }), 'MV Hinterberg 2');
+  const noClub = { kind: 'noClub', params: {}, source: '', line: 3, club: '', stamp: null };
+  assert.equal(german.hintSource(noClub), 'eingefügter Text, Zeile 3');
+  assert.equal(english.hintSource({ ...noClub, source: 'a.txt' }), 'a.txt, line 3');
 });
 
 test('a Hinweis about the whole Startliste names no Anmeldung', () => {

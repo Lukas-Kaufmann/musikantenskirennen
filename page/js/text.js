@@ -32,6 +32,12 @@
     'confirm.replace': 'Es gibt Änderungen, die in keiner Renndatei gespeichert sind. Sie gehen '
       + 'verloren, wenn es hier weitergeht.\n\nOK: weiter, die Änderungen verwerfen.\n'
       + 'Abbrechen: zurück, um zuerst die Renndatei zu speichern.',
+    'confirm.recreate': 'Die Renndaten haben schon {count} Laufzeiten oder NAS, NIZ, DIS. Eine '
+      + 'neue Startliste ersetzt sie alle, samt Nachmeldungen und Korrekturen.\n\n'
+      + 'OK: neue Startliste erstellen.\nAbbrechen: die Renndaten behalten.',
+    'confirm.older': 'Diese Renndatei ist vom {file}. Die Renndaten hier sind neuer, zuletzt '
+      + 'gespeichert am {last}. Was seither dazugekommen ist, fehlt in dieser Datei.\n\n'
+      + 'OK: die ältere Renndatei öffnen.\nAbbrechen: die neueren Renndaten behalten.',
 
     'storage.writeFailed': 'Dieser Browser bewahrt die Renndaten nicht auf. Deshalb nach jeder '
       + 'Änderung die Renndatei speichern, sonst sind die Daten beim Schließen der Seite weg.',
@@ -69,8 +75,6 @@
     'step2.title': 'Starterliste und Zielblatt',
     'step2.when': 'Vor dem Rennen, sobald die Startliste steht',
     'step2.needs': 'Die Startliste aus Schritt 1',
-    'step2.intro': 'Die Starterliste für den Start und das Zielblatt für die Zeitnehmung drucken. '
-      + 'Die Startliste gibt es auch als Excel-Datei für das alte Excel-Werkzeug.',
     'step3.title': 'Renndaten',
     'step3.when': 'Vor dem Rennen für Korrekturen, am Renntag für die Zeiten',
     'step3.needs': 'Die Startliste, am Renntag das ausgefüllte Zielblatt',
@@ -80,13 +84,11 @@
     'step4.title': 'Prüfen',
     'step4.when': 'Am Renntag, wenn alle Zeiten eingetragen sind',
     'step4.needs': 'Die Renndaten aus Schritt 3',
-    'step4.intro': 'Die Offenen Punkte zeigen, was vor den Ergebnissen noch zu klären ist. Die '
-      + 'Kontrollliste hilft, die eingetragenen Zeiten mit dem Zielblatt zu vergleichen.',
     'step5.title': 'Ergebnisse',
     'step5.when': 'Am Renntag, vor der Siegerehrung',
     'step5.needs': 'Die geprüften Renndaten aus Schritt 4',
     'step5.intro': 'Die Ergebnisse werden aus den Renndaten berechnet: Kategorien, Kapellmeister, '
-      + 'Obmänner, Fähnriche und Mannschaften. Vor dem Drucken die Renndatei speichern.',
+      + 'Obmänner, Fähnriche und Mannschaften.',
 
     'step1.race': 'Das Rennen',
     'step1.raceNote': 'Diese Angaben stehen oben auf den Ausdrucken. Nötig ist nur das Datum.',
@@ -136,8 +138,9 @@
     'step1.toStep2': 'Zu Schritt 2',
 
     'step2.starterliste': 'Starterliste',
-    'step2.starterlisteNote': 'Startnummer, Name, Verein und Jahrgang, nach Kategorien. Für den '
-      + 'Start und für die Vereine: Zum Verschicken im Druckfenster „Als PDF speichern“ wählen.',
+    'step2.starterlisteNote': 'Startnummer, Name, Verein und Jahrgang nach Kategorien, mit Spalten '
+      + 'für NAS, NIZ, DIS und Laufzeit. Für den Start und für die Vereine: Zum Verschicken im '
+      + 'Druckfenster „Als PDF speichern“ wählen.',
     'step2.starterlisteButton': 'Starterliste drucken',
     'step2.zielblatt': 'Zielblatt',
     'step2.zielblattNote': 'Alle Läufer nach Startnummer, mit leeren Spalten für die Laufzeit und '
@@ -184,9 +187,12 @@
     'step3.yearNote': 'Leer lassen, wenn unbekannt; dann zählen keine Alterspunkte.',
     'step3.chooseCategory': 'Bitte wählen',
     'step3.numberTaken': 'Die Startnummer {number} hat schon {name}.',
+    'step3.newClub': 'Kein anderer Läufer hat den Musikverein „{club}“. Ein Tippfehler? Sonst '
+      + 'zählt der Läufer für eine eigene Mannschaft.',
     'step3.needName': 'Bitte den Namen eintragen.',
     'step3.needClub': 'Bitte den Musikverein eintragen.',
     'step3.badYear': 'Der Jahrgang ist eine Jahreszahl wie 1985, oder leer, wenn er unbekannt ist.',
+    'step3.lateYear': 'Ein Jahrgang nach {year} ist nicht möglich.',
     'step3.needCategory': 'Bitte die Kategorie wählen.',
     'step3.badNumber': 'Die Startnummer ist eine ganze Zahl von 1 bis 9999.',
     'step3.apply': 'Übernehmen',
@@ -203,13 +209,15 @@
       + 'speichern, danach in Schritt 4 prüfen.',
 
     'step4.items': 'Offene Punkte',
-    'step4.itemsNote': 'Jeder Punkt führt zu den Läufern in Schritt 3, wo er sich klären lässt. '
+    'step4.itemsNote': 'Jeder Punkt führt dorthin, wo er sich klären lässt. '
       + 'Gedruckt werden kann trotzdem; offene Punkte stehen dann auf der letzten Seite der '
       + 'Ergebnisse.',
     'step4.noItems': 'Keine offenen Punkte: Die Renndaten sind vollständig.',
     'step4.fix.noTime': 'Laufzeit oder NAS, NIZ, DIS eintragen',
     'step4.fix.zeroTime': 'Laufzeit korrigieren',
     'step4.fix.noYear': 'Jahrgang eintragen',
+    'step4.fix.fastBest': 'Laufzeit prüfen',
+    'step4.fix.noDate': 'Datum eintragen',
     'step4.fixLabel': '{text}: Nr. {number} {name}',
     'step4.racer': 'Nr. {number} {name}',
     'step4.club': '„{club}“:',
@@ -221,8 +229,6 @@
     'step4.cutoff': 'Stichjahrgang',
     'step4.bestBy': 'Die Bestzeit hat Nr. {number} {name}, {club}.',
     'step4.noBest': 'Noch keine Bestzeit: Es ist keine Laufzeit eingetragen.',
-    'step4.noCutoff': 'Ohne Datum des Rennens gibt es keinen Stichjahrgang und keine '
-      + 'Alterspunkte. Das Datum in Schritt 1 eintragen.',
     'step4.showRacer': 'In Schritt 3 zeigen',
     'step4.kontrollliste': 'Kontrollliste',
     'step4.kontrolllisteNote': 'Alle Läufer in der Reihenfolge des Zielblatts, mit der '
@@ -275,9 +281,13 @@
     'hint.noRegistration': 'Keine Anmeldung gefunden. Der Text braucht Zeilen wie '
       + '„Musikverein: …“, so wie in den E-Mails der Website.',
 
+    'item.noDate': 'Das Datum des Rennens fehlt: Ohne Stichjahrgang zählen keine Alterspunkte.',
     'item.noTime': 'Nr. {number} {name}: keine Laufzeit und weder NAS, NIZ noch DIS.',
     'item.zeroTime': 'Nr. {number} {name}: Laufzeit 0:00. Bitte mit dem Zielblatt prüfen – als '
       + 'Bestzeit fiele damit jeder Altersbonus weg.',
+    'item.fastBest': 'Nr. {number} {name}: Die Bestzeit {time} ist viel schneller als die '
+      + 'zweitbeste ({second}). Bitte mit dem Zielblatt prüfen – die Bestzeit bestimmt die '
+      + 'Gutschrift für alle.',
     'item.noYear': 'Nr. {number} {name}: Der Jahrgang fehlt, es zählen keine Alterspunkte.',
     'item.similarClubs': 'Ähnliche Vereinsnamen: {names}. Eine Mannschaft oder getrennte?',
     'item.duplicateNumber': 'Die Startnummer {number} ist {count}-mal vergeben.',
@@ -318,6 +328,12 @@
     'confirm.replace': 'There are changes that are not saved in any race file. They will be '
       + 'lost if you go on.\n\nOK: go on and discard the changes.\n'
       + 'Cancel: go back and save the race file first.',
+    'confirm.recreate': 'The race data already has {count} run times or NAS, NIZ, DIS. A new '
+      + 'start list replaces all of them, with late entries and corrections.\n\n'
+      + 'OK: create a new start list.\nCancel: keep the race data.',
+    'confirm.older': 'This race file is from {file}. The race data here is newer, last saved '
+      + '{last}. Whatever was added since is missing from this file.\n\n'
+      + 'OK: open the older race file.\nCancel: keep the newer race data.',
 
     'storage.writeFailed': 'This browser does not keep the race data. Save the race file after '
       + 'every change, or the data is gone when the page is closed.',
@@ -353,8 +369,6 @@
     'step2.title': 'Starterliste and Zielblatt',
     'step2.when': 'Before the race, once the start list is settled',
     'step2.needs': 'The start list from step 1',
-    'step2.intro': 'Print the Starterliste for the start and the Zielblatt for the timekeepers. '
-      + 'The start list is also available as an Excel file for the old Excel tool.',
     'step3.title': 'Race data',
     'step3.when': 'Before the race for corrections, on race day for the times',
     'step3.needs': 'The start list; on race day, the filled-in Zielblatt',
@@ -364,13 +378,11 @@
     'step4.title': 'Check',
     'step4.when': 'On race day, once all times are entered',
     'step4.needs': 'The race data from step 3',
-    'step4.intro': 'The open items show what still needs a decision before the results. The '
-      + 'Kontrollliste helps to compare the entered times with the Zielblatt.',
     'step5.title': 'Results',
     'step5.when': 'On race day, before the prize-giving',
     'step5.needs': 'The checked race data from step 4',
     'step5.intro': 'The results are computed from the race data: categories, Kapellmeister, '
-      + 'Obmänner, Fähnriche and teams. Save the race file before printing.',
+      + 'Obmänner, Fähnriche and teams.',
 
     'step1.race': 'The race',
     'step1.raceNote': 'These details head the printouts. Only the date is required.',
@@ -419,8 +431,9 @@
     'step1.toStep2': 'Go to step 2',
 
     'step2.starterliste': 'Starterliste',
-    'step2.starterlisteNote': 'Start number, name, club and year of birth, by category. For the '
-      + 'start and for the clubs: to send it, choose “Save as PDF” in the print window.',
+    'step2.starterlisteNote': 'Start number, name, club and year of birth by category, with '
+      + 'columns for NAS, NIZ, DIS and run time. For the start and for the clubs: to send it, '
+      + 'choose “Save as PDF” in the print window.',
     'step2.starterlisteButton': 'Print Starterliste',
     'step2.zielblatt': 'Zielblatt',
     'step2.zielblattNote': 'All racers by start number, with empty columns for the run time and '
@@ -466,9 +479,12 @@
     'step3.yearNote': 'Leave empty if unknown; then no age points count.',
     'step3.chooseCategory': 'Please choose',
     'step3.numberTaken': 'Start number {number} already belongs to {name}.',
+    'step3.newClub': 'No other racer has the club “{club}”. A typo? Otherwise the racer counts for '
+      + 'a team of their own.',
     'step3.needName': 'Please enter the name.',
     'step3.needClub': 'Please enter the club.',
     'step3.badYear': 'The year of birth is a year like 1985, or empty if it is unknown.',
+    'step3.lateYear': 'A year of birth after {year} is not possible.',
     'step3.needCategory': 'Please choose the category.',
     'step3.badNumber': 'The start number is a whole number from 1 to 9999.',
     'step3.apply': 'Apply',
@@ -484,12 +500,14 @@
       + 'check in step 4.',
 
     'step4.items': 'Open items',
-    'step4.itemsNote': 'Each item leads to the racers in step 3, where it can be settled. '
+    'step4.itemsNote': 'Each item leads to where it can be settled. '
       + 'Printing works anyway; open items then appear on the last page of the results.',
     'step4.noItems': 'No open items: the race data is complete.',
     'step4.fix.noTime': 'Enter run time or NAS, NIZ, DIS',
     'step4.fix.zeroTime': 'Correct the run time',
     'step4.fix.noYear': 'Enter year of birth',
+    'step4.fix.fastBest': 'Check the run time',
+    'step4.fix.noDate': 'Enter the date',
     'step4.fixLabel': '{text}: no. {number} {name}',
     'step4.racer': 'No. {number} {name}',
     'step4.club': '“{club}”:',
@@ -500,8 +518,6 @@
     'step4.cutoff': 'Cutoff year',
     'step4.bestBy': 'The best time is by no. {number} {name}, {club}.',
     'step4.noBest': 'No best time yet: no run time is entered.',
-    'step4.noCutoff': 'Without the race date there is no cutoff year and no age points. Enter '
-      + 'the date in step 1.',
     'step4.showRacer': 'Show in step 3',
     'step4.kontrollliste': 'Kontrollliste',
     'step4.kontrolllisteNote': 'All racers in Zielblatt order, with the entered run time or NAS, '
@@ -551,9 +567,13 @@
     'hint.noRegistration': 'No registration found. The text needs lines like “Musikverein: …”, '
       + 'as in the website’s e-mails.',
 
+    'item.noDate': 'The race date is missing: without a cutoff year no age points count.',
     'item.noTime': 'No. {number} {name}: no run time and no NAS, NIZ or DIS.',
     'item.zeroTime': 'No. {number} {name}: run time 0:00. Check it against the Zielblatt – as the '
       + 'best time it sets every age bonus to zero.',
+    'item.fastBest': 'No. {number} {name}: the best time {time} is much faster than the second '
+      + 'best ({second}). Check it against the Zielblatt – the best time sets the credit for '
+      + 'everybody.',
     'item.noYear': 'No. {number} {name}: the year of birth is missing, so no age points count.',
     'item.similarClubs': 'Similar club names: {names}. One team or separate ones?',
     'item.duplicateNumber': 'Start number {number} is given {count} times.',
@@ -594,7 +614,8 @@
     if (h.club) parts.push(h.club);
     const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(h.stamp || '');
     if (m) parts.push(dateTime(new Date(m[1], m[2] - 1, m[3], m[4], m[5])));
-    if (h.line !== null && h.line !== undefined) {
+    // Club and time name an Anmeldung well enough; a pasted text shows no line numbers.
+    if (!parts.length && h.line !== null && h.line !== undefined) {
       parts.push(t('anmeldung.line', { source: h.source || t('anmeldung.pasted'),
         line: h.line }));
     }

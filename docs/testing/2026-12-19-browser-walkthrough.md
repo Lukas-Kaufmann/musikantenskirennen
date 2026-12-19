@@ -117,6 +117,29 @@ The page is calm and readable. These elements repeat or no longer fit:
    catch typos.
 9. **Minor:** "10000" is cut to "1000"; Jahrgang 2030 is accepted.
 
+## Fixes, re-checked in the browser
+
+All nine findings and the visual review are fixed; each was re-checked in a fresh headless Chrome
+profile (screenshots in `sandbox/claude/browser-test/fixes/`).
+
+| # | Change | Seen in the browser |
+|---|---|---|
+| 1 | Fix links open the edit form in the field they are about: Jahrgang, Verein, Startnummer. Step 1 year Hinweise too. | "Jahrgang eintragen", then typing "1979": year 1979, name unchanged. Similar clubs land in Verein. |
+| 2 | With times or NAS, NIZ, DIS present, "Startliste neu erstellen" asks first, naming how many. | Saved race with 3 times: question shown, Cancel keeps the times. |
+| 3 | A refused time is selected on Enter. | "0,00", Enter, "48,34", Enter: 00:48.34 stored, cursor on the next racer. |
+| 4 | Open item when the best time is more than 20 % faster than the second best (2025: 4 %). | "8,34" next to "48,34": listed, link goes to the time field. |
+| 5 | Open item for a missing race date, listed first; its link goes to the date field in step 1. | Date cleared: first item, link focuses the date field. |
+| 6 | The stale-tab banner stays on screen and takes the focus. | Scrolled 1,400 px down: banner at the top, focus on "Neu laden". |
+| 7 | Opening a Renndatei older than the last save asks first, with both times. | Question shown, Cancel keeps the newer data. |
+| 8 | The racer form notes a club no other racer has. | "MV Seblick": note shown; "MV Seeblick": note gone. |
+| 9 | Start numbers are no longer cut at 4 digits; a Jahrgang after the race year is refused. | "10000" and "2030" refused with the cursor on the field. |
+
+Visual review: the intro above the steps shows only while there is no race; "Wann/Braucht" only on
+the open step; confirmations hide after 8 seconds; "Startliste neu erstellen" is folded below the
+result; Hinweise name club and mail time without line numbers; the step 2 and 4 intros and the
+save sentence in step 5 are gone; the Starterliste description names its new columns. Still open:
+whether Starterliste and Zielblatt need separate cards.
+
 ## Correction
 
 Earlier in this work I stated that typing "0,00" in step 3 is accepted. It's refused as "Keine

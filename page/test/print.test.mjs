@@ -288,6 +288,17 @@ test('the Offene Punkte name every kind of item in German', () => {
   ]);
 });
 
+test('a missing race date and a far-ahead best time are printed as open items', () => {
+  const html = print.ergebnisse(raceOf([
+    racer(1, { time: 834, name: 'Eva Eilig' }),
+    racer(2, { time: 4540 }),
+  ], { date: '' }));
+  assert.deepStrictEqual(bodyRows(section(html, 'Offene Punkte')), [
+    ['Datum des Rennens fehlt: keine Alterspunkte'],
+    ['St.Nr 1 Eva Eilig: Bestzeit 00:08.34 viel schneller als die zweitbeste (00:45.40)'],
+  ]);
+});
+
 test('printouts are German whatever the page language', () => {
   const english = load();
   english.text.lang = 'en';

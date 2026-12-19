@@ -150,8 +150,11 @@
   function openItem(item, race) {
     const p = item.params;
     switch (item.kind) {
+      case 'noDate': return 'Datum des Rennens fehlt: keine Alterspunkte';
       case 'noTime': return `St.Nr ${p.number} ${p.name}: keine Zeit und kein NAS, NIZ oder DIS`;
       case 'zeroTime': return `St.Nr ${p.number} ${p.name}: Laufzeit 0:00`;
+      case 'fastBest': return `St.Nr ${p.number} ${p.name}: Bestzeit ${p.time} viel schneller `
+        + `als die zweitbeste (${p.second})`;
       case 'noYear': return `St.Nr ${p.number} ${p.name}: Jahrgang fehlt`;
       case 'similarClubs': return `Ähnliche Vereinsnamen: ${p.names.join(', ')}`;
       case 'duplicateNumber': return `St.Nr ${p.number} ist mehrfach vergeben: `

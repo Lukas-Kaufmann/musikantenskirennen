@@ -69,9 +69,10 @@
     return { time, status, open: race.racers.length - time - status };
   }
 
-  // The texts of the add or edit form as racer fields: { fields }, or { error, field } with the
-  // error's text key and the first field to fix. Without a Jahrgang a racer gets no age points.
-  function racerFields(values) {
+  // The texts of the add or edit form as racer fields: { fields }, or { error, field, params }
+  // with the error's text key and the first field to fix. Without a Jahrgang a racer gets no age
+  // points; one after `latestYear` (the race year) cannot be right.
+  function racerFields(values, latestYear = null) {
     const { CATEGORIES, ROLES } = MSK.anmeldungen;
     const name = values.name.trim();
     const club = values.club.trim();
@@ -80,6 +81,9 @@
     if (!name) return { error: 'step3.needName', field: 'name' };
     if (!club) return { error: 'step3.needClub', field: 'club' };
     if (year && !/^(?:19|20)\d{2}$/.test(year)) return { error: 'step3.badYear', field: 'year' };
+    if (year && latestYear !== null && Number(year) > latestYear) {
+      return { error: 'step3.lateYear', field: 'year', params: { year: latestYear } };
+    }
     if (!CATEGORIES.includes(values.category)) {
       return { error: 'step3.needCategory', field: 'category' };
     }
@@ -90,14 +94,19 @@
       category: values.category, roles: ROLES.filter((role) => values.roles.includes(role)) } };
   }
 
-  // The racers an Offener Punkt names, as jumps to step 3: a missing time goes to the racer's
-  // time field, anything else to the edit form. Similar club names come grouped by spelling, so
-  // the admin sees which racers carry which one.
+  // The field of the edit form an Offener Punkt is fixed in; the others are fixed in the time
+  // field of the racer's row.
+  const FIX_FIELD = { noYear: 'year', similarClubs: 'club', duplicateNumber: 'number' };
+
+  // The racers an Offener Punkt names, as jumps to step 3: to the edit form with the cursor in
+  // the field to fix, or to the racer's time field. Similar club names come grouped by spelling,
+  // so the admin sees which racers carry which one.
   function openItemRacers(race, item) {
     const racers = item.ids.map((id) => MSK.race.racer(race, id))
       .sort((a, b) => a.number - b.number);
-    const toForm = item.kind !== 'noTime' && item.kind !== 'zeroTime';
-    const link = (p) => ({ id: p.id, number: p.number, name: p.name, edit: toForm });
+    const field = FIX_FIELD[item.kind] || null;
+    const link = (p) => ({ id: p.id, number: p.number, name: p.name, edit: field !== null,
+      field });
     if (item.kind !== 'similarClubs') return [{ club: null, racers: racers.map(link) }];
     return item.params.names.map((club) => ({ club,
       racers: racers.filter((p) => p.club.trim() === club).map(link) }));
@@ -132,7 +141,10 @@
   const cutoffOf = (date) => MSK.race.cutoffYear({ header: { date } });
   const currentHeader = () => (session.race ? session.race.header : step1.draft);
 
-  function renderStep1(body) {
+  // Hinweise that are fixed in the Jahrgang field of the racer's edit form.
+  const YEAR_HINTS = new Set(['badYear', 'badYearMissing', 'officialYearMismatch']);
+
+  function renderStep1(body, target) {
     intro(body, 1);
     const race = session.race;
     const error = el('div', { class: 'inline-error', role: 'alert' });
@@ -226,6 +238,9 @@
 
     function create() {
       const header = currentHeader();
+      // Race-day data is the most expensive to lose, so it gets its own question.
+      const done = session.race ? session.race.racers
+        .filter((p) => p.time !== null || p.status !== null).length : 0;
       if (!cutoffOf(header.date)) {
         fail(t('step1.needDate'), document.getElementById('race-date'));
         return;
@@ -241,11 +256,12 @@
         fail(MSK.text.hint({ kind: result.error }), textarea);
         return;
       }
+      if (done && !window.confirm(t('confirm.recreate', { count: done }))) return;
       const created = MSK.race.create(header, result);
       const before = { ...step1 };
       // Set before the replace, which draws the step anew with them.
       Object.assign(step1, { pasted: '', files: [], last: { race: created, result } });
-      if (!replaceRace(created)) {
+      if (!replaceRace(created, done > 0)) {
         Object.assign(step1, before);
         return;
       }
@@ -253,6 +269,9 @@
       document.getElementById('step1-result').focus();
     }
 
+    const createButton = el('div', { class: 'actions' },
+      button(t(race ? 'step1.recreate' : 'step1.create'), create,
+        { id: 'step1-create', class: 'button primary' }));
     body.append(
       el('fieldset', { class: 'form-section' },
         el('legend', { text: t('step1.race') }),
@@ -263,15 +282,17 @@
           field('place'),
           field('start'),
           field('judges'))),
-      el('div', { class: 'form-section' },
-        zone,
-        race && el('p', { class: 'notice',
-          text: t('step1.replaceNote', { count: race.racers.length }) }),
-        el('div', { class: 'actions' },
-          button(t(race ? 'step1.recreate' : 'step1.create'), create,
-            { id: 'step1-create', class: 'button primary' })),
-        error),
-      ...(race ? [startlisteResult(race)] : []));
+      ...(race
+        ? [startlisteResult(race),
+          el('details', { class: 'recreate',
+            open: Boolean(step1.pasted.trim() || step1.files.length) },
+          el('summary', { text: t('step1.recreate') }),
+          el('div', { class: 'form-section recreate-body' },
+            el('p', { class: 'notice',
+              text: t('step1.replaceNote', { count: race.racers.length }) }),
+            zone, createButton, error))]
+        : [el('div', { class: 'form-section' }, zone, createButton, error)]));
+    if (target && target.field === 'date') document.getElementById('race-date').focus();
   }
 
   function numbersText(first, last) {
@@ -315,8 +336,8 @@
           el('p', { text: MSK.text.hint(h) }),
           where
             ? el('p', { class: 'hint-source', text: t('step1.from', { text: where }) }) : null,
-          id && button(t('step1.showRacer'), () => openStep(3, { id, edit: true }),
-            { class: 'button link' }));
+          id && button(t('step1.showRacer'), () => openStep(3, { id, edit: true,
+            field: YEAR_HINTS.has(h.kind) ? 'year' : null }), { class: 'button link' }));
       })),
     ];
   }
@@ -330,7 +351,6 @@
   }
 
   function renderStep2(body) {
-    intro(body, 2);
     if (missingRace(body)) return;
     const task = (key, action) => el('section', { class: 'task' },
       el('h3', { text: t(`step2.${key}`) }),
@@ -353,14 +373,15 @@
       autocomplete: 'off', value, ...attrs });
     const inputs = {
       name: input('name', values.name),
-      club: input('club', values.club, { list: 'step3-clubs' }),
+      club: input('club', values.club, { list: 'step3-clubs',
+        'aria-describedby': fieldId('club-note') }),
       year: input('year', values.year === null ? '' : String(values.year),
         { inputmode: 'numeric', maxlength: '4', 'aria-describedby': fieldId('year-note') }),
       category: el('select', { id: fieldId('category'), value: values.category || '' },
         !values.category && el('option', { value: '', text: t('step3.chooseCategory') }),
         CATEGORIES.map((c) => el('option', { value: c, text: c }))),
       number: input('number', values.number === null ? '' : String(values.number),
-        { inputmode: 'numeric', maxlength: '4', 'aria-describedby': fieldId('number-note') }),
+        { inputmode: 'numeric', 'aria-describedby': fieldId('number-note') }),
     };
     const roleBoxes = ROLES.map((role, i) => el('input', { type: 'checkbox',
       id: fieldId(`role-${i}`), value: role, checked: values.roles.includes(role) }));
@@ -374,6 +395,20 @@
     };
     showNumberNote();
     inputs.number.addEventListener('input', showNumberNote);
+    // A club nobody else has is a team of its own, or a typo: "MV Seblick" for "MV Seeblick".
+    const clubNote = el('p', { class: 'field-note warn', id: fieldId('club-note'),
+      'aria-live': 'polite' });
+    const showClubNote = () => {
+      const club = inputs.club.value.trim();
+      const key = MSK.anmeldungen.clubKey(club);
+      const known = session.race.racers.some((p) => p.id !== exceptId
+        && MSK.anmeldungen.clubKey(p.club) === key);
+      clubNote.textContent = club && !known ? t('step3.newClub', { club }) : '';
+    };
+    showClubNote();
+    inputs.club.addEventListener('change', showClubNote);
+    const raceYear = Number(/^(\d{4})/.exec(session.race.header.date)?.[1])
+      || new Date().getFullYear();
     if (propose) {
       inputs.category.addEventListener('change', () => {
         const category = inputs.category.value;
@@ -392,10 +427,10 @@
         const values = Object.fromEntries(Object.entries(inputs)
           .map(([key, node]) => [key, node.value]));
         values.roles = roleBoxes.filter((box) => box.checked).map((box) => box.value);
-        const result = racerFields(values);
+        const result = racerFields(values, raceYear);
         for (const node of Object.values(inputs)) node.removeAttribute('aria-invalid');
         if (result.error) {
-          error.replaceChildren(el('p', { text: t(result.error) }));
+          error.replaceChildren(el('p', { text: t(result.error, result.params) }));
           inputs[result.field].setAttribute('aria-invalid', 'true');
           inputs[result.field].focus();
           return;
@@ -405,7 +440,7 @@
       } },
     el('div', { class: 'fields' },
       field('name'),
-      field('club'),
+      field('club', clubNote),
       field('year', el('p', { class: 'field-note', id: fieldId('year-note'),
         text: t('step3.yearNote') })),
       field('category'),
@@ -478,7 +513,12 @@
         if (event.key !== 'Enter') return;
         event.preventDefault();
         const kind = tidy();
-        if (kind === 'invalid' || kind === 'unfinished') return;
+        if (kind === 'invalid' || kind === 'unfinished') {
+          // Whoever types from the paper without looking would add the next time to this one;
+          // selected, the refused text gets replaced instead.
+          time.select();
+          return;
+        }
         moveFrom(time, event.shiftKey ? -1 : 1);
       });
 
@@ -520,7 +560,8 @@
       editor = null;
     }
 
-    function openEditor(id) {
+    // `field`: the form field to put the cursor in; the first one when not given.
+    function openEditor(id, field = null) {
       closeEditor();
       const p = current(id);
       const toggle = document.getElementById(`edit-${id}`);
@@ -544,7 +585,9 @@
       toggle.setAttribute('aria-expanded', 'true');
       editor = { panel, toggle };
       panel.scrollIntoView({ block: 'nearest' });
-      form.querySelector('input').focus({ preventScroll: true });
+      const input = (field && form.querySelector(`#edit-${field}`)) || form.querySelector('input');
+      input.focus({ preventScroll: true });
+      if (field && input.select) input.select();
     }
 
     function removeRacer(id) {
@@ -597,18 +640,22 @@
     if (!row) return;
     row.classList.add('target');
     row.scrollIntoView({ block: 'center' });
-    if (target.edit) openEditor(target.id);
+    if (target.edit) openEditor(target.id, target.field);
     else document.getElementById(`time-${target.id}`).focus({ preventScroll: true });
   }
 
   // The Offene Punkte in words, each with jumps to where it is fixed in step 3.
   function openItemList(race, items) {
     const jump = (r, text, attrs = {}) => button(text,
-      () => openStep(3, { id: r.id, edit: r.edit }), { class: 'button link', ...attrs });
+      () => openStep(3, { id: r.id, edit: r.edit, field: r.field }),
+      { class: 'button link', ...attrs });
     return el('ul', { class: 'open-items' }, items.map((item) => {
       const groups = openItemRacers(race, item);
       let jumps;
-      if (['noTime', 'zeroTime', 'noYear'].includes(item.kind)) {
+      if (item.kind === 'noDate') {
+        jumps = button(t('step4.fix.noDate'), () => openStep(1, { field: 'date' }),
+          { class: 'button link' });
+      } else if (['noTime', 'zeroTime', 'fastBest', 'noYear'].includes(item.kind)) {
         const r = groups[0].racers[0];
         const text = t(`step4.fix.${item.kind}`);
         jumps = jump(r, text, { 'aria-label': t('step4.fixLabel', { text, ...r }) });
@@ -622,7 +669,6 @@
   }
 
   function renderStep4(body) {
-    intro(body, 4);
     if (missingRace(body)) return;
     const race = session.race;
     const items = MSK.checks.openItems(race);
@@ -647,8 +693,7 @@
               ' ',
               button(t('step4.showRacer'), () => openStep(3, { id: fastest.id }),
                 { class: 'button link' }))
-            : el('p', { text: t('step4.noBest') }),
-          cutoff === null && el('p', { class: 'field-note warn', text: t('step4.noCutoff') })),
+            : el('p', { text: t('step4.noBest') })),
         el('section', { class: 'task' },
           el('h3', { text: t('step4.kontrollliste') }),
           el('p', { text: t('step4.kontrolllisteNote') }),
@@ -794,17 +839,18 @@
               el('span', { class: 'visually-hidden',
                 text: `${t('step.label', { number: n })}: ` }),
               el('span', { class: 'step-title', text: t(`step${n}.title`) }),
-              meta('when'),
-              meta('needs')))),
+              isOpen && meta('when'),
+              isOpen && meta('needs')))),
         body));
     }
     keepingFocus(() => {
-      document.getElementById('app').replaceChildren(
+      // The introduction is for the first visit of the year; once there is a race it is known.
+      document.getElementById('app').replaceChildren(...(session.race ? [] : [
         el('p', { class: 'lead', text: t('app.lead') }),
         el('ul', { class: 'tips' },
           el('li', { text: t('app.recordTip') }),
-          el('li', { text: t('app.probelaufTip') })),
-        list);
+          el('li', { text: t('app.probelaufTip') }))]),
+      list);
       // The body is in the document by now, so a step can focus its own elements.
       if (open) open.step.render(open.body, state.target);
     });
@@ -845,8 +891,19 @@
     leaving(number, null);
   }
 
+  // A plain confirmation goes away by itself; errors and save prompts stay until answered.
+  const MESSAGE_SECONDS = 8;
+  let messageTimer = null;
+
   function showMessage(text, kind = 'info') {
-    state.message = text ? { text, kind } : null;
+    clearTimeout(messageTimer);
+    const shown = text ? { text, kind } : null;
+    state.message = shown;
+    if (shown && kind === 'info') {
+      messageTimer = setTimeout(() => {
+        if (state.message === shown) showMessage(null);
+      }, MESSAGE_SECONDS * 1000);
+    }
     renderHeader();
   }
 
@@ -872,9 +929,10 @@
     return !session.needsConfirmation() || window.confirm(t('confirm.replace'));
   }
 
-  // A new Startliste. Returns whether the race was replaced.
-  function replaceRace(race) {
-    if (!confirmReplace()) return false;
+  // A new Startliste. Returns whether the race was replaced. `confirmed`: the admin already
+  // agreed to lose the current race data.
+  function replaceRace(race, confirmed = false) {
+    if (!confirmed && !confirmReplace()) return false;
     // A Startliste made during a Probelauf is Probelauf data too.
     if (session.probelauf) race.probelauf = true;
     session.replace(race);
@@ -940,14 +998,23 @@
     } else {
       // A real Renndatei ends the Probelauf; the confirmation is about the real race data.
       if (session.probelauf) session.endProbelauf();
+      // An older Renndatei over newer race data is most likely the wrong file.
+      const older = session.race && session.lastSaved && result.savedAt
+        && result.savedAt < session.lastSaved;
+      if (older && !window.confirm(t('confirm.older', { file: MSK.text.dateTime(result.savedAt),
+        last: MSK.text.dateTime(session.lastSaved) }))) {
+        rerender();
+        return;
+      }
       if (!confirmReplace()) {
         rerender();
         return;
       }
       session.replace(result.race, { saved: result.savedAt });
     }
-    state.message = { text: t('open.done', { name: file.name }), kind: 'info' };
+    state.message = null;
     rerender();
+    showMessage(t('open.done', { name: file.name }));
   }
 
   const carriesFiles = (event) => Array.from(event.dataTransfer?.types || []).includes('Files');
@@ -1017,6 +1084,7 @@
       session.stale = true;
       state.message = null;
       rerender();
+      document.getElementById('stale-reload').focus();
     });
     rerender();
   }

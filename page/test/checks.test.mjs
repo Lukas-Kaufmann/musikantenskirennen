@@ -83,6 +83,33 @@ test('a start number held by two racers is an Offener Punkt naming both', () => 
   ])), [{ kind: 'duplicateNumber', ids: ['a', 'b'], params: { number: 12 } }]);
 });
 
+test('a missing race date is an Offener Punkt: without it no racer gets age points', () => {
+  const race = raceOf([racer(1)]);
+  race.header.date = '';
+  assert.deepStrictEqual(items(race), [{ kind: 'noDate', ids: [], params: {} }]);
+});
+
+test('a best time more than 20 % ahead of the second best is an Offener Punkt', () => {
+  assert.deepStrictEqual(items(raceOf([
+    racer(1, { time: 4540 }),
+    racer(2, { time: 834, name: 'Eva Eilig' }),
+    racer(3, { time: 5000 }),
+  ])), [{ kind: 'fastBest', ids: ['r2'], params: { number: 2, name: 'Eva Eilig',
+    time: '00:08.34', second: '00:45.40' } }]);
+  // 4540 is 90.8 % of 5000: a fast racer, not a slip.
+  assert.deepStrictEqual(items(raceOf([racer(1, { time: 4540 }), racer(2)])), []);
+});
+
+test('a far-ahead time with NAS, NIZ or DIS, or of 0:00, is not taken as the best time', () => {
+  assert.deepStrictEqual(items(raceOf([
+    racer(1, { time: 834, status: 'DIS' }),
+    racer(2, { time: 4540 }),
+    racer(3),
+  ])), []);
+  assert.deepStrictEqual(items(raceOf([racer(1, { time: 0 }), racer(2, { time: 4540 }),
+    racer(3)])).map((item) => item.kind), ['zeroTime']);
+});
+
 test('Offene Punkte come by kind, then by start number', () => {
   assert.deepStrictEqual(items(raceOf([
     racer(30, { club: 'MV-Bizau', year: null }),
