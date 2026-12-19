@@ -89,7 +89,7 @@
       + 'Obmänner, Fähnriche und Mannschaften. Vor dem Drucken die Renndatei speichern.',
 
     'step1.race': 'Das Rennen',
-    'step1.raceNote': 'Diese Angaben stehen so oben auf jedem Ausdruck. Nötig ist nur das Datum.',
+    'step1.raceNote': 'Diese Angaben stehen oben auf den Ausdrucken. Nötig ist nur das Datum.',
     'step1.date': 'Datum des Rennens',
     'step1.name': 'Name des Rennens',
     'step1.place': 'Ort',
@@ -373,8 +373,7 @@
       + 'Obmänner, Fähnriche and teams. Save the race file before printing.',
 
     'step1.race': 'The race',
-    'step1.raceNote': 'These details head every printout as they are written here. Only the date '
-      + 'is required.',
+    'step1.raceNote': 'These details head the printouts. Only the date is required.',
     'step1.date': 'Race date',
     'step1.name': 'Name of the race',
     'step1.place': 'Place',

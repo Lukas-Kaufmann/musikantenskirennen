@@ -1,5 +1,6 @@
 // The printouts: Starterliste, Zielblatt, Kontrollliste and Ergebnisse as HTML for the print area.
 // Always German, whatever the page language: they go to the start, the finish and the clubs.
+// They look like the old Excel tool's printouts, which the team and the clubs know.
 (function (MSK) {
   'use strict';
 
@@ -7,54 +8,16 @@
   const { format } = MSK.time;
   const { CATEGORIES } = MSK.anmeldungen;
 
-  const col = (label, cls = '') => ({ label, cls });
-  const NR = col('St.Nr', 'num');
-  const NAME = col('Name');
-  const CLUB = col('Verein');
-
   const byNumber = (racers) => [...racers].sort((a, b) => a.number - b.number);
   const time = (h) => (h === null ? '' : format(h));
 
-  function date(text) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
-    return m ? `${m[3]}.${m[2]}.${m[1]}` : text;
-  }
-
-  // Values as typed, without labels: older race data already carries them ("Start: 10:30").
-  function raceHead(race, extra = []) {
-    const h = race.header;
-    const values = [date(h.date), h.place, h.start, h.judges].map((v) => v.trim()).filter(Boolean);
-    return '<div class="race">'
-      + (race.probelauf ? '<div class="probelauf">PROBELAUF</div>' : '')
-      + `<div class="name">${esc(h.name.trim() || 'Musikantenskirennen')}</div>`
-      + (values.length ? `<div class="meta">${esc(values.join(' · '))}</div>` : '')
-      + extra.map((line) => `<div class="meta">${esc(line)}</div>`).join('')
-      + '</div>';
-  }
-
-  const cell = (c, value, tag = 'td') =>
-    `<${tag}${c.cls ? ` class="${c.cls}"` : ''}>${value}</${tag}>`;
-  const row = (columns, values) => `<tr>${values.map((v, i) => cell(columns[i], v)).join('')}</tr>`;
-  const rows = (columns, list) =>
-    `<tbody>${list.map((values) => row(columns, values)).join('')}</tbody>`;
-
-  // One page or more: the table header repeats on every printed page, so each one carries the
-  // race header and the list title. `body` is the escaped <tbody> markup.
-  function page(head, title, columns, body) {
-    const labels = columns.some((c) => c.label)
-      ? `<tr>${columns.map((c) => cell(c, esc(c.label), 'th')).join('')}</tr>` : '';
-    return '<section><table><thead>'
-      + `<tr><th colspan="${columns.length}">${head}`
-      + `<div class="title">${esc(title)}</div></th></tr>`
-      + `${labels}</thead>${body}</table></section>`;
-  }
-
-  const printout = (kind, pages) => `<div class="printout ${kind}">${pages.join('')}</div>`;
+  const printout = (kind, sections) => `<div class="printout ${kind}">`
+    + `${sections.map((s) => `<section>${s}</section>`).join('')}</div>`;
 
   const WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag',
     'Samstag'];
 
-  // "Samstag, 30.01.2027", the way the old Excel tool's header showed the race date.
+  // "Samstag, 30.01.2027", the way the old tool's header showed the race date.
   function longDate(text) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
     if (!m) return text;
@@ -62,92 +25,126 @@
     return `${weekday}, ${m[3]}.${m[2]}.${m[1]}`;
   }
 
-  // The old Excel tool's header, centred: race name, then date, place and start time. Older race
-  // data has the label in the start time already ("Start: 10:30").
-  function excelHead(race) {
+  // A header value with its label in front, unless it was typed with it: older race data has
+  // "Start: 10:30".
+  function labelled(label, value) {
+    const text = value.trim();
+    return text && !text.toLowerCase().startsWith(label.toLowerCase()) ? `${label}: ${text}` : text;
+  }
+
+  // The old tool's header, centred: race name, date and place, then the start time on the lists
+  // for the race and the list's title on the results. `lines` follow in smaller type.
+  function excelHead(race, title, lines = []) {
     const h = race.header;
-    const start = h.start.trim();
-    const lines = [longDate(h.date.trim()), h.place.trim(),
-      start && !/^start\b/i.test(start) ? `Start: ${start}` : start].filter(Boolean);
     return '<div class="kopf">'
       + `<div class="name">${esc(h.name.trim() || 'Musikantenskirennen')}</div>`
-      + lines.map((line) => `<div>${esc(line)}</div>`).join('')
+      + [longDate(h.date.trim()), h.place.trim()].filter(Boolean)
+        .map((line) => `<div>${esc(line)}</div>`).join('')
+      + (title ? `<div class="title">${esc(title)}</div>` : '')
+      + lines.filter(Boolean).map((line) => `<div class="note">${esc(line)}</div>`).join('')
       + '</div>';
   }
 
-  // A table in the old tool's look, its title above it. Title and column labels repeat when it
-  // runs onto the next page. `columns` are [label, width class]; `cells` are escaped markup.
-  function excelTable(title, columns, cells, race) {
+  const raceHead = (race) => excelHead(race, labelled('Start', race.header.start));
+
+  // The start of a table: its title, then the column labels, both repeated when the table runs
+  // onto the next page. `columns` are [label, class]; the class sets width and alignment.
+  function tableHead(title, columns, race, cls = '') {
     const mark = race.probelauf ? '<span class="probelauf">PROBELAUF</span>' : '';
-    const td = (value, i) => `<td${['nr', 'year'].includes(columns[i][1]) ? ' class="num"' : ''}>`
-      + `${value}</td>`;
-    return '<table>'
-      + `<colgroup>${columns.map(([, cls]) => `<col class="${cls}">`).join('')}</colgroup>`
-      + `<thead><tr class="group"><th colspan="${columns.length}">${esc(title)}${mark}</th></tr>`
-      + `<tr>${columns.map(([label]) => `<th>${label}</th>`).join('')}</tr></thead>`
-      + `<tbody>${cells.map((values) => `<tr>${values.map(td).join('')}</tr>`).join('')}</tbody>`
-      + '</table>';
+    const group = title || mark
+      ? `<tr class="group"><th colspan="${columns.length}">${esc(title)}${mark}</th></tr>` : '';
+    const labels = columns.some(([label]) => label)
+      ? `<tr class="labels">${columns.map(([label]) => `<th>${label}</th>`).join('')}</tr>` : '';
+    return `<table${cls ? ` class="${cls}"` : ''}>`
+      + `<colgroup>${columns.map(([, c]) => `<col class="${c}">`).join('')}</colgroup>`
+      + (group || labels ? `<thead>${group}${labels}</thead>` : '');
   }
 
-  // The columns of the old tool's Starterliste, with the class that sets their width.
+  const cellsRow = (columns, values) =>
+    `<tr>${values.map((v, i) => `<td class="${columns[i][1]}">${v}</td>`).join('')}</tr>`;
+
+  // `cells` are rows of escaped markup, one value per column.
+  const table = (title, columns, cells, race) => tableHead(title, columns, race)
+    + `<tbody>${cells.map((values) => cellsRow(columns, values)).join('')}</tbody></table>`;
+
   const STARTER = [['St.Nr.', 'nr'], ['Name', 'name'], ['Verein', 'club'], ['Jhg', 'year'],
     ['NAS', 'mark'], ['NIZ', 'mark'], ['DIS', 'mark'], ['Laufzeit', 'time']];
 
-  // Looks like the Starterliste of the old Excel tool, which the team knows: the header once,
-  // then the categories one after another, NAS, NIZ, DIS and Laufzeit left empty.
+  // The header once, then the categories one after another, NAS, NIZ, DIS and Laufzeit left
+  // empty.
   function starterliste(race) {
-    return printout('starterliste', ['<section>' + excelHead(race) + CATEGORIES
+    return printout('starterliste', [raceHead(race) + CATEGORIES
       .map((category) => [category, byNumber(race.racers.filter((p) => p.category === category))])
       .filter(([, racers]) => racers.length)
-      .map(([category, racers]) => excelTable(category, STARTER, racers.map((p) =>
+      .map(([category, racers]) => table(category, STARTER, racers.map((p) =>
         [esc(p.number), esc(p.name), esc(p.club), esc(p.year), '', '', '', '']), race))
-      .join('') + '</section>']);
+      .join('')]);
   }
 
   // Laufzeit first, in the order step 3 asks for it.
   const ZIEL = [['St.Nr.', 'nr'], ['Name', 'name'], ['Verein', 'club'], ['Laufzeit', 'time'],
     ['NAS', 'mark'], ['NIZ', 'mark'], ['DIS', 'mark']];
 
-  // In the old tool's look like the Starterliste, but one list in St.Nr order, with rows tall
-  // enough to write a time by hand.
+  // One list in St.Nr order, with rows tall enough to write a time by hand.
   function zielblatt(race) {
-    return printout('zielblatt', ['<section>' + excelHead(race)
-      + excelTable('Zielblatt', ZIEL, byNumber(race.racers).map((p) =>
-        [esc(p.number), esc(p.name), esc(p.club), '', '', '', '']), race)
-      + '</section>']);
+    return printout('zielblatt', [raceHead(race) + table('Zielblatt', ZIEL,
+      byNumber(race.racers).map((p) => [esc(p.number), esc(p.name), esc(p.club),
+        '', '', '', '']), race)]);
   }
+
+  const KONTROLLE = [['St.Nr.', 'nr'], ['Name', 'name'], ['Verein', 'club'],
+    ['Laufzeit', 'time']];
 
   function kontrollliste(race) {
-    const columns = [NR, NAME, CLUB, col('Zeit', 'time')];
-    return printout('kontrollliste', [page(raceHead(race), 'Kontrollliste', columns, rows(columns,
+    return printout('kontrollliste', [raceHead(race) + table('Kontrollliste', KONTROLLE,
       byNumber(race.racers).map((p) => [esc(p.number), esc(p.name), esc(p.club),
-        esc(p.status ?? time(p.time))])))]);
+        esc(p.status ?? time(p.time))]), race)]);
   }
 
-  const RANKED = [col('Rang', 'num'), NR, NAME, CLUB, col('Jg.', 'num'), col('Laufzeit', 'time'),
-    col('AP', 'num'), col('Bonus', 'time'), col('Gesamtzeit', 'time')];
-  const rankedRow = (e) => [esc(e.rank), esc(e.number), esc(e.name), esc(e.club), esc(e.year),
-    time(e.time), esc(e.points), time(e.bonus), time(e.total)];
+  // The old tool's result columns. Its empty NAS, NIZ and DIS columns are left out: they never
+  // held anything for a ranked racer, and the results need the width.
+  const EINZEL = [['Rang', 'rank'], ['St.Nr.', 'nr'], ['Name', 'name'], ['Verein', 'club'],
+    ['Jhg', 'year'], ['Laufzeit', 'time'], ['AP', 'points'], ['Bonus', 'time'],
+    ['Gesamtzeit', 'total']];
+  // Like the old tool, no age points and no bonus when there are none.
+  const rankedCells = (e) => [esc(e.rank), esc(e.number), esc(e.name), esc(e.club), esc(e.year),
+    time(e.time), e.points ? esc(e.points) : '', e.points ? time(e.bonus) : '', time(e.total)];
 
-  const OUT = [NR, NAME, CLUB, col('Klasse'), col('Status')];
-  const RUN = [col('Rang', 'num'), NR, NAME, CLUB, col('Klasse'), col('Laufzeit', 'time')];
-  const TEAM = [col('Rang', 'num'), NR, col('Verein / Name'), col('Zeit', 'time')];
+  const OUT = [['St.Nr.', 'nr'], ['Name', 'name'], ['Verein', 'club'], ['Jhg', 'year'],
+    ['NAS', 'mark'], ['NIZ', 'mark'], ['DIS', 'mark']];
+  const outCells = (p) => [esc(p.number), esc(p.name), esc(p.club), esc(p.year),
+    ...['NAS', 'NIZ', 'DIS'].map((status) => (p.status === status ? 'x' : ''))];
 
+  const RUN = [['Rang', 'rank'], ['St.Nr.', 'nr'], ['Name', 'name'], ['Verein', 'club'],
+    ['Jhg', 'year'], ['Laufzeit', 'time']];
+
+  const TEAM = [...EINZEL, ['Zeit M.', 'time']];
+
+  // A team as the old tool printed it: its counted racers, the team time in the last row. Rank
+  // and club span the rows, so a long club name does not stretch them.
   function team(t) {
-    return '<tbody class="team">'
-      + `<tr class="club"><td class="num">${esc(t.rank)}</td><td colspan="2">${esc(t.club)}</td>`
-      + `<td class="time">${time(t.total)}</td></tr>`
-      + t.rows.map((e) => row(TEAM, ['', esc(e.number), esc(e.name), time(e.total)])).join('')
-      + '</tbody>';
+    const rows = t.rows.length ? t.rows : [null];
+    const spanned = (cls, value) => `<td class="${cls}" rowspan="${rows.length}">${value}</td>`;
+    return '<tbody class="team">' + rows.map((e, i) => {
+      const cells = e ? rankedCells(e) : Array(EINZEL.length).fill('');
+      const teamTime = i === rows.length - 1 && t.rank !== null ? time(t.total) : '';
+      return '<tr>'
+        + (i === 0 ? spanned('team-rank', esc(t.rank)) : '')
+        + `<td class="nr">${cells[1]}</td><td class="name">${cells[2]}</td>`
+        + (i === 0 ? spanned('team-club', esc(t.club)) : '')
+        + cells.slice(4).map((v, j) => `<td class="${EINZEL[j + 4][1]}">${v}</td>`).join('')
+        + `<td class="time">${teamTime}</td></tr>`;
+    }).join('') + '</tbody>';
   }
 
-  function teams(list) {
+  function teams(list, race) {
     const ranked = list.filter((t) => t.rank !== null);
     const unranked = list.filter((t) => t.rank === null);
-    return ranked.map(team).join('')
-      + (unranked.length ? `<tbody><tr class="subhead"><td colspan="${TEAM.length}">`
-        + 'ohne Wertung (weniger als 5 gewertete Läufer)</td></tr></tbody>' : '')
-      + unranked.map(team).join('');
+    return (ranked.length
+      ? `${tableHead('', TEAM, race, 'teams')}${ranked.map(team).join('')}</table>` : '')
+      + (unranked.length
+        ? tableHead('Nicht gewertete Mannschaften (weniger als 5 gewertete Läufer)', TEAM, race,
+          'teams') + `${unranked.map(team).join('')}</table>` : '');
   }
 
   function openItem(item, race) {
@@ -162,36 +159,39 @@
     }
   }
 
+  // The old tool's three result lists, each starting on a new page, then the open items. Every
+  // header names the best time with its St.Nr, to check it against the Zielblatt.
   function ergebnisse(race) {
     const result = MSK.rules.evaluate(race);
     const open = MSK.checks.openItems(race);
     const best = result.best
       ? `Bestzeit: ${format(result.best.time)} (St.Nr ${result.best.number})` : 'Bestzeit: –';
-    const head = raceHead(race, [`${best} · Stichjahrgang: ${result.cutoff ?? '–'}`]);
-    const ranked = (title, list) => page(head, title, RANKED, rows(RANKED, list.map(rankedRow)));
+    const head = (title) => excelHead(race, title, [labelled('Kampfrichter', race.header.judges),
+      `${best} · Stichjahrgang: ${result.cutoff ?? '–'}`]);
 
-    const pages = [
-      ...result.categories.filter((c) => c.rows.length).map((c) => ranked(c.category, c.rows)),
-      ...result.roles.filter((r) => r.rows.length).map((r) => ranked(r.role, r.rows)),
+    const einzel = [
+      ...result.categories.filter((c) => c.rows.length)
+        .map((c) => table(c.category, EINZEL, c.rows.map(rankedCells), race)),
+      ...result.roles.filter((r) => r.rows.length)
+        .map((r) => table(r.role, EINZEL, r.rows.map(rankedCells), race)),
+      ...(result.out.length ? [table('Nicht am Start, nicht im Ziel, disqualifiziert', OUT,
+        result.out.map(outCells), race)] : []),
     ];
-    if (result.out.length) {
-      pages.push(page(head, 'Nicht am Start, nicht im Ziel, disqualifiziert', OUT, rows(OUT,
-        result.out.map((p) => [esc(p.number), esc(p.name), esc(p.club), esc(p.category),
-          esc(p.status)]))));
-    }
+    const sections = [];
+    if (einzel.length) sections.push(head('Ergebnisliste: Einzelwertung') + einzel.join(''));
     if (result.runList.length) {
-      pages.push(page(head, 'Laufzeitwertung', RUN, rows(RUN, result.runList.map((e) =>
-        [esc(e.rank), esc(e.number), esc(e.name), esc(e.club), esc(e.category), time(e.time)]))));
+      sections.push(head('Ergebnisliste: Wertung nach Laufzeit') + table('', RUN,
+        result.runList.map((e) => [esc(e.rank), esc(e.number), esc(e.name), esc(e.club),
+          esc(e.year), time(e.time)]), race));
     }
     if (result.teams.length) {
-      pages.push(page(head, 'Mannschaftswertung', TEAM, teams(result.teams)));
+      sections.push(head('Ergebnisliste: Mannschaft') + teams(result.teams, race));
     }
     if (open.length) {
-      const columns = [col('')];
-      pages.push(page(head, 'Offene Punkte', columns,
-        rows(columns, open.map((item) => [esc(openItem(item, race))]))));
+      sections.push(head('Offene Punkte') + table('', [['', 'text']],
+        open.map((item) => [esc(openItem(item, race))]), race));
     }
-    return printout('ergebnisse', pages);
+    return printout('ergebnisse', sections);
   }
 
   // Browser only: the print CSS shows the print area alone, and only while `printing` is set, so

@@ -1,13 +1,14 @@
-/* The printouts in #print-area. The area shows in print only, so these rules need no
-   @media print. */
+/* The printouts in #print-area, in the look of the old Excel tool's printouts. The area shows in
+   print only, so these rules need no @media print. */
 
 @page {
   size: A4 portrait;
-  margin: 12mm 12mm 15mm;
+  /* The old tool's margins. */
+  margin: 20mm 20mm 22mm;
 
-  /* Page numbers as the old Excel tool printed them (print.js adds the date). Margin boxes at the
-     top and bottom also keep Chrome and Edge from printing their own header and footer there:
-     time, title, file path. */
+  /* Page numbers as the old tool printed them (print.js adds the date). Margin boxes at the top
+     and bottom also keep Chrome and Edge from printing their own header and footer there: time,
+     title, file path. */
   @top-center {
     content: "";
   }
@@ -22,102 +23,24 @@
   }
 }
 
-/* The old Excel tool's page margins. */
-@page excel {
-  margin: 20mm 20mm 22mm;
-}
-
 .printout {
-  font-size: 10.5pt;
-  line-height: 1.3;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.25;
   color: #000;
 }
 
-/* Each list starts on a new page, so it can be handed out or posted on its own. */
+/* The results have the most columns. */
+.ergebnisse {
+  font-size: 9pt;
+}
+
+/* Each list starts on a new page, like the old tool's separate sheets. */
 .printout section + section {
   break-before: page;
 }
 
-.printout table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-/* Repeats the race header, the list title and the column labels on every printed page. */
-.printout thead {
-  display: table-header-group;
-}
-
-.printout tr,
-.printout tbody.team {
-  break-inside: avoid;
-}
-
-.printout th,
-.printout td {
-  padding: 0.8mm 1.5mm;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 0.2mm solid #999;
-}
-
-.printout thead th {
-  border-bottom: 0.4mm solid #000;
-}
-
-.printout th[colspan] {
-  padding: 0 0 2mm;
-  font-weight: normal;
-}
-
-.printout .num,
-.printout .time {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.printout .race .name {
-  font-size: 13pt;
-  font-weight: bold;
-}
-
-.printout .title {
-  margin-top: 2mm;
-  font-size: 14pt;
-  font-weight: bold;
-}
-
-.printout .probelauf {
-  display: inline-block;
-  margin-bottom: 1mm;
-  padding: 0.5mm 3mm;
-  border: 0.6mm solid #000;
-  font-weight: bold;
-  letter-spacing: 0.2em;
-}
-
-.printout tr.club td {
-  padding-top: 2.5mm;
-  font-weight: bold;
-}
-
-.printout tr.subhead td {
-  padding-top: 6mm;
-  font-weight: bold;
-  font-style: italic;
-}
-
-/* Starterliste and Zielblatt as the old Excel tool printed its lists: Arial, the race header
-   centred, a bold title above each table, a heavy frame around the column labels, every cell
-   framed. */
-:is(.starterliste, .zielblatt) {
-  page: excel;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 10pt;
-  line-height: 1.25;
-}
-
+/* Race name, date, place, then the start time or the list's title. */
 .printout .kopf {
   margin-bottom: 9mm;
   text-align: center;
@@ -130,52 +53,109 @@
   font-weight: bold;
 }
 
-:is(.starterliste, .zielblatt) table {
-  table-layout: fixed;
+.printout .kopf .note {
+  margin-top: 1.5mm;
+  font-size: 10pt;
 }
 
-:is(.starterliste, .zielblatt) table + table {
+.printout table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.printout table + table {
   margin-top: 10mm;
 }
 
-:is(.starterliste, .zielblatt) thead th,
-:is(.starterliste, .zielblatt) td {
-  padding: 0.4mm 1mm;
-  border: 0.75pt solid #000;
+/* Repeats the title and the column labels on every printed page. */
+.printout thead {
+  display: table-header-group;
+}
+
+.printout tr,
+.printout tbody.team {
+  break-inside: avoid;
+}
+
+.printout th,
+.printout td {
+  padding: 0.4mm 0.8mm;
+  text-align: left;
+  vertical-align: top;
   font-weight: normal;
 }
 
-:is(.starterliste, .zielblatt) thead tr:last-child th {
-  border: 2pt solid #000;
-}
-
-:is(.starterliste, .zielblatt) thead tr.group th {
+/* The list's title above the table: a category, a role, Zielblatt. */
+.printout tr.group th {
   padding: 0 0 4.5mm;
-  border: none;
   font-size: 12pt;
   font-weight: bold;
 }
 
-.printout tr.group .probelauf {
-  margin: 0 0 0 4mm;
-  font-size: 10pt;
+/* A heavy frame around the column labels. */
+.printout tr.labels th {
+  border: 2pt solid #000;
 }
 
-.starterliste col.nr { width: 7%; }
-.starterliste col.name { width: 26%; }
-.starterliste col.club { width: 30%; }
-.starterliste col.year { width: 7%; }
-.starterliste col.mark { width: 6%; }
-.starterliste col.time { width: 12%; }
+.printout td:is(.rank, .nr, .year, .points, .time, .total) {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 
-.zielblatt col.nr { width: 7%; }
-.zielblatt col.name { width: 28%; }
-.zielblatt col.club { width: 30%; }
-.zielblatt col.time { width: 17%; }
-.zielblatt col.mark { width: 6%; }
+.printout td.mark {
+  text-align: center;
+}
+
+/* The lists filled in or checked by hand frame every cell, as the old Starterliste did. */
+:is(.starterliste, .zielblatt, .kontrollliste) td {
+  border: 0.75pt solid #000;
+}
 
 /* Room for the finish crew to write times and marks by hand. */
 .zielblatt td {
   height: 8mm;
   vertical-align: middle;
+}
+
+/* A line under each team; rank and club span its rows. */
+.printout tbody.team tr:last-child td,
+.printout td:is(.team-rank, .team-club) {
+  border-bottom: 0.75pt solid #000;
+}
+
+.printout td:is(.team-rank, .team-club) {
+  vertical-align: middle;
+}
+
+.printout td.team-rank {
+  text-align: center;
+  font-size: 12pt;
+  font-weight: bold;
+}
+
+/* Column widths; the club takes the rest. */
+.printout col.rank { width: 10mm; }
+.printout col.nr { width: 11mm; }
+.printout col.name { width: 38mm; }
+.printout col.year { width: 9mm; }
+.printout col.mark { width: 9mm; }
+.printout col.points { width: 7mm; }
+.printout col.time { width: 14.5mm; }
+.printout col.total { width: 17.5mm; }
+.printout table.teams col.name { width: 37mm; }
+:is(.starterliste, .zielblatt, .kontrollliste) col.name { width: 55mm; }
+.starterliste col.time { width: 22mm; }
+.zielblatt col.time { width: 32mm; }
+.kontrollliste col.time { width: 20mm; }
+
+.printout .probelauf {
+  display: inline-block;
+  margin-left: 4mm;
+  padding: 0.5mm 3mm;
+  border: 0.6mm solid #000;
+  font-size: 10pt;
+  font-weight: bold;
+  letter-spacing: 0.2em;
 }

@@ -37,8 +37,8 @@ const sections = (html) => [...html.matchAll(/<section\b[\s\S]*?<\/section>/g)].
 const titleOf = (section) => strip(/<div class="title">([\s\S]*?)<\/div>/.exec(section)?.[1] ?? '');
 const titles = (html) => sections(html).map(titleOf);
 const headOf = (section) => /<thead>([\s\S]*?)<\/thead>/.exec(section)[1];
-// The race header and list title, without the column labels.
-const pageHeadOf = (section) => strip(/<th colspan[^>]*>([\s\S]*?)<\/th>/.exec(section)[1]);
+// The race header above the lists: name, date, place, title and the smaller lines.
+const kopfOf = (section) => strip(/<div class="kopf">([\s\S]*?)<\/div><table/.exec(section)[1]);
 const columnsOf = (section) => [...headOf(section)
   .matchAll(/<th(?! colspan)[^>]*>([\s\S]*?)<\/th>/g)]
   .map((m) => strip(m[1]));
@@ -61,8 +61,8 @@ test('every printout is one root element', () => {
 
 // The Starterliste's categories: name, column labels and body rows of each.
 function groups(html) {
-  return [...html.matchAll(/<table>[\s\S]*?<\/table>/g)].map(([table]) => ({
-    category: strip(/<tr class="group"><th[^>]*>([\s\S]*?)<\/th>/.exec(table)[1]),
+  return [...html.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/g)].map(([table]) => ({
+    category: strip(/<tr class="group"><th[^>]*>([\s\S]*?)<\/th>/.exec(table)?.[1] ?? ''),
     columns: columnsOf(table),
     rows: bodyRows(table),
   }));
@@ -114,8 +114,8 @@ test('the Zielblatt lists every racer by St.Nr with empty time, NAS, NIZ and DIS
       ['5', 'Fahrer 5', 'MV Probe', '', '', '', ''],
       ['9', 'Fahrer 9', 'MV Probe', '', '', '', ''],
     ] }]);
-  assert.match(html, /<div class="kopf"><div class="name">Musikantenskirennen 2026<\/div>/);
-  assert.match(html, /Samstag, 30\.01\.2027/);
+  assert.equal(kopfOf(html),
+    'Musikantenskirennen 2026 Samstag, 30.01.2027 Schoppernau Start: 10:00');
 });
 
 test('the Kontrollliste shows a time as mm:ss.00, a status as its letters, else nothing', () => {
@@ -125,30 +125,32 @@ test('the Kontrollliste shows a time as mm:ss.00, a status as its letters, else 
     racer(2, { time: 6000, status: 'DIS' }),
     racer(4, { time: null, status: 'NAS' }),
   ]));
-  assert.deepStrictEqual(titles(html), ['Kontrollliste']);
-  assert.deepStrictEqual(columnsOf(html), ['St.Nr', 'Name', 'Verein', 'Zeit']);
-  assert.deepStrictEqual(bodyRows(html), [
-    ['1', 'Fahrer 1', 'MV Probe', '00:50.29'],
-    ['2', 'Fahrer 2', 'MV Probe', 'DIS'],
-    ['3', 'Fahrer 3', 'MV Probe', ''],
-    ['4', 'Fahrer 4', 'MV Probe', 'NAS'],
-  ]);
+  assert.deepStrictEqual(groups(html), [{ category: 'Kontrollliste',
+    columns: ['St.Nr.', 'Name', 'Verein', 'Laufzeit'], rows: [
+      ['1', 'Fahrer 1', 'MV Probe', '00:50.29'],
+      ['2', 'Fahrer 2', 'MV Probe', 'DIS'],
+      ['3', 'Fahrer 3', 'MV Probe', ''],
+      ['4', 'Fahrer 4', 'MV Probe', 'NAS'],
+    ] }]);
 });
 
-test('the race header shows the name and the filled-in values, date as DD.MM.YYYY', () => {
-  const html = print.kontrollliste(raceOf([racer(1)],
-    { place: '', judges: 'Kampfrichter: A. Muster' }));
-  assert.equal(pageHeadOf(html),
-    'Musikantenskirennen 2026 24.01.2026 · 10:00 · Kampfrichter: A. Muster Kontrollliste');
-
-  const unnamed = print.kontrollliste(raceOf([racer(1)], { name: '', date: '', start: '' }));
-  assert.equal(pageHeadOf(unnamed), 'Musikantenskirennen Schoppernau Kontrollliste');
+test('a results header has the list title, the Kampfrichter, best time and cutoff year', () => {
+  const html = print.ergebnisse(raceOf([racer(1, { time: 5029 })], { place: '',
+    judges: 'A. Muster' }));
+  assert.equal(kopfOf(sections(html)[0]), 'Musikantenskirennen 2026 Samstag, 24.01.2026 '
+    + 'Ergebnisliste: Einzelwertung Kampfrichter: A. Muster '
+    + 'Bestzeit: 00:50.29 (St.Nr 1) · Stichjahrgang: 1996');
+  const typed = print.ergebnisse(raceOf([racer(1)], { judges: 'Kampfrichter: A. Muster' }));
+  assert.match(kopfOf(sections(typed)[0]), / Kampfrichter: A\. Muster /);
 });
 
-test('every Ergebnisse page header shows the best time with its St.Nr and the cutoff year', () => {
-  const html = print.ergebnisse(fullRace());
+test('every Ergebnisse list header shows the best time with its St.Nr and the cutoff year', () => {
+  const race = fullRace();
+  race.racers.push(racer(47, { time: null }));
+  const html = print.ergebnisse(race);
+  assert.equal(sections(html).length, 4);
   for (const s of sections(html)) {
-    const head = strip(headOf(s));
+    const head = kopfOf(s);
     assert.match(head, /Musikantenskirennen 2026/, titleOf(s));
     assert.match(head, /Bestzeit: 00:50\.29 \(St\.Nr 1\)/, titleOf(s));
     assert.match(head, /Stichjahrgang: 1996/, titleOf(s));
@@ -159,19 +161,24 @@ test('every Ergebnisse page header shows the best time with its St.Nr and the cu
   assert.match(bare, /Stichjahrgang: –/);
 });
 
-test('the Ergebnisse follow the fixed order, page by page', () => {
+test('the Ergebnisse follow the old tool’s lists and order, each list on its own pages', () => {
   const race = fullRace();
   race.racers.push(racer(47, { time: null }));
   const html = print.ergebnisse(race);
-  assert.deepStrictEqual(titles(html), ['Damen Alpin', 'Damen Snowboard', 'Herren Snowboard',
+  assert.deepStrictEqual(titles(html), ['Ergebnisliste: Einzelwertung',
+    'Ergebnisliste: Wertung nach Laufzeit', 'Ergebnisliste: Mannschaft', 'Offene Punkte']);
+  assert.deepStrictEqual(groups(section(html, 'Ergebnisliste: Einzelwertung'))
+    .map((g) => g.category), ['Damen Alpin', 'Damen Snowboard', 'Herren Snowboard',
     'Herren Alpin', 'Kapellmeister', 'Obmann', 'Fähnrich',
-    'Nicht am Start, nicht im Ziel, disqualifiziert', 'Laufzeitwertung', 'Mannschaftswertung',
-    'Offene Punkte']);
+    'Nicht am Start, nicht im Ziel, disqualifiziert']);
 });
 
 test('the Ergebnisse leave out empty categories and roles', () => {
   const html = print.ergebnisse(raceOf([racer(1), racer(2)]));
-  assert.deepStrictEqual(titles(html), ['Herren Alpin', 'Laufzeitwertung', 'Mannschaftswertung']);
+  assert.deepStrictEqual(titles(html), ['Ergebnisliste: Einzelwertung',
+    'Ergebnisliste: Wertung nach Laufzeit', 'Ergebnisliste: Mannschaft']);
+  assert.deepStrictEqual(groups(section(html, 'Ergebnisliste: Einzelwertung'))
+    .map((g) => g.category), ['Herren Alpin']);
 });
 
 test('a category or role row holds rank, racer, run time, age points, bonus and total', () => {
@@ -180,29 +187,31 @@ test('a category or role row holds rank, racer, run time, age points, bonus and 
     racer(2, { time: 6000, year: 1983, name: 'Hans Huber', club: 'MV Au',
       roles: ['Obmann'] }),
   ]));
-  const ha = section(html, 'Herren Alpin');
-  assert.deepStrictEqual(columnsOf(ha), ['Rang', 'St.Nr', 'Name', 'Verein', 'Jg.', 'Laufzeit',
-    'AP', 'Bonus', 'Gesamtzeit']);
-  assert.deepStrictEqual(bodyRows(ha), [
-    ['1', '1', 'Fahrer 1', 'MV Probe', '1996', '00:50.29', '0', '00:00.00', '00:50.29'],
-    ['2', '2', 'Hans Huber', 'MV Au', '1983', '01:00.00', '13', '00:03.27', '00:56.73'],
-  ]);
-  assert.deepStrictEqual(bodyRows(section(html, 'Obmann')), [
-    ['1', '2', 'Hans Huber', 'MV Au', '1983', '01:00.00', '13', '00:03.27', '00:56.73'],
+  const columns = ['Rang', 'St.Nr.', 'Name', 'Verein', 'Jhg', 'Laufzeit', 'AP', 'Bonus',
+    'Gesamtzeit'];
+  assert.deepStrictEqual(groups(section(html, 'Ergebnisliste: Einzelwertung')), [
+    { category: 'Herren Alpin', columns, rows: [
+      ['1', '1', 'Fahrer 1', 'MV Probe', '1996', '00:50.29', '', '', '00:50.29'],
+      ['2', '2', 'Hans Huber', 'MV Au', '1983', '01:00.00', '13', '00:03.27', '00:56.73'],
+    ] },
+    { category: 'Obmann', columns, rows: [
+      ['1', '2', 'Hans Huber', 'MV Au', '1983', '01:00.00', '13', '00:03.27', '00:56.73'],
+    ] },
   ]);
 });
 
-test('racers with NAS, NIZ or DIS are listed with club, category and status', () => {
+test('racers with NAS, NIZ or DIS are listed with an x for their status', () => {
   const html = print.ergebnisse(raceOf([
     racer(1),
     racer(4, { status: 'DIS', category: 'Damen Alpin' }),
     racer(2, { time: null, status: 'NAS', club: 'MV Au' }),
   ]));
-  const out = section(html, 'Nicht am Start, nicht im Ziel, disqualifiziert');
-  assert.deepStrictEqual(columnsOf(out), ['St.Nr', 'Name', 'Verein', 'Klasse', 'Status']);
-  assert.deepStrictEqual(bodyRows(out), [
-    ['2', 'Fahrer 2', 'MV Au', 'Herren Alpin', 'NAS'],
-    ['4', 'Fahrer 4', 'MV Probe', 'Damen Alpin', 'DIS'],
+  const out = groups(section(html, 'Ergebnisliste: Einzelwertung'))
+    .find((g) => g.category === 'Nicht am Start, nicht im Ziel, disqualifiziert');
+  assert.deepStrictEqual(out.columns, ['St.Nr.', 'Name', 'Verein', 'Jhg', 'NAS', 'NIZ', 'DIS']);
+  assert.deepStrictEqual(out.rows, [
+    ['2', 'Fahrer 2', 'MV Au', '1980', 'x', '', ''],
+    ['4', 'Fahrer 4', 'MV Probe', '1980', '', '', 'x'],
   ]);
 });
 
@@ -211,31 +220,38 @@ test('the Laufzeitwertung ranks every counted racer by run time across categorie
     racer(1, { time: 5500, year: 1950 }),
     racer(2, { time: 5029, category: 'Damen Snowboard', club: 'MV Au' }),
   ]));
-  assert.deepStrictEqual(columnsOf(section(html, 'Laufzeitwertung')),
-    ['Rang', 'St.Nr', 'Name', 'Verein', 'Klasse', 'Laufzeit']);
-  assert.deepStrictEqual(bodyRows(section(html, 'Laufzeitwertung')), [
-    ['1', '2', 'Fahrer 2', 'MV Au', 'Damen Snowboard', '00:50.29'],
-    ['2', '1', 'Fahrer 1', 'MV Probe', 'Herren Alpin', '00:55.00'],
+  const run = section(html, 'Ergebnisliste: Wertung nach Laufzeit');
+  assert.deepStrictEqual(columnsOf(run), ['Rang', 'St.Nr.', 'Name', 'Verein', 'Jhg', 'Laufzeit']);
+  assert.deepStrictEqual(bodyRows(run), [
+    ['1', '2', 'Fahrer 2', 'MV Au', '1980', '00:50.29'],
+    ['2', '1', 'Fahrer 1', 'MV Probe', '1950', '00:55.00'],
   ]);
 });
 
-test('a ranked team lists its five counted racers; unranked teams follow, marked', () => {
+test('a ranked team lists its five racers, its rank and team time; unranked teams follow', () => {
   const racers = [1, 2, 3, 4, 5, 6].map((n) => racer(n, { time: 5000 + n * 100, year: 1996 }));
   racers.push(racer(7, { club: 'MV Au', time: 5000, year: 1996 }));
   racers.push(racer(8, { club: 'MV Bizau', time: null, status: 'NAS' }));
   const html = print.ergebnisse(raceOf(racers));
-  const teams = section(html, 'Mannschaftswertung');
-  assert.deepStrictEqual(bodyRows(teams), [
-    ['1', 'MV Probe', '04:25.00'],
-    ['', '1', 'Fahrer 1', '00:51.00'],
-    ['', '2', 'Fahrer 2', '00:52.00'],
-    ['', '3', 'Fahrer 3', '00:53.00'],
-    ['', '4', 'Fahrer 4', '00:54.00'],
-    ['', '5', 'Fahrer 5', '00:55.00'],
-    ['ohne Wertung (weniger als 5 gewertete Läufer)'],
-    ['', 'MV Au', ''],
-    ['', '7', 'Fahrer 7', '00:50.00'],
-    ['', 'MV Bizau', ''],
+  const teams = section(html, 'Ergebnisliste: Mannschaft');
+  assert.deepStrictEqual(columnsOf(teams), ['Rang', 'St.Nr.', 'Name', 'Verein', 'Jhg',
+    'Laufzeit', 'AP', 'Bonus', 'Gesamtzeit', 'Zeit M.']);
+  // Rank and club span the team's rows, so only the first row has them.
+  const member = (n) => [String(n), `Fahrer ${n}`, '1996', `00:5${n}.00`, '', '', `00:5${n}.00`];
+  const [nr, name, ...rest] = member(1);
+  assert.deepStrictEqual(groups(teams), [
+    { category: '', columns: columnsOf(teams), rows: [
+      ['1', nr, name, 'MV Probe', ...rest, ''],
+      [...member(2), ''],
+      [...member(3), ''],
+      [...member(4), ''],
+      [...member(5), '04:25.00'],
+    ] },
+    { category: 'Nicht gewertete Mannschaften (weniger als 5 gewertete Läufer)',
+      columns: columnsOf(teams), rows: [
+        ['', '7', 'Fahrer 7', 'MV Au', '1996', '00:50.00', '', '', '00:50.00', ''],
+        ['', '', '', 'MV Bizau', '', '', '', '', '', ''],
+      ] },
   ]);
 });
 
@@ -281,11 +297,11 @@ test('printouts are German whatever the page language', () => {
     ['St.Nr.', 'St.Nr.', 'St.Nr.', 'St.Nr.']);
   assert.match(english.print.starterliste(race), /Samstag, 24\.01\.2026/);
   assert.equal(groups(english.print.zielblatt(race))[0].columns[3], 'Laufzeit');
-  assert.match(english.print.kontrollliste(race), /<div class="title">Kontrollliste<\/div>/);
+  assert.equal(groups(english.print.kontrollliste(race))[0].category, 'Kontrollliste');
   const ergebnisse = english.print.ergebnisse(race);
   assert.deepStrictEqual(titles(ergebnisse), titles(print.ergebnisse(race)));
   assert.match(ergebnisse, /keine Zeit und kein NAS, NIZ oder DIS/);
-  assert.ok(columnsOf(section(ergebnisse, 'Damen Alpin')).includes('Gesamtzeit'));
+  assert.ok(columnsOf(section(ergebnisse, 'Ergebnisliste: Einzelwertung')).includes('Gesamtzeit'));
 });
 
 test('names, clubs and header values are escaped', () => {

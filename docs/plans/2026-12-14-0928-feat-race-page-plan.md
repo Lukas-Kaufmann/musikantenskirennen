@@ -396,8 +396,9 @@ These fill product gaps no one settled; each is the default the page implements.
 - The Ergebnisse follow the old tool's order: Damen Alpin, Damen Snowboard, Herren Snowboard,
   Herren Alpin, Kapellmeister, Obmann, Fähnrich, NAS/NIZ/DIS, then the run-time list, then the
   teams, then the open-items page.
-- A team lists its five counted racers with their total times. Equal team times share a rank and
-  are ordered by club name. Teams with fewer than five ranked racers follow, unranked.
+- A team lists its five counted racers as in the old tool: full result rows, rank and club
+  spanning them, the team time in the last. Equal team times share a rank and are ordered by club
+  name. Teams with fewer than five ranked racers follow, unranked.
 - Ten start numbers stay free after each category, as in `tools/startliste.py`, until the
   organizers say otherwise.
 - The similar-club-names Offener Punkt stays until the names are made equal or the race ends;
@@ -747,9 +748,12 @@ starts from the current data (R10).
 **Files:** `page/js/print.js`, `page/style.css`, `page/test/print.test.mjs`
 
 **Approach:** each printout is a function from race data, and U5's evaluation where needed, to an
-HTML string. Every table repeats a header with the race header and the list title. The Ergebnisse
-sections follow the order in Assumptions, with page breaks between the individual results, the
-run-time list, the teams and the open-items page. Print CSS sets A4 portrait and hides the app.
+HTML string, in the look of the old Excel tool's printouts: centred race header, a title above
+each table, a heavy frame around the column labels, page numbers and print date at the bottom.
+Every table repeats its title and column labels on the next page. The Ergebnisse follow the order
+in Assumptions as the old tool's three lists (Einzelwertung, Wertung nach Laufzeit, Mannschaft),
+each starting on a new page, then the open-items page. Print CSS sets A4 portrait and hides the
+app.
 
 **Test scenarios:**
 - The Starterliste groups by category in category order, St.Nr ascending within each, with
