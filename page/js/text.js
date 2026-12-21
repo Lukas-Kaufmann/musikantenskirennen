@@ -4,7 +4,7 @@
   'use strict';
 
   const de = {
-    'app.title': 'Musikantenskirennen – Auswertung',
+    'app.title': 'Musikantenskirennen',
     'app.lead': 'Die Auswertung in fünf Schritten, in der Reihenfolge, in der sie im Jahr '
       + 'anfallen. Jeder Schritt lässt sich jederzeit öffnen.',
     'app.probelaufTip': 'Einige Wochen vor dem Rennen: mit „Probelauf“ alle Schritte mit '
@@ -298,7 +298,7 @@
   };
 
   const en = {
-    'app.title': 'Musikantenskirennen – results',
+    'app.title': 'Musikantenskirennen',
     'app.lead': 'The evaluation in five steps, in the order they come up during the year. Any '
       + 'step can be opened at any time.',
     'app.probelaufTip': 'A few weeks before the race: use “Trial run” to go through every step '

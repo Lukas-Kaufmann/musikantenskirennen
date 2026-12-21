@@ -77,7 +77,7 @@ test('every reason a file is not a Renndatei has a text in both languages', () =
 });
 
 test('the two languages say different things', () => {
-  assert.notEqual(german.t('app.title'), english.t('app.title'));
+  assert.notEqual(german.t('app.lead'), english.t('app.lead'));
   assert.notEqual(german.hint(HINTS[1]), english.hint(HINTS[1]));
 });
 

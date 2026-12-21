@@ -4,14 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Purpose
 
-Evaluation (Auswertung) of the Vorarlberger Musikantenskirennen, a ski race for music clubs. It
-replaces an old Excel/VBA tool with one HTML page that the race admin opens from disk: Startliste
-from the registration e-mails, printouts, times typed in the page, results as PDF. Plan:
-`docs/plans/2026-12-14-0928-feat-race-page-plan.md`.
+Registrations to results of the Vorarlberger Musikantenskirennen, a ski race for music clubs. It
+replaces an old Excel/VBA tool with one HTML page, served at https://musikantenskirennen.pages.dev
+and also working opened from disk: Startliste from the registration e-mails, printouts, times
+typed in the page, results as PDF. Plan: `docs/plans/2026-12-14-0928-feat-race-page-plan.md`.
 
 ```sh
-npm test        # Node 22: node --test "page/test/*.test.mjs"
-npm run build   # dist/Musikantenskirennen.html, the one file handed to the race admin
+npm test             # Node 22: node --test "page/test/*.test.mjs"
+npm run build        # dist/Musikantenskirennen.html, the file to hand out for use from disk
+npm run build:site   # dist/site/index.html, what Cloudflare Pages serves
 ```
 
 - `rules.md`: how results are computed, in English and German. Source of truth; keep both
@@ -27,7 +28,16 @@ npm run build   # dist/Musikantenskirennen.html, the one file handed to the race
   against.
 - `tools/renndatei_aus_xlsm.py`: converts an old workbook into a Renndatei (the page's save file)
   to compare results: `uv run tools/renndatei_aus_xlsm.py <workbook.xlsm> -o sandbox/claude/x.json`.
-- Real registrations, Renndateien and exports hold personal data: keep them in `sandbox/`.
+- Real registrations, Renndateien and exports hold personal data: keep them in `sandbox/`. The
+  repo is public, so no real names in code, comments or commits either.
+
+## Deploy
+
+- Cloudflare Pages project `musikantenskirennen`, connected to the GitHub repo: every push to
+  `master` goes live (build command `npm run build:site`, output directory `dist/site`). Don't
+  push close to race day; roll back to an earlier deployment in the Pages dashboard.
+- `.envrc` (gitignored, direnv) unsets the default `CLOUDFLARE_API_TOKEN`, so `npx wrangler` here
+  uses the personal `npx wrangler login`.
 
 ## Old Excel tool
 
