@@ -137,8 +137,8 @@ profile (screenshots in `sandbox/claude/browser-test/fixes/`).
 Visual review: the intro above the steps shows only while there is no race; "Wann/Braucht" only on
 the open step; confirmations hide after 8 seconds; "Startliste neu erstellen" is folded below the
 result; Hinweise name club and mail time without line numbers; the step 2 and 4 intros and the
-save sentence in step 5 are gone; the Starterliste description names its new columns. Still open:
-whether Starterliste and Zielblatt need separate cards.
+save sentence in step 5 are gone; the Starterliste description names its new columns. Settled
+later: the Zielblatt is merged into the Starterliste, now in St.Nr order, the start order.
 
 ## Correction
 

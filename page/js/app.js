@@ -359,7 +359,6 @@
         button(t(`step2.${key}Button`), action, { id: `step2-${key}` })));
     body.append(el('div', { class: 'tasks' },
       task('starterliste', () => MSK.print.show(MSK.print.starterliste(session.race))),
-      task('zielblatt', () => MSK.print.show(MSK.print.zielblatt(session.race))),
       task('excel', exportExcel)));
   }
 

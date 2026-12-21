@@ -53,7 +53,7 @@ function bodyRows(section) {
 
 test('every printout is one root element', () => {
   const race = fullRace();
-  for (const name of ['starterliste', 'zielblatt', 'kontrollliste', 'ergebnisse']) {
+  for (const name of ['starterliste', 'kontrollliste', 'ergebnisse']) {
     const html = print[name](race);
     assert.match(html, /^<div class="printout [a-z]+">[\s\S]*<\/div>$/, name);
   }
@@ -102,20 +102,19 @@ test('the Starterliste header has race name, date with weekday, place and start'
   assert.equal(head({ name: '', date: '', place: '', start: '' }), 'Musikantenskirennen');
 });
 
-test('the Zielblatt lists every racer by St.Nr with empty time, NAS, NIZ and DIS cells', () => {
-  const html = print.zielblatt(raceOf([
-    racer(5, { category: 'Damen Alpin', time: 5000 }),
-    racer(2, { status: 'NIZ' }),
-    racer(9, { category: 'Herren Snowboard', time: null }),
-  ], { date: '2027-01-30' }));
-  assert.deepStrictEqual(groups(html), [{ category: 'Zielblatt',
-    columns: ['St.Nr.', 'Name', 'Verein', 'Laufzeit', 'NAS', 'NIZ', 'DIS'], rows: [
-      ['2', 'Fahrer 2', 'MV Probe', '', '', '', ''],
-      ['5', 'Fahrer 5', 'MV Probe', '', '', '', ''],
-      ['9', 'Fahrer 9', 'MV Probe', '', '', '', ''],
-    ] }]);
-  assert.equal(kopfOf(html),
-    'Musikantenskirennen 2026 Samstag, 30.01.2027 Schoppernau Start: 10:00');
+// A late entry whose category's numbers are used up gets the number after the highest and
+// starts after the last category: the finish crew sees them where they come down.
+test('the Starterliste is in St.Nr order, a category repeated where a late entry starts', () => {
+  const html = print.starterliste(raceOf([
+    racer(1, { category: 'Damen Alpin' }),
+    racer(21, { category: 'Damen Alpin', name: 'Eva Spät' }),
+    racer(11, { category: 'Herren Alpin' }),
+  ]));
+  assert.deepStrictEqual(groups(html).map((g) => [g.category, g.rows.map((r) => r[0])]), [
+    ['Damen Alpin', ['1']],
+    ['Herren Alpin', ['11']],
+    ['Damen Alpin', ['21']],
+  ]);
 });
 
 test('the Kontrollliste shows a time as mm:ss.00, a status as its letters, else nothing', () => {
@@ -307,7 +306,6 @@ test('printouts are German whatever the page language', () => {
   assert.deepStrictEqual(groups(english.print.starterliste(race)).map((g) => g.columns[0]),
     ['St.Nr.', 'St.Nr.', 'St.Nr.', 'St.Nr.']);
   assert.match(english.print.starterliste(race), /Samstag, 24\.01\.2026/);
-  assert.equal(groups(english.print.zielblatt(race))[0].columns[3], 'Laufzeit');
   assert.equal(groups(english.print.kontrollliste(race))[0].category, 'Kontrollliste');
   const ergebnisse = english.print.ergebnisse(race);
   assert.deepStrictEqual(titles(ergebnisse), titles(print.ergebnisse(race)));
@@ -320,7 +318,7 @@ test('names, clubs and header values are escaped', () => {
     racer(1, { name: '<b>Eva & Co</b>', club: 'MV <Au>', time: null }),
     racer(2, { club: 'MV <Au>' }),
   ], { name: 'Rennen <2026>', place: 'A & B' });
-  for (const name of ['starterliste', 'zielblatt', 'kontrollliste', 'ergebnisse']) {
+  for (const name of ['starterliste', 'kontrollliste', 'ergebnisse']) {
     const html = print[name](race);
     assert.ok(!/<b>|<Au>|<2026>|A & B/.test(html), name);
     assert.ok(html.includes('&lt;b&gt;Eva &amp; Co&lt;/b&gt;'), name);
@@ -333,12 +331,12 @@ test('names, clubs and header values are escaped', () => {
 test('every page of a Probelauf is marked PROBELAUF', () => {
   const race = fullRace();
   race.probelauf = true;
-  for (const name of ['starterliste', 'zielblatt', 'kontrollliste', 'ergebnisse']) {
+  for (const name of ['starterliste', 'kontrollliste', 'ergebnisse']) {
     const pages = sections(print[name](race));
     assert.ok(pages.length > 0, name);
     for (const s of pages) assert.match(headOf(s), /PROBELAUF/, `${name}: ${titleOf(s)}`);
   }
-  for (const name of ['starterliste', 'zielblatt', 'kontrollliste', 'ergebnisse']) {
+  for (const name of ['starterliste', 'kontrollliste', 'ergebnisse']) {
     assert.ok(!print[name](fullRace()).includes('PROBELAUF'), name);
   }
 });

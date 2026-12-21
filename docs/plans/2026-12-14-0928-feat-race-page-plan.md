@@ -36,7 +36,7 @@ execution: code
 ### Summary
 
 One HTML file that takes the race admin through the year in five numbered steps: Startliste from
-the pasted registration e-mails, Starterliste and Zielblatt, times typed from the paper chart,
+the pasted registration e-mails, Starterliste, times typed from the paper chart,
 checks with Kontrollliste, Ergebnisse as PDF. The browser keeps an autosaved working copy, the
 Renndatei is the record, and a one-way Excel export in the old Startliste layout keeps the old tool
 as a fallback. A built-in Probelauf with made-up data lets the team rehearse every step.
@@ -61,9 +61,8 @@ wrong fast time shifts every age bonus (rules.md, rule 4).
 | Anmeldung | One registration e-mail from the website form, one per team |
 | Startliste | The racers with start numbers, per category |
 | Hinweis | A note from step 1 that needs a human decision |
-| Starterliste | Printout of the Startliste for the start and the clubs |
-| Zielblatt | Printout in St.Nr order for writing times by hand at the finish |
-| Kontrollliste | Printout of the stored times, compared against the Zielblatt |
+| Starterliste | Printout of the Startliste in St.Nr order for the start, the finish and the clubs |
+| Kontrollliste | Printout of the stored times, compared against the filled-in Starterliste |
 | Offene Punkte | Data problems found by the checks |
 | Ergebnisse | All result lists of rules.md, printed or saved as PDF |
 | Renndatei | The file the page saves the race data to and opens it from |
@@ -96,9 +95,11 @@ wrong fast time shifts every age bonus (rules.md, rule 4).
 - **Late entries are typed by hand.** (session-settled: user-directed — chosen over merging new
   e-mails into an existing Startliste and over re-creating it: simpler, and the checks catch
   typos.) Governs R22.
-- **Four printouts: Starterliste, Zielblatt, Kontrollliste, Ergebnisse.** (session-settled:
+- **Three printouts: Starterliste, Kontrollliste, Ergebnisse.** (session-settled:
   user-directed — chosen over printing only start list and results: paper chart and screen share
-  one order, so copying errors are caught before the prize-giving.) Governs R17, R18, R26, R27.
+  one order, so copying errors are caught before the prize-giving. A separate Zielblatt was
+  dropped once the Starterliste had the same columns: racers start by St.Nr, so the Starterliste
+  in St.Nr order serves the finish too.) Governs R17, R18, R26, R27.
 - **Open items warn, never block.** (session-settled: user-directed — chosen over a VORLÄUFIG stamp
   and over blocking until cleared: open items must not hold up the prize-giving.) Governs R25,
   R29.
@@ -118,8 +119,8 @@ wrong fast time shifts every age bonus (rules.md, rule 4).
 
 #### Page and flow
 
-- R1. The page shows the year as five numbered steps: 1 Startliste aus Anmeldungen, 2 Starterliste
-  und Zielblatt, 3 Renndaten, 4 Prüfen, 5 Ergebnisse. Each step says when in the year it happens
+- R1. The page shows the year as five numbered steps: 1 Startliste aus Anmeldungen, 2 Starterliste,
+  3 Renndaten, 4 Prüfen, 5 Ergebnisse. Each step says when in the year it happens
   and what it needs.
 - R2. Every step can be opened at any time; a step that needs race data says so when none is
   loaded.
@@ -159,18 +160,19 @@ wrong fast time shifts every age bonus (rules.md, rule 4).
 - R16. Step 1 can be repeated with all e-mails until the Starterliste is sent out. Repeating it
   replaces the racers and may change start numbers; R9 applies.
 
-#### Step 2: Starterliste and Zielblatt
+#### Step 2: Starterliste
 
 - R17. The Starterliste lists St.Nr, name, club and Jahrgang per category, for the start and the
   clubs. It looks like the old Excel tool's: the race header once, the categories one after
   another, empty NAS, NIZ, DIS and Laufzeit columns, every cell framed.
-- R18. The Zielblatt lists all racers in St.Nr order with empty columns for time and NAS/NIZ/DIS,
-  for the finish crew to fill in by hand, in the look of the Starterliste.
+- R18. The Starterliste is in St.Nr order, the start order, so the finish crew fills it in by
+  hand: a new category starts wherever the category changes, and a late entry numbered after the
+  last category appears there, under their category's name.
 
 #### Step 3: Renndaten
 
-- R19. Times are typed in Zielblatt order; each row shows St.Nr and name, and one key moves to the
-  next row.
+- R19. Times are typed in Starterliste order; each row shows St.Nr and name, and one key moves to
+  the next row.
 - R20. A time is checked while typing; a value that is not a valid time is marked at once and not
   stored as a time.
 - R21. NAS, NIZ or DIS can be set per racer; a racer with one of them needs no time.
@@ -185,7 +187,7 @@ wrong fast time shifts every age bonus (rules.md, rule 4).
   concerned and leading to where they are fixed.
 - R25. A racer without time and without NAS/NIZ/DIS never counts as 0:00: they are in no ranking,
   not part of the best time, and listed as an Offener Punkt.
-- R26. The Kontrollliste prints St.Nr, name and the stored time or status in Zielblatt order, for
+- R26. The Kontrollliste prints St.Nr, name and the stored time or status in Starterliste order, for
   a second person to compare with the paper chart.
 
 #### Step 5: Ergebnisse
@@ -204,7 +206,7 @@ flowchart TB
   M[Registration e-mails] -->|pasted| S1[1 Startliste]
   S1 --> D[(Race data, working copy in the browser)]
   D <-->|save and open| R[Renndatei]
-  D --> S2[2 Starterliste and Zielblatt]
+  D --> S2[2 Starterliste]
   S2 --> P[Paper chart at the finish]
   P -->|typed| S3[3 Renndaten: times, late entries, corrections]
   S3 --> D
@@ -224,7 +226,7 @@ flowchart TB
   - Trigger: a club registers or adds a racer after the Starterliste was sent out.
   - Actors: A1.
   - Steps: open the page, continue from the working copy or open the Renndatei, step 3, add the
-    racer with the proposed start number, reprint the Starterliste or Zielblatt if already printed,
+    racer with the proposed start number, reprint the Starterliste if already printed,
     save the Renndatei.
   - Covered by: R6, R7, R17, R18, R22.
 - F3. Race day
@@ -419,7 +421,7 @@ flowchart TB
   app --> anm[anmeldungen.js: e-mails to Startliste]
   app --> race[race.js: race data and edits]
   app --> store[storage.js: working copy and Renndatei]
-  app --> print[print.js: four printouts]
+  app --> print[print.js: three printouts]
   app --> xlsx[xlsx.js: Excel export]
   app --> rules[rules.js: Ergebnisse]
   app --> checks[checks.js: Offene Punkte]
@@ -739,7 +741,7 @@ starts from the current data (R10).
 
 ### U6. Printouts
 
-**Goal:** Starterliste, Zielblatt, Kontrollliste and Ergebnisse as A4 print views in German.
+**Goal:** Starterliste, Kontrollliste and Ergebnisse as A4 print views in German.
 
 **Requirements:** R3, R17, R18, R26, R27, R28, R29; AE1, AE5 (KTD9)
 
@@ -756,9 +758,9 @@ each starting on a new page, then the open-items page. Print CSS sets A4 portrai
 app.
 
 **Test scenarios:**
-- The Starterliste groups by category in category order, St.Nr ascending within each, with
-  St.Nr., Name, Verein, Jhg and empty NAS, NIZ, DIS and Laufzeit, like the old tool's.
-- The Zielblatt lists every racer by St.Nr with empty time, NAS, NIZ and DIS cells.
+- The Starterliste lists every racer by St.Nr, a new category table wherever the category
+  changes, with St.Nr., Name, Verein, Jhg and empty NAS, NIZ, DIS and Laufzeit, like the old
+  tool's.
 - The Kontrollliste shows a stored time as `mm:ss.00`, a status as its letters, and nothing for a
   missing time.
 - The Ergebnisse header shows the best time with its St.Nr and the cutoff year.
@@ -847,7 +849,7 @@ working copy on load, and the Probelauf.
 ### U9. Steps 1 and 2
 
 **Goal:** the race header, pasting e-mails, the Startliste result with Hinweise, and the
-Starterliste, Zielblatt and Excel export buttons.
+Starterliste and Excel export buttons.
 
 **Requirements:** R8, R9, R11, R12, R13, R15, R16, R17, R18; F1 (KTD9)
 
@@ -864,20 +866,20 @@ Starterliste, Zielblatt and Excel export buttons.
    racer in the Startliste links to that racer's row in step 3, where corrections are made.
 4. Repeating step 1 over existing racers says that it replaces them with their times and
    corrections, and goes through U8's replace confirmation.
-5. Step 2 has print buttons for the Starterliste and the Zielblatt, and the Excel export.
+5. Step 2 has a print button for the Starterliste, and the Excel export.
 
 **Test scenarios:**
 - Browser: pasting all sample e-mails gives the step-1 summary 17 / 108 with 12 Hinweise.
 - Browser: dropping two of the sample files adds both.
 - Browser: creating the Startliste again with unsaved changes asks first.
-- Browser: the Starterliste and Zielblatt print previews show the sample racers.
+- Browser: the Starterliste print preview shows the sample racers.
 - Browser: the Excel export downloads a file that U7's verification accepts.
 
 **Verification:** browser scenarios hold on the built file.
 
 ### U10. Step 3 Renndaten
 
-**Goal:** typing times and statuses in Zielblatt order, adding late entries, and correcting or
+**Goal:** typing times and statuses in Starterliste order, adding late entries, and correcting or
 removing racers.
 
 **Requirements:** R19, R20, R21, R22, R23; F2, F3; AE6, AE7
@@ -997,7 +999,7 @@ note, and the full test suite passes.
 | Build | `npm run build` | `dist/Musikantenskirennen.html` is one file with no external references |
 | Excel export | open a Probelauf export with `uv run --no-project --with openpyxl python -I <check script>` from `sandbox/claude/` | U7 layout and `mm:ss.00` format |
 | Browser | open `dist/Musikantenskirennen.html` from disk in Chrome or Edge and run the Probelauf through all five steps | U8 to U11 browser scenarios, R4 |
-| Print | print preview of all four printouts in the Probelauf | A4 layout, header on every page |
+| Print | print preview of all three printouts in the Probelauf | A4 layout, header on every page |
 | 2025 comparison | U12 output opened in the page, compared by the developer | Success Criteria |
 
 ---

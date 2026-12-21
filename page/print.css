@@ -86,7 +86,7 @@
   font-weight: normal;
 }
 
-/* The list's title above the table: a category, a role, Zielblatt. */
+/* The list's title above the table: a category, a role, Kontrollliste. */
 .printout tr.group th {
   padding: 0 0 4.5mm;
   font-size: 12pt;
@@ -109,14 +109,8 @@
 }
 
 /* The lists filled in or checked by hand frame every cell, as the old Starterliste did. */
-:is(.starterliste, .zielblatt, .kontrollliste) td {
+:is(.starterliste, .kontrollliste) td {
   border: 0.75pt solid #000;
-}
-
-/* Room for the finish crew to write times and marks by hand. */
-.zielblatt td {
-  height: 8mm;
-  vertical-align: middle;
 }
 
 /* A line under each team; rank and club span its rows. */
@@ -145,9 +139,8 @@
 .printout col.time { width: 14.5mm; }
 .printout col.total { width: 17.5mm; }
 .printout table.teams col.name { width: 37mm; }
-:is(.starterliste, .zielblatt, .kontrollliste) col.name { width: 55mm; }
+:is(.starterliste, .kontrollliste) col.name { width: 55mm; }
 .starterliste col.time { width: 22mm; }
-.zielblatt col.time { width: 32mm; }
 .kontrollliste col.time { width: 20mm; }
 
 .printout .probelauf {

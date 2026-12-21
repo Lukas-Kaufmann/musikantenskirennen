@@ -56,8 +56,8 @@
 
     'message.close': 'Schließen',
 
-    'print.hint': 'Bitte mit den Knöpfen der Seite drucken: Starterliste und Zielblatt in '
-      + 'Schritt 2, Kontrollliste in Schritt 4, Ergebnisse in Schritt 5.',
+    'print.hint': 'Bitte mit den Knöpfen der Seite drucken: Starterliste in Schritt 2, '
+      + 'Kontrollliste in Schritt 4, Ergebnisse in Schritt 5.',
 
     'step.label': 'Schritt {number}',
     'step.when': 'Wann: {text}',
@@ -72,15 +72,16 @@
     'step1.intro': 'Die Anmelde-E-Mails einfügen. Daraus entsteht die Startliste mit '
       + 'Startnummern, dazu Hinweise auf alles, was noch zu klären ist. Danach die Renndatei '
       + 'speichern.',
-    'step2.title': 'Starterliste und Zielblatt',
+    'step2.title': 'Starterliste',
     'step2.when': 'Vor dem Rennen, sobald die Startliste steht',
     'step2.needs': 'Die Startliste aus Schritt 1',
     'step3.title': 'Renndaten',
     'step3.when': 'Vor dem Rennen für Korrekturen, am Renntag für die Zeiten',
-    'step3.needs': 'Die Startliste, am Renntag das ausgefüllte Zielblatt',
+    'step3.needs': 'Die Startliste, am Renntag die ausgefüllte Starterliste vom Ziel',
     'step3.intro': 'Vor dem Rennen: Läufer korrigieren, etwa nach den Hinweisen aus Schritt 1, '
-      + 'und Nachmeldungen eintragen. Am Renntag: die Laufzeiten vom Zielblatt eintippen und NAS '
-      + '(nicht am Start), NIZ (nicht im Ziel) oder DIS (disqualifiziert) markieren.',
+      + 'und Nachmeldungen eintragen. Am Renntag: die Laufzeiten von der ausgefüllten '
+      + 'Starterliste eintippen und NAS (nicht am Start), NIZ (nicht im Ziel) oder DIS '
+      + '(disqualifiziert) markieren.',
     'step4.title': 'Prüfen',
     'step4.when': 'Am Renntag, wenn alle Zeiten eingetragen sind',
     'step4.needs': 'Die Renndaten aus Schritt 3',
@@ -138,14 +139,11 @@
     'step1.toStep2': 'Zu Schritt 2',
 
     'step2.starterliste': 'Starterliste',
-    'step2.starterlisteNote': 'Startnummer, Name, Verein und Jahrgang nach Kategorien, mit Spalten '
-      + 'für NAS, NIZ, DIS und Laufzeit. Für den Start und für die Vereine: Zum Verschicken im '
-      + 'Druckfenster „Als PDF speichern“ wählen.',
+    'step2.starterlisteNote': 'Startnummer, Name, Verein und Jahrgang nach Startnummer und '
+      + 'Kategorie, mit Spalten für NAS, NIZ, DIS und Laufzeit. Für den Start, für das Ziel zum '
+      + 'Ausfüllen von Hand und für die Vereine: Zum Verschicken im Druckfenster „Als PDF '
+      + 'speichern“ wählen.',
     'step2.starterlisteButton': 'Starterliste drucken',
-    'step2.zielblatt': 'Zielblatt',
-    'step2.zielblattNote': 'Alle Läufer nach Startnummer, mit leeren Spalten für die Laufzeit und '
-      + 'NAS, NIZ, DIS. Für das Ziel, zum Ausfüllen von Hand.',
-    'step2.zielblattButton': 'Zielblatt drucken',
     'step2.excel': 'Excel-Datei',
     'step2.excelNote': 'Die Startliste im Aufbau des alten Excel-Werkzeugs: für das Archiv, oder '
       + 'um die Zeilen in das alte Excel-Werkzeug zu kopieren.',
@@ -160,10 +158,10 @@
     'step3.addNote': 'Für Nachmeldungen. Nach der Wahl der Kategorie schlägt die Seite die erste '
       + 'freie Startnummer der Kategorie vor.',
     'step3.addButton': 'Läufer nachtragen',
-    'step3.added': 'Nr. {number} {name} ist nachgetragen. Sind Starterliste oder Zielblatt schon '
-      + 'gedruckt, in Schritt 2 neu drucken. Jetzt die Renndatei speichern.',
-    'step3.typing': 'Die Läufer stehen in der Reihenfolge des Zielblatts. Die Laufzeit eintippen, '
-      + 'etwa 1:08,34 oder 68,34; die Eingabetaste springt zum nächsten Läufer.',
+    'step3.added': 'Nr. {number} {name} ist nachgetragen. Ist die Starterliste schon gedruckt, '
+      + 'in Schritt 2 neu drucken. Jetzt die Renndatei speichern.',
+    'step3.typing': 'Die Läufer stehen in der Reihenfolge der Starterliste. Die Laufzeit '
+      + 'eintippen, etwa 1:08,34 oder 68,34; die Eingabetaste springt zum nächsten Läufer.',
     'step3.noRacers': 'Noch keine Läufer. Mit „Läufer nachtragen“ kommen sie dazu.',
     'step3.col.number': 'Nr.',
     'step3.col.name': 'Name und Verein',
@@ -223,17 +221,17 @@
     'step4.club': '„{club}“:',
     'step4.best': 'Bestzeit und Stichjahrgang',
     'step4.bestNote': 'Aus beiden ergibt sich die Gutschrift für die Alterspunkte. Ist die '
-      + 'Bestzeit falsch eingetippt, stimmt keine Gesamtzeit: deshalb mit dem Zielblatt '
-      + 'vergleichen.',
+      + 'Bestzeit falsch eingetippt, stimmt keine Gesamtzeit: deshalb mit der ausgefüllten '
+      + 'Starterliste vergleichen.',
     'step4.bestTime': 'Bestzeit',
     'step4.cutoff': 'Stichjahrgang',
     'step4.bestBy': 'Die Bestzeit hat Nr. {number} {name}, {club}.',
     'step4.noBest': 'Noch keine Bestzeit: Es ist keine Laufzeit eingetragen.',
     'step4.showRacer': 'In Schritt 3 zeigen',
     'step4.kontrollliste': 'Kontrollliste',
-    'step4.kontrolllisteNote': 'Alle Läufer in der Reihenfolge des Zielblatts, mit der '
+    'step4.kontrolllisteNote': 'Alle Läufer in der Reihenfolge der Starterliste, mit der '
       + 'eingetragenen Laufzeit oder NAS, NIZ, DIS. Eine zweite Person vergleicht sie Zeile für '
-      + 'Zeile mit dem Zielblatt; Abweichungen in Schritt 3 korrigieren.',
+      + 'Zeile mit der ausgefüllten Starterliste; Abweichungen in Schritt 3 korrigieren.',
     'step4.kontrolllisteButton': 'Kontrollliste drucken',
     'step4.next': 'Danach: die Renndatei speichern und in Schritt 5 die Ergebnisse drucken.',
     'step4.toStep5': 'Zu Schritt 5',
@@ -283,11 +281,11 @@
 
     'item.noDate': 'Das Datum des Rennens fehlt: Ohne Stichjahrgang zählen keine Alterspunkte.',
     'item.noTime': 'Nr. {number} {name}: keine Laufzeit und weder NAS, NIZ noch DIS.',
-    'item.zeroTime': 'Nr. {number} {name}: Laufzeit 0:00. Bitte mit dem Zielblatt prüfen – als '
-      + 'Bestzeit fiele damit jeder Altersbonus weg.',
+    'item.zeroTime': 'Nr. {number} {name}: Laufzeit 0:00. Bitte mit der ausgefüllten Starterliste '
+      + 'prüfen – als Bestzeit fiele damit jeder Altersbonus weg.',
     'item.fastBest': 'Nr. {number} {name}: Die Bestzeit {time} ist viel schneller als die '
-      + 'zweitbeste ({second}). Bitte mit dem Zielblatt prüfen – die Bestzeit bestimmt die '
-      + 'Gutschrift für alle.',
+      + 'zweitbeste ({second}). Bitte mit der ausgefüllten Starterliste prüfen – die Bestzeit '
+      + 'bestimmt die Gutschrift für alle.',
     'item.noYear': 'Nr. {number} {name}: Der Jahrgang fehlt, es zählen keine Alterspunkte.',
     'item.similarClubs': 'Ähnliche Vereinsnamen: {names}. Eine Mannschaft oder getrennte?',
     'item.duplicateNumber': 'Die Startnummer {number} ist {count}-mal vergeben.',
@@ -351,8 +349,8 @@
 
     'message.close': 'Close',
 
-    'print.hint': 'Please print with the page’s buttons: Starterliste and Zielblatt in step 2, '
-      + 'Kontrollliste in step 4, Ergebnisse in step 5.',
+    'print.hint': 'Please print with the page’s buttons: Starterliste in step 2, Kontrollliste '
+      + 'in step 4, Ergebnisse in step 5.',
 
     'step.label': 'Step {number}',
     'step.when': 'When: {text}',
@@ -366,15 +364,15 @@
     'step1.needs': 'The registration e-mails from the website',
     'step1.intro': 'Paste the registration e-mails. They become the start list with start '
       + 'numbers, plus notes on everything that still needs a decision. Then save the race file.',
-    'step2.title': 'Starterliste and Zielblatt',
+    'step2.title': 'Starterliste',
     'step2.when': 'Before the race, once the start list is settled',
     'step2.needs': 'The start list from step 1',
     'step3.title': 'Race data',
     'step3.when': 'Before the race for corrections, on race day for the times',
-    'step3.needs': 'The start list; on race day, the filled-in Zielblatt',
+    'step3.needs': 'The start list; on race day, the Starterliste filled in at the finish',
     'step3.intro': 'Before the race: correct racers, for example after the notes from step 1, and '
-      + 'add late entries. On race day: type in the run times from the Zielblatt and mark NAS '
-      + '(did not start), NIZ (did not finish) or DIS (disqualified).',
+      + 'add late entries. On race day: type in the run times from the filled-in Starterliste '
+      + 'and mark NAS (did not start), NIZ (did not finish) or DIS (disqualified).',
     'step4.title': 'Check',
     'step4.when': 'On race day, once all times are entered',
     'step4.needs': 'The race data from step 3',
@@ -431,14 +429,11 @@
     'step1.toStep2': 'Go to step 2',
 
     'step2.starterliste': 'Starterliste',
-    'step2.starterlisteNote': 'Start number, name, club and year of birth by category, with '
-      + 'columns for NAS, NIZ, DIS and run time. For the start and for the clubs: to send it, '
-      + 'choose “Save as PDF” in the print window.',
+    'step2.starterlisteNote': 'Start number, name, club and year of birth by start number and '
+      + 'category, with columns for NAS, NIZ, DIS and run time. For the start, for the finish to '
+      + 'fill in by hand, and for the clubs: to send it, choose “Save as PDF” in the print '
+      + 'window.',
     'step2.starterlisteButton': 'Print Starterliste',
-    'step2.zielblatt': 'Zielblatt',
-    'step2.zielblattNote': 'All racers by start number, with empty columns for the run time and '
-      + 'NAS, NIZ, DIS. For the finish, to fill in by hand.',
-    'step2.zielblattButton': 'Print Zielblatt',
     'step2.excel': 'Excel file',
     'step2.excelNote': 'The start list in the layout of the old Excel tool: for the archive, or to '
       + 'copy the rows into the old Excel tool.',
@@ -452,10 +447,10 @@
     'step3.addNote': 'For late entries. Once the category is chosen, the page proposes the '
       + 'category’s first free start number.',
     'step3.addButton': 'Add racer',
-    'step3.added': 'No. {number} {name} is added. If the Starterliste or the Zielblatt is already '
-      + 'printed, print it again in step 2. Save the race file now.',
-    'step3.typing': 'The racers are in Zielblatt order. Type the run time, e.g. 1:08,34 or 68,34; '
-      + 'the Enter key moves on to the next racer.',
+    'step3.added': 'No. {number} {name} is added. If the Starterliste is already printed, print '
+      + 'it again in step 2. Save the race file now.',
+    'step3.typing': 'The racers are in Starterliste order. Type the run time, e.g. 1:08,34 or '
+      + '68,34; the Enter key moves on to the next racer.',
     'step3.noRacers': 'No racers yet. Use “Add a racer” to add them.',
     'step3.col.number': 'No.',
     'step3.col.name': 'Name and club',
@@ -513,16 +508,16 @@
     'step4.club': '“{club}”:',
     'step4.best': 'Best time and cutoff year',
     'step4.bestNote': 'Together they give the credit for the age points. If the best time is '
-      + 'mistyped, no total time is right: so compare it with the Zielblatt.',
+      + 'mistyped, no total time is right: so compare it with the filled-in Starterliste.',
     'step4.bestTime': 'Best time',
     'step4.cutoff': 'Cutoff year',
     'step4.bestBy': 'The best time is by no. {number} {name}, {club}.',
     'step4.noBest': 'No best time yet: no run time is entered.',
     'step4.showRacer': 'Show in step 3',
     'step4.kontrollliste': 'Kontrollliste',
-    'step4.kontrolllisteNote': 'All racers in Zielblatt order, with the entered run time or NAS, '
-      + 'NIZ, DIS. A second person compares it line by line with the Zielblatt; correct any '
-      + 'difference in step 3.',
+    'step4.kontrolllisteNote': 'All racers in Starterliste order, with the entered run time or '
+      + 'NAS, NIZ, DIS. A second person compares it line by line with the filled-in Starterliste; '
+      + 'correct any difference in step 3.',
     'step4.kontrolllisteButton': 'Print Kontrollliste',
     'step4.next': 'Then: save the race file and print the results in step 5.',
     'step4.toStep5': 'Go to step 5',
@@ -569,11 +564,11 @@
 
     'item.noDate': 'The race date is missing: without a cutoff year no age points count.',
     'item.noTime': 'No. {number} {name}: no run time and no NAS, NIZ or DIS.',
-    'item.zeroTime': 'No. {number} {name}: run time 0:00. Check it against the Zielblatt – as the '
-      + 'best time it sets every age bonus to zero.',
+    'item.zeroTime': 'No. {number} {name}: run time 0:00. Check it against the filled-in '
+      + 'Starterliste – as the best time it sets every age bonus to zero.',
     'item.fastBest': 'No. {number} {name}: the best time {time} is much faster than the second '
-      + 'best ({second}). Check it against the Zielblatt – the best time sets the credit for '
-      + 'everybody.',
+      + 'best ({second}). Check it against the filled-in Starterliste – the best time sets the '
+      + 'credit for everybody.',
     'item.noYear': 'No. {number} {name}: the year of birth is missing, so no age points count.',
     'item.similarClubs': 'Similar club names: {names}. One team or separate ones?',
     'item.duplicateNumber': 'Start number {number} is given {count} times.',

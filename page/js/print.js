@@ -1,4 +1,4 @@
-// The printouts: Starterliste, Zielblatt, Kontrollliste and Ergebnisse as HTML for the print area.
+// The printouts: Starterliste, Kontrollliste and Ergebnisse as HTML for the print area.
 // Always German, whatever the page language: they go to the start, the finish and the clubs.
 // They look like the old Excel tool's printouts, which the team and the clubs know.
 (function (MSK) {
@@ -6,7 +6,6 @@
 
   const esc = MSK.core.escapeHtml;
   const { format } = MSK.time;
-  const { CATEGORIES } = MSK.anmeldungen;
 
   const byNumber = (racers) => [...racers].sort((a, b) => a.number - b.number);
   const time = (h) => (h === null ? '' : format(h));
@@ -70,26 +69,21 @@
   const STARTER = [['St.Nr.', 'nr'], ['Name', 'name'], ['Verein', 'club'], ['Jhg', 'year'],
     ['NAS', 'mark'], ['NIZ', 'mark'], ['DIS', 'mark'], ['Laufzeit', 'time']];
 
-  // The header once, then the categories one after another, NAS, NIZ, DIS and Laufzeit left
-  // empty.
+  // The header once, then the racers in start order, NAS, NIZ, DIS and Laufzeit left empty. The
+  // finish crew writes the times on it, so it is in St.Nr order like step 3: a new table starts
+  // whenever the category changes. That is one per category, except for a late entry numbered
+  // after the last category, who starts there under their own category's name.
   function starterliste(race) {
-    return printout('starterliste', [raceHead(race) + CATEGORIES
-      .map((category) => [category, byNumber(race.racers.filter((p) => p.category === category))])
-      .filter(([, racers]) => racers.length)
-      .map(([category, racers]) => table(category, STARTER, racers.map((p) =>
+    const runs = [];
+    for (const p of byNumber(race.racers)) {
+      const run = runs[runs.length - 1];
+      if (run && run.category === p.category) run.racers.push(p);
+      else runs.push({ category: p.category, racers: [p] });
+    }
+    return printout('starterliste', [raceHead(race) + runs
+      .map(({ category, racers }) => table(category, STARTER, racers.map((p) =>
         [esc(p.number), esc(p.name), esc(p.club), esc(p.year), '', '', '', '']), race))
       .join('')]);
-  }
-
-  // Laufzeit first, in the order step 3 asks for it.
-  const ZIEL = [['St.Nr.', 'nr'], ['Name', 'name'], ['Verein', 'club'], ['Laufzeit', 'time'],
-    ['NAS', 'mark'], ['NIZ', 'mark'], ['DIS', 'mark']];
-
-  // One list in St.Nr order, with rows tall enough to write a time by hand.
-  function zielblatt(race) {
-    return printout('zielblatt', [raceHead(race) + table('Zielblatt', ZIEL,
-      byNumber(race.racers).map((p) => [esc(p.number), esc(p.name), esc(p.club),
-        '', '', '', '']), race)]);
   }
 
   const KONTROLLE = [['St.Nr.', 'nr'], ['Name', 'name'], ['Verein', 'club'],
@@ -163,7 +157,7 @@
   }
 
   // The old tool's three result lists, each starting on a new page, then the open items. Every
-  // header names the best time with its St.Nr, to check it against the Zielblatt.
+  // header names the best time with its St.Nr, to check it against the filled-in Starterliste.
   function ergebnisse(race) {
     const result = MSK.rules.evaluate(race);
     const open = MSK.checks.openItems(race);
@@ -212,5 +206,5 @@
     window.print();
   }
 
-  MSK.print = { starterliste, zielblatt, kontrollliste, ergebnisse, show };
+  MSK.print = { starterliste, kontrollliste, ergebnisse, show };
 })(window.MSK);
